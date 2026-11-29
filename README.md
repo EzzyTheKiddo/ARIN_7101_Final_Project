@@ -5,6 +5,8 @@
 
 当前进度见 [2026-11-29 项目进度报告](project_progress_11.29.md)：M1–M3 核心实现和开发验证已完成；M4 已完成各阶段完整开发计算、E1 demo分析及60条正式实验准备，尚待人工确认、冻结和正式运行；M1 原始开发包已进入主线，M5 开发图已在成员分支实现，主线集成与最终汇报待交付。[成员进度表](team_workspace/team_progress.csv) · [正式实验人工确认清单](deliverables/m4_formal_preparation_20261126/HUMAN_CONFIRMATION.md)
 
+[M1–M5 交接验收指南](deliverables/M4_MEMBER_ACCEPTANCE_20261130.md) · [各成员交接包与完整原始归档](deliverables/m4_member_handoffs_20261130/README.md)
+
 ## 从哪里开始
 1. 读notebook共同范围与本人的M1–M5任务区间，在team_workspace/team_progress.csv认领。
 2. 在deliverables/Mx_notes.md写自己的理解、实现计划与测试设计，用自建微型案例开始编码。
