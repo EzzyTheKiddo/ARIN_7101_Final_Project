@@ -1,0 +1,16 @@
+{
+  "member": "M3",
+  "name": "",
+  "date": "2026-11-29",
+  "checks": {
+    "dialogue_unit_and_seed_averaging": false,
+    "development_only_baseline": true,
+    "two_primary_comparisons_95_and_975": true,
+    "direct_comparisons_exploratory_95": true,
+    "accuracy_cost_decomposition": true,
+    "practical_threshold_002": false,
+    "failures_negative_results_and_no_equivalence_from_nonsignificance": true
+  },
+  "confirmed": false,
+  "notes": "AI-assisted preliminary review. Demo dialogue-level effects and bootstrap intervals reproduced. Aggregation code reviewed, full question-level replay and checksum pending. The 0.02 threshold is proposed and awaits team acceptance. See M3_STATISTICS_REVIEW_20261129.md. This draft is unsigned."
+}
