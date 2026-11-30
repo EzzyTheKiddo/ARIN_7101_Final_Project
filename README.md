@@ -3,7 +3,7 @@
 
 目标：受控合成长对话中的贝叶斯上下文选择，研究正确性与输入成本取舍。无需真实LLM、外部数据或API密钥。
 
-当前进度见 [2026-11-30 项目进度报告](project_progress_11.30.md)：M3 已复现 E1 demo 对话级统计，M4 已提交数据接收记录和七份 ZIP 的分发索引。逐题复核、十题联审和正式冻结待完成，M5 开发图仍待主线集成。[成员进度表](team_workspace/team_progress.csv) · [正式实验人工确认清单](deliverables/m4_formal_preparation_20261126/HUMAN_CONFIRMATION.md)
+当前进度见 [2026-11-30 项目进度报告](project_progress_11.30.md)：M3 已复现 E1 demo 对话级统计，M4 已提交数据接收记录和七份 ZIP 的分发索引。M1/M2 十题联审全部通过，主线已支持生成 M5 的 E1–E4 八张开发图。历史回放核验、全员批准和正式冻结仍待完成。[成员进度表](team_workspace/team_progress.csv) · [正式实验人工确认清单](deliverables/m4_formal_preparation_20261126/HUMAN_CONFIRMATION.md)
 
 [M1–M5 交接验收指南](deliverables/M4_MEMBER_ACCEPTANCE_20261130.md) · [各成员交接包与完整原始归档](deliverables/m4_member_handoffs_20261130/README.md)
 
