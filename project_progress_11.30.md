@@ -1,23 +1,22 @@
-# 项目进度报告｜2026 年 11 月 29 日
+# 项目进度报告｜2026 年 11 月 30 日
 
-**M1 原始开发数据已进入主线，M5 已在成员分支实现 E1–E4 开发图表。正式实验仍在冻结前。** 本轮准备包技术预检通过，但 M1/M2 的十题联合判定仍全部为 `pending`，M3 统计复核、五人已用种子披露和版本批准仍待完成。`formal_runs.json` 为 `[]`，预留的 60 条正式对话尚未运行。[正式准备包](deliverables/m4_formal_preparation_20261126) · [正式登记](team_workspace/formal_runs.json)
+**M3 已复现 E1 demo 的对话级效应和区间，M4 已提交 M1 数据的技术接收记录及五名成员的归档索引。当前最直接的待办是分发原始 ZIP，让 M3 独立重建逐题统计、M5 逐图对账。** M1/M2 十题联合判定仍全部为 `pending`。准备包技术预检通过，统计确认和全员批准尚待完成；正式运行登记为空，60 条正式对话尚未启动。[成员验收指南](deliverables/M4_MEMBER_ACCEPTANCE_20261130.md) · [准备包状态](deliverables/m4_formal_preparation_20261126/readiness.json) · [正式登记](team_workspace/formal_runs.json)
 
-## 相比 11 月 27 日的变化
+## 相比 11 月 29 日的变化
 
-| 交付 | 本轮核对结果 |
-|---|---|
-| [#11 · M1 原始开发包](https://github.com/Space-ash/ARIN_7101_Final_Project/pull/11) 合入 `main` | 已从 Git 内的 gzip 读回 stable 的 130000–130002 和 abrupt 的 130100–130102，每条 300 题。主线生成器重生成的六条对话逐条相同，独立真值核查的 1,800 条逐题结果及按场景、状态汇总的分布表均与归档匹配。[原始归档](deliverables/m1_development_20261109) |
-| M1→M2/M4 数据交接 | 准备包开发表中的 7,200 行四臂记录均可按 `(seed,t)` 匹配原题；问题文本、场景、题型和状态一致。以 130000 的第 2 题（从 0 计）为例，在截至消息 42 的公开前缀中，消息 21 给出 P4 的语言值 `V130000000022`；最近三条消息没有这条事实。M2/M4 可用同一题完成接收复核。[M1 交接说明](deliverables/M1_notes.md) |
-| [#10 · M5 开发可视化](https://github.com/Space-ash/ARIN_7101_Final_Project/pull/10) 已合入 `m5-implementation` | 分支记录交付 E1–E4 八张开发图、配套数据表和解读。此次在该分支提交 `3c84750` 的独立检出内容上重跑 29 项 M5 测试，全部通过。主线结构检查仍显示三个 M5 占位接口；生成的原始图包本轮未逐图验收。[分支交付记录](https://github.com/Space-ash/ARIN_7101_Final_Project/blob/3c84750/deliverables/M5_notes.md) |
-
-主线工作本的 49 个单元通过结构检查，M1–M3 小型接口测试全部通过。M4 的完整开发实验和 E1 demo 沿用 11 月 27 日已核验的结果。本轮没有重跑参数网格或完整 demo；完整开发轨迹 ZIP 和原始 demo 的接收仍待 M3/M5 确认。[11 月 27 日报告](https://github.com/Space-ash/ARIN_7101_Final_Project/blob/ccb54a0/project_progress_11.27.md) · [开发结果与适用范围](docs/EXPERIMENT_RESULTS_DEVELOPMENT_20261126.md)
-
-## M1–M5 当前进度与下一步
-
-| 成员 | 当前进度 | 下一次交付及接收人 |
+| 交付 | 本轮可独立核对的结果 | 尚待验证 |
 |---|---|---|
-| **M1 · 待复核** | 已归档原始对话、数据字典、真值审计、分布表及环境记录；已提供近期题、历史题、同值复述三例。 | 本人确认贡献与逐题意见，和 M2 逐题定案；请 M2/M4 记录对原包的接收结果，请 M5 确认背景页采用哪些实例。[交接记录](deliverables/M1_notes.md) |
-| **M2 · 待复核** | 六条开发对话的四臂表已与 M1 原包对齐。40 条抽查策略记录已有重建证据；8/9/12 个检索候选的比较已完成，开发默认保留 8。 | 与 M1 在十题协作表上逐项记录联合结论；向 M3/M4 确认开发表、策略配置及审查表版本，由 M4 将终版绑定进准备包。[审查表](team_workspace/m2_handoff/audit_review.csv) · [接口决策](team_workspace/interface_decisions.md) |
-| **M3 · 待统计复核** | 七种方法已接入回放；方法检查、E1 对话级差值和效用分解已交付。 | 冻结前向 M4 确认对话内算法种子平均方式、两个场景的主比较、95% 与 97.5% 区间及探索性比较。正式运行后再复核同一归档的效应表。[方法检查](deliverables/m4_formal_preparation_20261126/method_checks.json) · [验证表](deliverables/m4_formal_preparation_20261126/validation_tables) |
-| **M4 · 正式实验待冻结** | E0–E7、A1–A7 的开发结果和 12 条对话的 E1 demo 分析已交付。正式准备包预留每场景 30 条对话；本轮预检显示尚未冻结、尚未批准执行。 | 向 M3/M5 共享原始归档及校验和；收齐联合判定、统计复核和全员种子披露。核验最终代码和证据、取得五人批准后，登记并运行正式实验，再将同一归档交 M3/M5。[冻结清单](deliverables/m4_formal_preparation_20261126/HUMAN_CONFIRMATION.md) |
-| **M5 · 分支开发图已实现，主线待集成** | 独立脚本已覆盖开发证据读取、制图和导出；分支有八图的生成流程、测试和解读记录。正式图表、全组 slides 和视频仍待交付。 | 请对应成员复核开发图与支持表，接收 M1 背景实例、M4 完整轨迹后补 E2 按题型选臂分析；向主线提交可视化实现。若改动已绑定的工作本，与 M4 重新核验准备包。正式归档就绪后生成最终图表与汇报。[M5 分支工作流](https://github.com/Space-ash/ARIN_7101_Final_Project/blob/3c84750/docs/M5_VISUAL_WORKFLOW.md) · [提交清单](deliverables/SUBMISSION_CHECKLIST.md) |
+| [#12 · M3 统计复核](https://github.com/Space-ash/ARIN_7101_Final_Project/pull/12) | 从 12 条 demo 对话、七种方法的 84 行指标复算，两场景各有 6 条独立对话。LaplaceCTS 相对开发固定臂的平均效用差在 stable 为 +0.049741，在 abrupt 为 +0.062056。两项主比较的 95% 和 97.5% 区间、20 项探索性估计及其区间、36 条配对差值和六组分解均值与提交表一致，绝对容差为 1e-12。[M3 复核记录](deliverables/m4_formal_preparation_20261126/M3_STATISTICS_REVIEW_20261129.md) | M3 仍需从 50,400 行逐题回放重建这 84 行，并与团队确认 0.02 效用阈值。统计表中的 `confirmed` 为 `false`。[统计检查表](deliverables/m4_formal_preparation_20261126/statistics_review.json) |
+| [#13 · M4 数据接收与归档交接](https://github.com/Space-ash/ARIN_7101_Final_Project/pull/13) | 核对了 M1 五个归档文件的 Git 对象标识。分别读回 M2 原始交接 ZIP 内和 M4 准备包中的四臂表，两表各 7,200 行，哈希与接收记录一致；按 `(seed,t)` 均可对应 1,800 道原题，问题文本、场景、题型和状态匹配。[技术接收记录](deliverables/M4_M1_acceptance_20261130.json) | M4 记录已在整理人本地校验五份成员 ZIP、E1 demo ZIP 和完整开发 ZIP。本轮工作区未取得这七份 ZIP，接收方仍需核对哈希、回执和差异。[七包索引](deliverables/m4_member_handoffs_20261130/README.md) |
+
+合并复核中，准备包文件清单已补入 #12 的两份 M3 记录，46 项文件哈希全部匹配。此前 E0–E7 开发结果、小规模 demo 和 M5 成员分支测试的验证范围见上一版报告。[准备包清单](deliverables/m4_formal_preparation_20261126/package_manifest.json) · [11 月 29 日报告](https://github.com/Space-ash/ARIN_7101_Final_Project/blob/de3394d/project_progress_11.29.md)
+
+## M1–M5 进度与下一次交付
+
+| 成员 | 截至 11 月 30 日 | 下一次交付及接收人 |
+|---|---|---|
+| **M1 · 原包已通过 M4 技术核验** | 两场景六条原始对话、1,800 题真值、分布表及三则背景实例已入主线。M4 接收记录给出了 `130000/t=2` 可见前缀中的旧值、最新值和证据位置。 | 本人核对前缀和十题意见，与 M2 逐题记录结论和差异。请 M2/M4 记录实际接收版本，向 M5 确认背景页采用的实例。[原始开发包](deliverables/m1_development_20261109) · [逐题材料](deliverables/m4_formal_preparation_20261126/audit_examples.json) |
+| **M2 · 四臂表已对账，联合判定待完成** | 已交付 7,200 行评价、40 条策略抽查记录及候选数 8/9/12 对照，开发默认保留 8。 | 与 M1 在十题表中逐项定案。给 M3/M4 的回执应列出实际使用的四臂表、候选数、策略版本和审查表哈希，便于冻结时核对。[联审表](deliverables/m4_formal_preparation_20261126/audit_review.csv) · [M2 技术核验](deliverables/M4_M2_acceptance_20261125.json) |
+| **M3 · 对话级复算通过，逐题复核待接包** | 已核对开发固定臂选择、demo 主比较与探索性比较，并复算准确率和成本对效用差的贡献。 | 收到 E1 demo 后，先按轨迹平均 300 题，再在对话内平均算法种子 17 和 37。向 M4 提交 84 行指标的键覆盖、五项指标的最大差异及阈值意见，更新统计确认。正式运行后复核正式效应表。[归档位置与校验和](deliverables/M4_archive_handoff_20261130.md) |
+| **M4 · 分发与冻结待完成** | 已交付全阶段开发结果、E1 demo 分析和未签署的正式准备包。M4 侧记录已由 50,400 行回放重建 84 行指标，逐值最大绝对差低于 1e-12。 | 确定分发渠道，向 M3/M5 提供相应原始包，收集含版本、哈希和差异的回执。收齐十题判定、统计确认和五人已用种子披露后，刷新绑定，请全员批准同一版本，再冻结、登记并运行。[人工确认清单](deliverables/m4_formal_preparation_20261126/HUMAN_CONFIRMATION.md) |
+| **M5 · 八张开发图在成员分支，主线待集成** | E1–E4 开发图、支持表和解读流程已在 `m5-implementation` 交付；11 月 29 日该分支的 29 项测试通过。 | 接收完整开发包与 demo，逐图回填图表 ID、支持表和差异，确认 M1 背景实例。用 E2 两个特征变体的逐题回放补齐按题型选臂比例，再交主线集成。正式归档验收后完成最终图表、slides 和视频。[M5 分支交付](https://github.com/Space-ash/ARIN_7101_Final_Project/pull/10) · [提交清单](deliverables/SUBMISSION_CHECKLIST.md) |
