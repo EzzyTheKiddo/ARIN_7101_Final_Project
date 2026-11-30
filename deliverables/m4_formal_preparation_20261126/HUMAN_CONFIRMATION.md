@@ -18,16 +18,16 @@
 
 | seed/t（t从0计） | 已记录M1 | 已记录M2 | 当前判定 |
 |---|---|---|---|
-| 130000/0 | Liu Zhuoyang | He Junchen | pending |
-| 130000/2 | Liu Zhuoyang | He Junchen | pending |
-| 130000/12 | Liu Zhuoyang | He Junchen | pending |
-| 130001/1 | Liu Zhuoyang | He Junchen | pending |
-| 130100/99 | Liu Zhuoyang | He Junchen | pending |
-| 130100/149 | Liu Zhuoyang | He Junchen | pending |
-| 130100/150 | Liu Zhuoyang | He Junchen | pending |
-| 130100/151 | Liu Zhuoyang | He Junchen | pending |
-| 130101/149 | Liu Zhuoyang | He Junchen | pending |
-| 130101/299 | Liu Zhuoyang | He Junchen | pending |
+| 130000/0 | Liu Zhuoyang | He Junchen | pass |
+| 130000/2 | Liu Zhuoyang | He Junchen | pass |
+| 130000/12 | Liu Zhuoyang | He Junchen | pass |
+| 130001/1 | Liu Zhuoyang | He Junchen | pass |
+| 130100/99 | Liu Zhuoyang | He Junchen | pass |
+| 130100/149 | Liu Zhuoyang | He Junchen | pass |
+| 130100/150 | Liu Zhuoyang | He Junchen | pass |
+| 130100/151 | Liu Zhuoyang | He Junchen | pass |
+| 130101/149 | Liu Zhuoyang | He Junchen | pass |
+| 130101/299 | Liu Zhuoyang | He Junchen | pass |
 
 参考材料：M1_review.md、audit_examples.json、development_outcomes.csv。双方审查的是公开历史边界、gold/最新证据/旧值，以及四臂上下文、回答、成本和评分。
 
