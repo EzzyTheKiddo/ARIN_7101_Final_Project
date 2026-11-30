@@ -80,63 +80,6 @@
   },
   "human_missing": [
     {
-      "owner": "M1/M2",
-      "file": "audit_review.csv",
-      "requirement": "Confirm existing reviewer notes and complete ten joint verdicts; do not batch-approve unresolved rows",
-      "pending_rows": [
-        {
-          "seed": 130000,
-          "t": 0,
-          "verdict": "pending"
-        },
-        {
-          "seed": 130000,
-          "t": 2,
-          "verdict": "pending"
-        },
-        {
-          "seed": 130000,
-          "t": 12,
-          "verdict": "pending"
-        },
-        {
-          "seed": 130001,
-          "t": 1,
-          "verdict": "pending"
-        },
-        {
-          "seed": 130100,
-          "t": 99,
-          "verdict": "pending"
-        },
-        {
-          "seed": 130100,
-          "t": 149,
-          "verdict": "pending"
-        },
-        {
-          "seed": 130100,
-          "t": 150,
-          "verdict": "pending"
-        },
-        {
-          "seed": 130100,
-          "t": 151,
-          "verdict": "pending"
-        },
-        {
-          "seed": 130101,
-          "t": 149,
-          "verdict": "pending"
-        },
-        {
-          "seed": 130101,
-          "t": 299,
-          "verdict": "pending"
-        }
-      ]
-    },
-    {
       "owner": "M3",
       "file": "approvals.json",
       "field": "m3_statistics_reviewed",
@@ -214,5 +157,5 @@
       "requirement": "No signed approval file exists; template is unsigned"
     }
   ],
-  "full_protocol_validation": "Audit pending/failed or unsigned"
+  "full_protocol_validation": "Signed approvals.json is required."
 }
