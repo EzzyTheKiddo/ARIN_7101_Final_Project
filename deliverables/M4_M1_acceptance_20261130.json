@@ -1,0 +1,154 @@
+{
+  "date": "2026-11-30",
+  "handoff": "M1 to M4",
+  "status": "technical_checks_passed_human_receipt_pending",
+  "scope": "Technical verification of the supplied M1 development archive and its linkage to existing development outcomes. An M4 member must personally confirm receipt. This record does not approve the ten joint verdicts or the formal protocol.",
+  "sources": {
+    "input_zip": {
+      "path": "development.zip",
+      "bytes": 98853,
+      "sha256": "375c80ce1545640cf54d10326a0464e515e0bba64925355679cc7104c9a88dc1"
+    },
+    "extracted_directory": "deliverables/m1_development_20261109",
+    "upstream_commit": "de3394d50c227a5012b656dd6e742b51e8a75132",
+    "upstream_archive": "https://github.com/Space-ash/ARIN_7101_Final_Project/tree/de3394d50c227a5012b656dd6e742b51e8a75132/deliverables/m1_development_20261109",
+    "local_notebook": {
+      "path": "ARIN7101_Context_Bandit_Release_Notebook.ipynb",
+      "sha256": "821fc92d7640d0b299d357ac327d2b09d27c4f2be103a75148bf2fccef7fcfbf"
+    },
+    "m2_handoff": {
+      "path": "team_workspace/m2_handoff/m2_to_m4_20261123.zip",
+      "sha256": "8ebf25283cfbb1bef692e6da3816856c3f421f5ff985f171c4289fde4fa92664",
+      "nested_path": "m2_development_20261119.zip",
+      "nested_sha256": "d37124517525f34223bc1cfe89cc11fb420689cca6b83237c187fb095e3cf5ba",
+      "outcome_path": "m2_development_20261119/tables/development_outcomes.csv"
+    },
+    "m4_prepared_development_outcomes": "deliverables/m4_formal_preparation_20261126/development_outcomes.csv"
+  },
+  "checks": {
+    "input_zip_crc_passed": true,
+    "archive_members_match_extraction_byte_for_byte": true,
+    "all_five_members_match_pinned_upstream_blobs": true,
+    "files": {
+      "audit/data_dictionary.json": {
+        "bytes": 3083,
+        "sha256": "3c260b57279569dd615dd0aef7151922d2a4333ec8d658e980e7808113939c29",
+        "upstream_git_blob": "fd7d071300975e6f68fb07281789d1ba5ee75637",
+        "upstream_compare": "text CRLF normalized to LF"
+      },
+      "audit/truth_checks.json": {
+        "bytes": 1272257,
+        "sha256": "0e31aac3bba8cf8d0ef6d6f83c283f6c9cf55b41a81b8df378353170f43e1852",
+        "upstream_git_blob": "6c80163e7ba5057dd5ddac61b0d277c34583a4fa",
+        "upstream_compare": "text CRLF normalized to LF"
+      },
+      "config/environment.json": {
+        "bytes": 607,
+        "sha256": "6a0dcdfbdc415a5b752fe2ba41671496943fd85b2bee2644910dff179ae6e62b",
+        "upstream_git_blob": "3fefbef0751bafcdc7489444a3db9d98813254c5",
+        "upstream_compare": "text CRLF normalized to LF"
+      },
+      "data/development_dialogues.jsonl.gz": {
+        "bytes": 50709,
+        "sha256": "c0a878d03c69ed339808f11e52b4f91ece788ae7d5b447f10a815a979ef944f7",
+        "upstream_git_blob": "ef288fe0fad75c493115a4e701a0738ae8ddae5f",
+        "upstream_compare": "raw bytes"
+      },
+      "tables/development_data_profile.csv": {
+        "bytes": 771,
+        "sha256": "0cc8c34331bccf70c37b60603c9d8250068615f5b1e789d2239a14282265ec31",
+        "upstream_git_blob": "147c0cab4abced2805943572b53cc1ca32e6b543",
+        "upstream_compare": "text CRLF normalized to LF"
+      }
+    },
+    "seeds_by_scenario": {
+      "stable": [
+        130000,
+        130001,
+        130002
+      ],
+      "abrupt": [
+        130100,
+        130101,
+        130102
+      ]
+    },
+    "dialogues": 6,
+    "questions_per_dialogue": 300,
+    "questions": 1800,
+    "questions_by_scenario_and_state": [
+      {
+        "scenario": "abrupt",
+        "state": "A",
+        "questions": 450
+      },
+      {
+        "scenario": "abrupt",
+        "state": "B",
+        "questions": 450
+      },
+      {
+        "scenario": "stable",
+        "state": "A",
+        "questions": 900
+      }
+    ],
+    "notebook_regeneration_matches_each_archived_dialogue": true,
+    "independent_truth_audits_match_archived_question_records": true,
+    "recomputed_profile_matches_all_three_rows": true,
+    "profile_absolute_tolerance": 1e-12,
+    "outcome_tables": {
+      "M2 original handoff": {
+        "sha256": "3467b870b6c39919e3bf7910b6cd6921098ef70fffe08383c4325ab5caf459fa",
+        "rows_matched": 7200,
+        "queries_matched": 1800
+      },
+      "M4 formal preparation development evidence": {
+        "sha256": "1eb32298b82ee9cdc7ddf2940d2d778b1bd43b256c8b6ddbeb375e0d5b211813",
+        "rows_matched": 7200,
+        "queries_matched": 1800
+      }
+    },
+    "outcome_linkage_fields": [
+      "scenario",
+      "question",
+      "qtype",
+      "state"
+    ],
+    "outcome_linkage_key": [
+      "seed",
+      "t"
+    ],
+    "outcome_coverage": "Exactly the four expected arms per question; existing M2 development table validator also passed for both inputs.",
+    "public_prefix_example": {
+      "scenario": "stable",
+      "seed": 130000,
+      "t": 2,
+      "question": "What is P4 current coding language?",
+      "prefix_end_exclusive": 43,
+      "target": {
+        "project": "P4",
+        "attribute": "language"
+      },
+      "visible_target_facts": [
+        {
+          "message_id": 20,
+          "value": "V130000000021"
+        },
+        {
+          "message_id": 21,
+          "value": "V130000000022"
+        }
+      ],
+      "latest_evidence_message_id": 21,
+      "answer": "V130000000022",
+      "earlier_values": [
+        "V130000000021"
+      ],
+      "target_fact_in_final_three_messages": false,
+      "method": "Read only the question and public prefix, match literal P4 language/coding-language declarations, use the last matching message, then compare to archived gold, evidence and old values."
+    }
+  },
+  "human_m4_receipt_confirmed": false,
+  "formal_execution_started_by_this_check": false
+}
