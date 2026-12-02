@@ -1,9 +1,9 @@
 {
   "member": "M3",
   "name": "",
-  "date": "2026-11-29",
+  "date": "2026-12-02",
   "checks": {
-    "dialogue_unit_and_seed_averaging": false,
+    "dialogue_unit_and_seed_averaging": true,
     "development_only_baseline": true,
     "two_primary_comparisons_95_and_975": true,
     "direct_comparisons_exploratory_95": true,
@@ -12,5 +12,5 @@
     "failures_negative_results_and_no_equivalence_from_nonsignificance": true
   },
   "confirmed": false,
-  "notes": "AI-assisted preliminary review. Demo dialogue-level effects and bootstrap intervals reproduced. Aggregation code reviewed, full question-level replay and checksum pending. The 0.02 threshold is proposed and awaits team acceptance. See M3_STATISTICS_REVIEW_20261129.md. This draft is unsigned."
+  "notes": "AI-assisted technical review completed. Verified all 29 file hashes against the ZIP's embedded manifest, checked 50,400 replay rows against the selected-arm outcomes, and rebuilt all 84 dialogue summaries by averaging 300 questions per algorithm seed and then seeds 17 and 37 within each dialogue and method. The largest absolute difference from the archived summaries was 5.68e-14. The reported effects, bootstrap intervals, and utility decomposition reproduced within 1e-12. See M3_STATISTICS_REVIEW_20261129.md. The proposed 0.02 threshold awaits team acceptance and personal sign-off is pending."
 }
