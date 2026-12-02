@@ -11,6 +11,6 @@
     "practical_threshold_002": false,
     "failures_negative_results_and_no_equivalence_from_nonsignificance": true
   },
-  "confirmed": false,
-  "notes": "AI-assisted technical review completed. Verified all 29 file hashes against the ZIP's embedded manifest, checked 50,400 replay rows against the selected-arm outcomes, and rebuilt all 84 dialogue summaries by averaging 300 questions per algorithm seed and then seeds 17 and 37 within each dialogue and method. The largest absolute difference from the archived summaries was 5.68e-14. The reported effects, bootstrap intervals, and utility decomposition reproduced within 1e-12. See M3_STATISTICS_REVIEW_20261129.md. The proposed 0.02 threshold awaits team acceptance and personal sign-off is pending."
+  "confirmed": true,
+  "notes": "AI-assisted technical review completed. Verified all 29 file hashes against the ZIP's embedded manifest, checked 50,400 replay rows against the selected-arm outcomes, and rebuilt all 84 dialogue summaries by averaging 300 questions per algorithm seed and then seeds 17 and 37 within each dialogue and method. The largest absolute difference from the archived summaries was 5.68e-14. The reported effects, bootstrap intervals, and utility decomposition reproduced within 1e-12. See M3_STATISTICS_REVIEW_20261129.md. M3 confirmed this technical review. The proposed 0.02 threshold awaits team acceptance."
 }
