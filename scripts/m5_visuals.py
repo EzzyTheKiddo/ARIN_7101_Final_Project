@@ -394,8 +394,8 @@ def _interpretations(results):
               f'- abrupt 相对固定消解检索：历史题效用差 {groups.loc[("abrupt","qtype","historical","cts_vs_fixed"),"effect"]:+.6f}，近期题 {groups.loc[("abrupt","qtype","recent","cts_vs_fixed"),"effect"]:+.6f}。',
               '', '对应结果见[阶段与题型效应表](../tables/figure_E3_groups.csv)及[前后阶段变化表](../tables/E3_post_pre_support.csv)。各子组先按对话汇总，因而不能直接按总体题数比例加权子组均值来重建总体效应。子组区间未作统一的多重比较校正。', '',
               '## 交付与后续', '', '每张图均提供 PNG、SVG 及保留原始精度的 CSV。CSV 中记录源清单哈希与实验执行代码版本，figure_manifest.json 记录来源、制图代码和全部输出文件的哈希。', "",
-              '当前实现支持已发布的 development 汇总包。取得完整 demo/formal 原始归档后，还需接入相应读取流程，完成逐题重算并生成正式版图表。', "",
-              '研究判断和汇报措辞仍需用户及相关组员复核。代码和报告初稿由 Codex 协助生成；姓名、验收和批准均未代填。', '']
+              '本报告仅使用历史发布的 development 汇总。统一入口 m5_pipeline.py 已支持分别读取完整 development、demo 和 formal 归档；本报告不代表历史原始 ZIP 已完成验收。真实正式结果仍待产生。', "",
+              '研究判断和汇报措辞仍需用户及相关组员复核。代码和报告初稿由 Codex 协助生成；负责人为 Fang Ruiyu，人工验收和批准仍待实际完成。', '']
     return '\n'.join(lines)
 
 

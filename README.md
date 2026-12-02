@@ -3,7 +3,7 @@
 
 目标：受控合成长对话中的贝叶斯上下文选择，研究正确性与输入成本取舍。无需真实LLM、外部数据或API密钥。
 
-当前进度见 [2026-11-30 项目进度报告](project_progress_11.30.md)：M3 已复现 E1 demo 对话级统计，M4 已提交数据接收记录和七份 ZIP 的分发索引。M1/M2 十题联审全部通过，主线已支持生成 M5 的 E1–E4 八张开发图。历史回放核验、全员批准和正式冻结仍待完成。[成员进度表](team_workspace/team_progress.csv) · [正式实验人工确认清单](deliverables/m4_formal_preparation_20261126/HUMAN_CONFIRMATION.md)
+当前进度见 [2026-11-30 项目进度报告](project_progress_11.30.md)：M3 已复现 E1 demo 对话级统计，M4 已提交数据接收记录和七份 ZIP 的分发索引。M1/M2 十题联审全部通过，此前主线已支持生成 M5 的 E1–E4 八张开发图。2026-12-02 的 M5 更新已补齐当前可用数据的 E1–E7 制图、完整归档读取和 Notebook 接入，见 [M5 使用说明](docs/M5_COMPLETE_WORKFLOW.md)及[生成内容检查](docs/M5_GENERATED_REVIEW_20261202.md)。历史回放核验、全员批准和正式冻结仍待完成。[成员进度表](team_workspace/team_progress.csv) · [正式实验人工确认清单](deliverables/m4_formal_preparation_20261126/HUMAN_CONFIRMATION.md)
 
 [M1–M5 交接验收指南](deliverables/M4_MEMBER_ACCEPTANCE_20261130.md) · [各成员交接包与完整原始归档](deliverables/m4_member_handoffs_20261130/README.md)
 
@@ -44,7 +44,7 @@ PowerShell激活：.\.venv\Scripts\Activate.ps1；macOS/Linux：source .venv/bin
 - reference：原始可行性完整本，以及应要求保留的修改前完整release（ARIN7101_Context_Bandit_Release_v1_Complete_Reference.ipynb）；当前工作本不导入或执行。借鉴须注明来源和自己的理解/验证，复制运行不是个人贡献。
 - outputs/<mode>/<run_id>：第0节初始化data/tables/audit/config/figures/reports分区和环境记录，研究文件由成员实现后生成，Git忽略。详见[输出契约](docs/OUTPUT_CONTRACT.md)。
 
-当前 M4 已有开发/demo 结果和正式准备包；完整运行数据位于被 Git 忽略的 outputs 目录，需另行共享归档。M5 制图与独立评估仍待实现。
+当前 M4 已有开发/demo 结果和正式准备包；完整运行数据位于被 Git 忽略的 outputs 目录，需另行共享归档。M5 当前可用数据的读取、制图和技术核验已实现，历史原包对账与本人/组员复核仍待完成。
 
 ## 提交检查
     python scripts/clean_notebook.py

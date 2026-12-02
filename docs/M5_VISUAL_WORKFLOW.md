@@ -1,6 +1,12 @@
 # M5：E1–E4 开发图表
 
-当前交付是已发布开发汇总表的可复现图表。来源为 `deliverables/M4_full_development_20261126`，每场景 3 条已见开发对话。正式实验未运行，完整原始轨迹尚未交接。
+当前完整入口为 [M5 技术交付与运行说明](M5_COMPLETE_WORKFLOW.md)，已包含 E1–E7、完整归档读取和 Notebook 接入。以下保留原八图批次的设计与验证记录。
+
+原 E1–E4 八图基于已发布开发汇总表。来源为 `deliverables/M4_full_development_20261126`，每场景 3 条已见开发对话。正式实验未运行，完整原始轨迹尚未交接。
+
+## 2026-12-02：本地 E2 按题型分析
+
+新增 `scripts/m5_query_selection.py`，从本地完整开发 E2 的原始逐题数据计算近期题、历史题的选臂比例，生成独立补充图、支持表和报告。运行入口、口径、测试与历史差异见 [本地 E2 复现说明](M5_E2_LOCAL_REPRODUCTION.md)。原八图仍沿用原发布来源；本地题型图尚不能作为历史 ZIP 的验收证据。
 
 ## 运行
 
@@ -12,7 +18,7 @@ python scripts/m5_visuals.py --source-run deliverables/M4_full_development_20261
 
 `--source-run` 必须明确指定。输出在 `outputs/development/<render-id>/`；已存在的目录会拒绝覆盖，重绘使用新的 ID。打开 `index.html` 可浏览八张图和对应 CSV。E1/E3 中文解释在 `reports/figure_interpretations.md`，E2/E4 解释在 `reports/E2_E4_interpretations.md`。
 
-当前统一交付为 `m5_e1_e4_20261128_v3`。E2/E4 四图及六份支持表在 v2 接入；v3 按用户要求再次使用 academic-humanizer 润色 E2/E4 报告，数值、公式、引用、全部图像与 CSV 保持不变。原 E1/E3 报告保留。E2/E4 润色记录见生成目录的 `reports/report_edit_notes.md`；重新运行时请使用未占用的 ID。
+2026-11-28 批次的统一交付为 `m5_e1_e4_20261128_v3`。E2/E4 四图及六份支持表在 v2 接入；v3 按用户要求再次使用 academic-humanizer 润色 E2/E4 报告，数值、公式、引用、全部图像与 CSV 保持不变。原 E1/E3 报告保留。E2/E4 润色记录见生成目录的 `reports/report_edit_notes.md`；重新运行时请使用未占用的 ID。
 
 | 文件 ID | 研究问题 | 表行数 |
 |---|---|---|
@@ -40,7 +46,7 @@ figures, figure_tables = build_figures(results, results["config"])
 output = export_visual_evidence(figures, figure_tables, source, "m5_review_new_id")
 ```
 
-三个接口在 `scripts/m5_visuals.py` 中，E2/E4 的读取、绘图和报告实现于 `scripts/m5_sensitivity.py`。当前 release 工作本已绑定到 M4 的正式准备包，本次没有修改该工作本；其中的三个占位函数仍保留。后续统一接入工作本时，需要由 M4 按原流程刷新相关版本绑定，不能把旧准备包当作修改后代码的批准材料。
+三个接口在 `scripts/m5_visuals.py` 中，E2/E4 的读取、绘图和报告实现于 `scripts/m5_sensitivity.py`。2026-11-28 批次曾保留工作本占位，以维持当时的版本绑定。2026-12-02 已用 `m5_pipeline.py` 接入三个 M5 接口；M4 需刷新相关绑定，旧准备包不能作为修改后代码的批准材料。
 
 ## 已执行的核验
 
@@ -65,12 +71,12 @@ python scripts/validate_release.py
 
 ## 解释边界和剩余交付
 
-当前读取器只支持 `m4-development-evidence-manifest-v1` 发布汇总包。清单匹配不代表已独立复核原始实验；完整 demo/formal 归档需要另行接入其 schema 并校验逐题网格。尚未重算原始轨迹、bootstrap 区间或新增独立样本。
+原 `m5_visuals.py` 读取器只支持 `m4-development-evidence-manifest-v1` 发布汇总包。清单匹配不代表已独立复核原始实验；完整归档已由新的 `m5_raw.py` 接入，并在本地开发/demo 数据上校验逐题网格及重算主区间。该核验不等于历史 ZIP 验收；真实 formal 归档仍待产生。
 
 E1 的 RuleRouter 负向比较完整保留。E3 的逐点区间不是同时置信带；固定策略累计差不是理论 regret；前后变化不能单独解释为环境切换的因果效应。子组平均先按对话汇总，不能用总体题数比例直接重建总体平均。
 
-E2 的完整特征提高准确率、效用和覆盖率，同时提高成本和旧值率；不能将其描述为所有指标都改善。E4 的比较应在同一 λ 内解读，跨 λ 的绝对效用不能直接用于选择最优权重。E2 按题型的选臂分析仍缺原始轨迹，未生成此项结果。
+E2 的完整特征提高准确率、效用和覆盖率，同时提高成本和旧值率；不能将其描述为所有指标都改善。E4 的比较应在同一 λ 内解读，跨 λ 的绝对效用不能直接用于选择最优权重。原发布批次未包含 E2 按题型选臂分析。2026-12-02 已补充本地复现版，历史原包的核对仍待完成。
 
-下一步由用户复核逐图解释，和 M4/M3 核对统计口径；拿到完整原始归档后补充验收，再更新正式图表和 slides。最终展示、视频、姓名与人工签收仍待完成。
+下一步由用户复核逐图解释，和 M4/M3 核对统计口径；拿到完整原始归档后补充验收，再更新正式图表和 slides。最终展示、视频与人工签收仍待完成。
 
 `outputs/` 被 Git 忽略。提交脚本与说明不会同时上传图表，应另行共享生成目录或 ZIP；不要修改 M4 的原始目录。
