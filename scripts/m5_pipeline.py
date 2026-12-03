@@ -242,7 +242,9 @@ def raw_observations(results):
         '|---|---|---:|---:|---:|---:|---:|']
     phases=t['phase_effects'].query("metric == 'utility'").set_index(['scenario','comparison','phase'])
     queries=t['query_effects'].query("metric == 'utility'").set_index(['scenario','comparison','qtype'])
-    for r in t['cumulative_effects'].query('t == @results["config"]["T"] - 1').itertuples():
+    cumulative = t['cumulative_effects']
+    final_rows = cumulative.loc[cumulative['t'].eq(results['config']['T'] - 1)]
+    for r in final_rows.itertuples():
         values=[r.effect]+[phases.loc[(r.scenario,r.comparison,k),'effect'] for k in ['pre','post']]+[queries.loc[(r.scenario,r.comparison,k),'effect'] for k in ['recent','historical']]
         rows.append('| '+r.scenario+' | '+r.reference+' | '+' | '.join(f'{v:+.6f}' for v in values)+' |')
     rows += ['', '对应[累计过程](../tables/figure_Raw_temporal.csv)与[阶段和题型分层](../tables/figure_Raw_groups.csv)。累计差保留完整过程，分层均值区分阶段和题型。由于历史长度、学习状态及题型构成同时变化，前后差异不单独识别需求切换的因果效果；全部区间见各图 CSV。', '']
