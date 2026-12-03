@@ -4,7 +4,7 @@
 
 ## 1. 是否生成齐全
 
-统一入口：[本次检查总览](../outputs/development/m5_review_20261202/index.html)。
+统一入口：本地生成目录 `outputs/development/m5_review_20261202/index.html`。
 
 | 结果组 | 当前使用目录 | 图数 | PNG/SVG 文件 | CSV | 核心结果报告 |
 |---|---|---:|---:|---:|---:|

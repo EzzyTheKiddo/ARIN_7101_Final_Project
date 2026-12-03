@@ -1,7 +1,9 @@
 {
   "status": "prepared_pending_human_confirmation",
-  "technical_checks_passed": true,
-  "technical_errors": [],
+  "technical_checks_passed": false,
+  "technical_errors": [
+    "Development data configuration/code binding mismatch; regenerate evidence"
+  ],
   "formal_generated": false,
   "frozen": false,
   "approved_for_execution": false,
@@ -157,5 +159,5 @@
       "requirement": "No signed approval file exists; template is unsigned"
     }
   ],
-  "full_protocol_validation": "Signed approvals.json is required."
+  "full_protocol_validation": null
 }

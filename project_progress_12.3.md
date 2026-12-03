@@ -1,34 +1,31 @@
-# 项目进度报告｜2026 年 11 月 30 日
+# 项目进度报告｜2026 年 12 月 3 日
 
-**开发与 demo 链路已跑通，M1/M2 十题联审全部通过，M5 的 E1–E4 八张开发图已可从主线生成。** 正式准备包技术预检通过。正式实验仍待 M3 统计确认、全员种子披露和版本批准，60 条正式对话尚未启动。[成员验收指南](deliverables/M4_MEMBER_ACCEPTANCE_20261130.md) · [正式准备包状态](deliverables/m4_formal_preparation_20261126/readiness.json) · [正式登记](team_workspace/formal_runs.json)
+**M3 已完成历史 E1 demo 的逐题统计复核，M5 已将 E1–E7、E2 按题型选臂及完整 demo 的制图入口接入主工作本。正式实验仍未冻结或启动。** 当前最先要解决的是工作本版本绑定：M5 接入后，正式准备包保存的旧工作本与当前源码哈希不同。12 月 3 日技术预检未通过，M4 需在最终工作本上重建或重新核验证据，再征集五人对同一版本的批准。[本次预检](deliverables/m4_formal_preparation_20261126/readiness.json) · [正式运行登记](team_workspace/formal_runs.json)
 
-## 运行记录
+## 相比 11 月 30 日的变化
 
-下表保留了此前基于 `66febdb` 的完整重跑记录，使用 Python 3.11.7。运行 ID 以 `local_recheck_20261130_` 开头，产物由运行者保存在 `outputs/`。成员可用新的 run ID 复跑，具体命令见 [实验运行说明](docs/EXPERIMENT_EXECUTION.md) 和 [M4 工作流](docs/M4_FORMAL_WORKFLOW.md)。
-
-| 验证项 | 结果 |
+| 交付 | 仓库证据与本轮复核 |
 |---|---|
-| Notebook 与接口 | Notebook 49 个单元通过结构检查，27 个代码单元按默认开发开关执行无报错。M1–M3 接入自检通过。合入 #15 后，主线独立脚本提供读表、制图和导出三个接口；准备包绑定的 Notebook 仍有三个 M5 占位函数。 |
-| 主线测试 | `unittest discover` 默认执行的 104 项通过，依赖历史 demo 的 5 项跳过。用重跑的 demo 补测时，3 项通过，2 项历史固定值检查因 stable 的小幅复现差异失败，待 M3/M4 对账。 |
-| 完整开发 `local_recheck_20261130_development` | 六条对话、1,800 题、7,200 行四臂评价、25,200 行回放、42 行对话指标。与准备包的四臂评价逐值对齐，构造耗时单独记录。 |
-| 完整 demo 和 E1 `local_recheck_20261130_demo` / `local_recheck_20261130_e1` | 12 条对话、14,400 行四臂评价、50,400 行回放。独立重建的 84 行对话指标与本次 E1 输出一致，最大绝对差为 `5.68e-14`。 |
-| 阶段验证与完整 E2 `local_recheck_20261130_e2` | E0–E7、E5d 和 A 共 10 个小规模入口全部通过。完整 E2 的两种特征配置各有 25,200 行回放，按题型选臂比例独立复算通过。 |
-| M5 开发出图 `local_recheck_20261130_m5` | 在 `m5-implementation`（`3c84750`）运行。29 项测试通过，八张开发图重绘通过，41 项输出哈希匹配。 |
-| 正式准备包 | 十题联审为 10/10 `pass`，未签版本已刷新并通过技术预检，46 项文件哈希匹配。[联审表](deliverables/m4_formal_preparation_20261126/audit_review.csv) · [准备包清单](deliverables/m4_formal_preparation_20261126/package_manifest.json) |
+| [#16 · M3 历史逐题复核](https://github.com/Space-ash/ARIN_7101_Final_Project/pull/16) 已在远端合并 | M3 记录已接收历史 E1 demo ZIP，核对清单中 29 个文件，按所选臂核对 50,400 行回放，重建 84 行对话指标，最大绝对差为 5.68 × 10⁻¹⁴。主比较、区间和效用分解在 10⁻¹² 容差内复现。本轮回读的检查表为 `confirmed: true`，0.02 效用阈值仍待团队决定。[复核记录](deliverables/m4_formal_preparation_20261126/M3_STATISTICS_REVIEW_20261129.md) · [检查表](deliverables/m4_formal_preparation_20261126/statistics_review.json) |
+| [#17 · M5 完整制图与 Notebook 接入](https://github.com/Space-ash/ARIN_7101_Final_Project/pull/17) | 三个 M5 接口已接入主本，49 个单元通过结构检查，M1–M5 的占位接口均为零。本轮在本机修复了 demo 报告筛选最后一个时间点时的 pandas 错误，重跑 69 项 M5 测试，并通过命令行验证三组导出。[统一入口](scripts/m5_pipeline.py) · [复现命令](docs/M5_COMPLETE_WORKFLOW.md) |
+| 正式准备包 | 11 月 30 日通过预检的工作本哈希以 `16cf1b9f` 开头，当前工作本为 `a8f7d730`。预检报告开发数据与代码绑定不一致；已同步预检结果和文件清单。成员披露与正式批准仍待完成，登记为 `[]`。[准备包清单](deliverables/m4_formal_preparation_20261126/package_manifest.json) · [冻结步骤](deliverables/m4_formal_preparation_20261126/HUMAN_CONFIRMATION.md) |
 
-**本轮 PR 复核。** 在合并提交 `03b3d61` 上运行 M5 的 29 项测试，全部通过。通过命令行读取发布包的 46 个源文件，生成八张开发图；每张均有 PNG、SVG 和对应 CSV，导出清单中 41 项文件的 SHA-256 全部匹配。图的输入是每场景三条对话的开发汇总数据。完整 demo 和 formal 原始归档仍需单独读档验收。[PR #15](https://github.com/Space-ash/ARIN_7101_Final_Project/pull/15) · [主线制图入口与复现命令](docs/M5_VISUAL_WORKFLOW.md)
+## 本轮实际导出
 
-## 归档与交接
+| 输入 | 图数 | CSV 数 | 已复核的文件哈希数 |
+|---|---:|---:|---:|
+| 仓库发布的 E1–E7 开发汇总，每场景 3 条开发对话 | 15 | 44 | 92 |
+| 11 月 30 日本地完整 E2 重跑，两种特征设置的按题型选臂比例 | 1 | 8 | 23 |
+| 11 月 30 日本地完整 demo，每场景 6 条对话 | 6 | 41 | 67 |
 
-- M3 已从历史 E1 demo 的 84 行对话指标复算主效应、区间和探索性比较。历史原始 ZIP 供 M3 从逐题回放独立重建指标，也供 M5 核对图表。[M3 统计复核记录](deliverables/m4_formal_preparation_20261126/M3_STATISTICS_REVIEW_20261129.md) · [历史 E1 demo 归档](deliverables/M4_archive_handoff_20261130.md)
-- M4 已核对 M1 原包及 M2 四臂表的来源和题目键。五份成员验收包与两份完整运行包已登记，待分发和接收方回执。[技术接收记录](deliverables/M4_M1_acceptance_20261130.json) · [七包索引](deliverables/m4_member_handoffs_20261130/README.md)
+三组共 **22 张图、93 份 CSV**。每张图的 PNG、SVG 和对应数据表均已核对，报告中的本地链接可解析。历史发布汇总与两份本地重跑使用各自的来源清单。formal 读取路径目前仅有测试证据，正式运行登记仍为空。[M5 交接说明](deliverables/M5_TECHNICAL_HANDOFF_20261202.md) · [11 月 30 日主线报告](https://github.com/Space-ash/ARIN_7101_Final_Project/blob/40eb87f/project_progress_11.30.md)
 
-## M1–M5 进度和下一次交付
+## M1–M5 进度与下一次交付
 
-| 成员 | 已完成及验证范围 | 下一步与接收人 |
+| 成员 | 当前进度 | 后续工作与接收人 |
 |---|---|---|
-| **M1 · 原包已交付** | 六条原始对话、1,800 题及真值核查已归档，M4 已完成技术接收核验。与 M2 的十题联审均已通过。 | 与 M2/M4 记录实际使用的归档版本；向 M5 确认近期题、历史题和同值复述中哪些用于背景页。[原始包](deliverables/m1_development_20261109) · [接收证据](deliverables/M4_M1_acceptance_20261130.json) |
-| **M2 · 十题联审完成** | 7,200 行四臂评价已与 M1 原题对齐，40 条抽查策略记录可重建。协作表与准备包均记录 10/10 通过，开发检索候选数保留 8。 | 向 M3/M4 确认使用的四臂表、策略配置与终版联审表哈希，收取实际版本回执。[最终联审表](deliverables/m4_formal_preparation_20261126/audit_review.csv) · [接口决策](team_workspace/interface_decisions.md) |
-| **M3 · 对话级复核完成** | 历史 E1 demo 的 84 行对话指标已用于复算效应及区间。完整重跑的逐题聚合可复现本次输出；stable 主效应在历史包为 +0.049741，在重跑包为 +0.049672，abrupt 两者均为 +0.062056。 | 接收历史 demo 的 50,400 行回放后独立重建 84 行指标，与 M4 定位 stable 的两项历史固定值测试差异；确认 0.02 效用阈值后更新统计检查表。[M3 复核记录](deliverables/m4_formal_preparation_20261126/M3_STATISTICS_REVIEW_20261129.md) · [待确认项](deliverables/m4_formal_preparation_20261126/statistics_review.json) |
-| **M4 · 正式实验待冻结** | E0–E7 开发结果、12 条对话的 E1 demo 和七份交接 ZIP 的索引已交付。本轮准备包技术预检通过，正式登记为空。 | 分发历史归档并收取 M3/M5 的回执；收齐统计确认、全员已用种子披露和同一版本的批准后，冻结、登记并运行 60 条正式对话。[交接包索引](deliverables/m4_member_handoffs_20261130/README.md) · [确认清单](deliverables/m4_formal_preparation_20261126/HUMAN_CONFIRMATION.md) |
-| **M5 · 开发制图已入主线** | Fang Ruiyu 提交的脚本可从已发布的开发汇总包生成 E1–E4 八张图、支持表和解读。本地完整 E2 重跑也已复算按题型选臂比例，当前八图展示总体选臂比例。 | 与 M3/M4 逐图核对支持表、区间和解释；取得原始归档后复核并接入 E2 按题型选臂展示，补齐 demo/formal 读档。正式结果验收后生成最终图表、slides 和视频。[主线制图说明](docs/M5_VISUAL_WORKFLOW.md) · [提交清单](deliverables/SUBMISSION_CHECKLIST.md) |
+| **M1 · 原包与十题联审已完成** | 六条原始开发对话、1,800 题真值及分布表已归档，M4 已完成技术接收。M5 已将 `130000/t=0` 和 `t=2` 的近期题、历史题作为背景候选案例对账。 | 与 M2/M4 记录实际接收的原包版本；与 M5 确定背景页最终采用的例子，确认前缀、答案和证据位置。[原始包](deliverables/m1_development_20261109) · [技术接收](deliverables/M4_M1_acceptance_20261130.json) |
+| **M2 · 四臂表与联审已完成** | 7,200 行评价可回连 1,800 道原题，40 条抽查策略已有重建证据。协作表和准备包均为 10/10 通过；开发候选数保留 8。 | 向 M3/M4 确认实际消费的四臂表、策略配置和终版联审表哈希，收取接收人回执，补齐个人种子披露。[联审表](deliverables/m4_formal_preparation_20261126/audit_review.csv) · [接口决策](team_workspace/interface_decisions.md) |
+| **M3 · 历史逐题统计已确认** | 已用历史回放核对 12 条对话、七种方法及算法种子 17/37 的完整轨迹，确认先在轨迹内平均 300 题，再在对话内平均种子的统计口径。 | 与团队定案 0.02 阈值；与 M4/M5 区分历史归档复现和不同环境下的重跑差异。新版本冻结前核对待批方案，正式运行后复核正式效应表。[统计复核](deliverables/m4_formal_preparation_20261126/statistics_review.json) |
+| **M4 · 需更新源码与证据绑定** | 已交付 E0–E7 开发结果、E1 demo 与 60 条正式对话草案。M3 已收到历史 E1 demo；五份成员包与两份原始归档已有索引。 | 优先按当前工作本核验或重生成开发证据，更新未签快照与批准请求，复跑预检。向 M5 交付历史开发原包，收齐回执、种子披露和全员同版批准后，再冻结、登记和运行。[交接包索引](deliverables/m4_member_handoffs_20261130/README.md) · [正式流程](docs/M4_FORMAL_WORKFLOW.md) |
+| **M5 · 当前数据制图已接入主线** | 已从开发汇总生成 E1–E7 十五图，完成本地 E2 题型补充图与 demo 六图。发布记录中，本地 E2 与历史汇总对照有 10/140 项指标超过 10⁻⁹，均属默认 CTS。 | 接收 M4 历史原包后按逐题动作和执行快照定位差异，与 M3/M4 逐图确认统计及解释，完成成员签收。待正式归档后生成最终图表、slides 和视频。[E2 对账说明](docs/M5_E2_LOCAL_REPRODUCTION.md) · [提交清单](deliverables/SUBMISSION_CHECKLIST.md) |
