@@ -1,0 +1,47 @@
+{
+  "pilot": {
+    "attempts": {
+      "ok": 200
+    },
+    "usage": {
+      "reported_input_tokens": 84854,
+      "reported_output_tokens": 3668,
+      "proven_attempts": 200,
+      "maximum_input": 857,
+      "maximum_output": 22
+    },
+    "logical_requests": 200,
+    "distinct_provider_request_ids": 200,
+    "usage_cost_cny": "0.0199052",
+    "unknown_reserve_cny": "0.0000000",
+    "cumulative_upper_cny": "0.0199052"
+  },
+  "full": {
+    "attempts": {
+      "ok": 72000,
+      "http_error": 3
+    },
+    "usage": {
+      "reported_input_tokens": 30926237,
+      "reported_output_tokens": 1367921,
+      "proven_attempts": 72000,
+      "maximum_input": 908,
+      "maximum_output": 23
+    },
+    "logical_requests": 72000,
+    "distinct_provider_request_ids": 72000,
+    "usage_cost_cny": "7.2795842",
+    "unknown_reserve_cny": "0.0192768",
+    "cumulative_upper_cny": "7.3187662"
+  },
+  "analysis": {
+    "replay_rows": 252000,
+    "dialogues": 420,
+    "scenario_method_rows": 14,
+    "independently_rebuilt_primary_intervals": 2,
+    "tolerance": 1e-08
+  },
+  "frozen_snapshots_rehashed": 7,
+  "historical_seed_collisions": 0,
+  "status": "verified"
+}

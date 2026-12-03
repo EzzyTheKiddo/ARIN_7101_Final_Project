@@ -11,6 +11,7 @@ __pycache__/
 Thumbs.db
 .env
 .env.*
+!/.env.example
 
 # Generated experiments, figures, logs and executed notebooks
 outputs/

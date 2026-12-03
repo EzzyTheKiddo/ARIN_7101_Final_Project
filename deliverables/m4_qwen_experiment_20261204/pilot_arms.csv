@@ -1,0 +1,5 @@
+arm,requests,responses,accuracy_observed,mean_terminal_charge_cny
+recent_long,50,50,0.38,0.000172348
+recent_short,50,50,0.5,4.5096e-05
+resolved_tfidf,50,50,0.84,9.1424e-05
+tfidf,50,50,0.52,8.9236e-05

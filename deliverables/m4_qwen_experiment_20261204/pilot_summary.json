@@ -1,0 +1,44 @@
+{
+  "mode": "pilot",
+  "model": "qwen3.7-flash-2026-07-15",
+  "request_count": 200,
+  "requests_sha256": "5a2f246d6e797bf2cf8ff7c8052fa3c30b7878db13af03a54b927e72f5204ee8",
+  "responses_sha256": "822b8e556b36f2100d769235c353dbae51d2a521ab23ec29e636f4f6b802fdbc",
+  "plan_sha256": "f208061b4047d568f20e95c8d262d5b900e5d8e3ca18136c5cfc5c82d9729064",
+  "api_status": {
+    "ok": 200
+  },
+  "answer_status": {
+    "answered": 139,
+    "unknown": 61
+  },
+  "execution": {
+    "state": "complete",
+    "mode": "pilot",
+    "model": "qwen3.7-flash-2026-07-15",
+    "requests_sha256": "5a2f246d6e797bf2cf8ff7c8052fa3c30b7878db13af03a54b927e72f5204ee8",
+    "responses_sha256": "822b8e556b36f2100d769235c353dbae51d2a521ab23ec29e636f4f6b802fdbc",
+    "request_count": 200,
+    "attempt_count": 200,
+    "resolved_count": 200,
+    "success_count": 200,
+    "attempts_with_provider_usage": 200,
+    "confirmed_usage_cny": "0.0199052",
+    "reserved_unknown_cny": "0.0000000",
+    "this_run_spend_upper_cny": "0.0199052",
+    "prior_spend_upper_cny": "0.0000000",
+    "spend_upper_cny": "0.0199052",
+    "budget_cny": "19.5000000",
+    "stop_reason": null
+  },
+  "question_count": 50,
+  "complete_cost_questions": 50,
+  "usable_token_responses": 200,
+  "terminal_charge_cny": 0.019905199999999998,
+  "mean_terminal_cost_per_call_cny": 9.9526e-05,
+  "mean_terminal_cost_per_question_cny": 0.0003981040000000001,
+  "p90_terminal_cost_per_question_cny": 0.00042261999999999996,
+  "p95_terminal_cost_per_question_cny": 0.00042475,
+  "max_terminal_cost_per_question_cny": 0.0004256,
+  "upper_cost_per_question_including_attempts_cny": 0.00039810400000000004
+}
