@@ -16,12 +16,12 @@ if __package__:
     from .m5_query_selection import require, digest, read_json, checked_table, aggregate_choices
     from .m4_analysis import ARMS, METHODS, METRICS, SCENARIOS, validate_outcomes, validate_replay, paired_comparisons
     from .m4_temporal import temporal_analysis
-    from .m4_protocol import canonical_hash, validate_plan
+    from .m4_protocol import REQUIRED_EVIDENCE, canonical_hash, validate_legacy_plan, validate_plan
 else:
     from m5_query_selection import require, digest, read_json, checked_table, aggregate_choices
     from m4_analysis import ARMS, METHODS, METRICS, SCENARIOS, validate_outcomes, validate_replay, paired_comparisons
     from m4_temporal import temporal_analysis
-    from m4_protocol import canonical_hash, validate_plan
+    from m4_protocol import REQUIRED_EVIDENCE, canonical_hash, validate_legacy_plan, validate_plan
 
 
 def primary_intervals(metrics, baselines, cfg):
@@ -54,11 +54,7 @@ def verify_files(root):
 
 
 def formal_binding(root, manifest, bound):
-    """Validate the archived frozen inputs; never read the original absolute path.
-
-    These are content-bound human attestations, not identity authentication.
-    No freeze, registry update, approval creation or experiment execution occurs.
-    """
+    """Revalidate portable frozen inputs using the archive's review policy."""
     frozen = read_json(bound('config/frozen_config.json'))
     plan = frozen['plan']
     require(canonical_hash(plan) == frozen['plan_sha256'] == manifest['plan_sha256'], 'Formal plan hash differs')
@@ -72,8 +68,20 @@ def formal_binding(root, manifest, bound):
         require(digest(p) == expected, 'Frozen input hash differs')
         (codes if parts[0] == 'code' else evidence)[parts[1]] = p
     require(set(codes) == {'notebook', 'runner', 'protocol', 'loader', 'analysis'}, 'Incomplete frozen code')
-    validate_plan(plan, evidence, codes)
-    require(digest(bound('audit/review_snapshot.json')) == digest(evidence['approvals']), 'Review snapshot differs')
+    if 'review_policy' in frozen or 'review_policy' in manifest:
+        require(frozen.get('review_policy') == manifest.get('review_policy') == 'post_run',
+                'Formal review policy differs')
+        require(evidence.keys() == REQUIRED_EVIDENCE, 'Post-run review requires exactly the execution evidence')
+        prefix = 'config/frozen_inputs/'
+        require({name.removeprefix(prefix) for name in manifest['files'] if name.startswith(prefix)}
+                == frozen['files'].keys(), 'Frozen input list differs from manifest')
+        require('audit/review_snapshot.json' not in manifest['files'], 'Unexpected review snapshot for post-run policy')
+        expected = dict(validate_plan(plan, evidence, codes), plan_sha256=frozen['plan_sha256'], review_policy='post_run')
+        validation = read_json(bound('audit/technical_validation.json'))
+        require(canonical_hash(validation) == canonical_hash(expected), 'Technical validation snapshot differs')
+    else:
+        validate_legacy_plan(plan, evidence, codes)
+        require(digest(bound('audit/review_snapshot.json')) == digest(evidence['approvals']), 'Review snapshot differs')
     require(digest(bound('config/notebook_snapshot.ipynb')) == digest(codes['notebook'])
         == manifest['code_sha256'], 'Formal execution snapshot differs')
     return plan, pd.read_csv(evidence['development_outcomes'])
@@ -86,6 +94,7 @@ def load_raw_run(run_dir):
     require(mode in ('development', 'demo', 'formal') and not m.get('fixture', False), 'Unsupported raw mode/fixture')
     require(m.get('status') in ('computed_pending_review', 'demo_complete_pending_review',
         'exploratory_complete_pending_review'), 'Raw archive not complete')
+    require(mode != 'formal' or m['status'] == 'computed_pending_review', 'Formal archive not complete')
     require(not (root / 'variants').exists(), 'Use the E2 reader for stage archives; select a complete baseline/demo/formal run')
     cfg, baselines = m['config'], m['baselines']
     require(type(cfg.get('T')) is int and cfg['T'] == 300, 'Expected protocol-size raw archive')

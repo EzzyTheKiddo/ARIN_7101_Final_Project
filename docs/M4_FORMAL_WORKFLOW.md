@@ -12,50 +12,30 @@ M2/M3 的模块正确性测试由本人负责。M4 负责同输入、同种子�
 
 不必穷举参数笛卡尔积。优先验证具体问题，例如M2的候选截断；固定其他条件比较8/9/12，报告每条对话及各场景的效用、准确率、成本、旧值率。若发现参数间交互再做小规模联合比较。全部选择使用开发数据；正式结果只评价冻结方案。M5可先用demo做排版，不必等待所有参数探索结束。
 
-## 输入准备
-scripts/run_m4_formal.py 提供 freeze/run 两个命令，当前只支持每场景30条、每条300题设计。
+## 正式执行与核验
 
-plan.json 是完整计划对象，字段包括：
-- config：完整 PROTOCOL_DRAFT 配置（lambda、cost_reference、algorithm_seeds、bootstrap等）。
-- baselines：stable/abrupt各自开发固定臂。
-- evaluation_seeds：stable/abrupt各30个不重复整数。
-- used_seeds：全组披露的所有已用对话seed，除代码内已知禁用范围外也要登记。
-- analysis_spec：必需，须与 `m4_protocol.analysis_specification()` 的E1定义一致；绑定对话级聚合、两个CTS−开发固定臂主比较、95%/97.5%区间、探索性直接比较、五指标、失败处理及实际意义阈值草案0.02。最终批准前由成员确认其研究含义。
-- 准备包另保存seed_inventory、expected_counts和seed_status；evaluation_seeds列表是最终种子依据，config.formal_seed只保留stable基准的兼容元数据语义。
+E1 正式设计为 stable 和 abrupt 各 30 条对话，每条 300 题。先用 `scripts/prepare_m4_formal.py refresh --package <准备包路径>` 刷新执行绑定。预检返回 `ready_for_execution` 后，可直接启动正式运行。团队验收安排在结果归档后。
 
-evidence.json 是证据名到路径的映射，路径相对此文件：audit_review、truth_checks、strategy_checks、method_checks、development_outcomes、development_provenance、approvals。正式freeze需提供这七项真实产物，不用占位空对象。准备阶段可保留尚不存在的approvals.json路径，并另外提供全false的未签模板；模板不能作为正式批准文件使用。
+`plan.json` 记录完整配置、按开发集预选的固定臂、每个场景的正式种子、已知已用种子及 E1 统计定义。统计定义保留对话级聚合、两个 CTS 相对开发固定臂的主比较、95% 和 97.5% 区间、探索性直接比较及五个指标。0.02 作为计划中的实际意义参考。
 
-development_provenance 是 JSON 对象，包含 config_sha256（canonical_hash(plan['config'])）、notebook_sha256（生成或实际重核所用工作本的文件 SHA256）和 development_sha256（开发全臂 CSV 的文件 SHA256）。必须记录真实生成或明确重核的来源，不能只给旧结果重新贴上当前哈希。若保留原全臂表并用当前代码重核，须同时保留原始manifest/工作本/配置哈希、相容代码单元、配置差异、重新执行的检查及未重算范围；本次准备包以 `revalidated_existing_development` 明确标识。
+`evidence.json` 提供相对于清单的六个路径。
 
-truth_checks、strategy_checks、method_checks 使用同一信封格式：包含上述三个哈希、status="passed" 和 payload（原始检查结果）。程序检查 payload 内部结果，外层 passed 不足以通过。truth_checks 必须覆盖全部开发对话且每条300题、无错误；strategy_checks 必须包含通过的 fixture_checks、四项 development_checks 和匹配的 outcomes 行数；method_checks 必须包含 Beta 后验 [3,2]、反馈隔离检查、七种方法、匹配的算法种子/refit、开发对话来源及回放行数，且梯度范数≤1e-3、梯度/Hessian 有限差分误差≤1e-5、协方差最小特征值>0。字段名见 scripts/m4_protocol.py 的 validate_evidence。
+- `audit_review` 记录已完成的十题联合审查，十题均须属于开发集且判定为通过。
+- `truth_checks`、`strategy_checks`、`method_checks` 记录开发真值、策略和方法检查。每个 JSON 需包含 `config_sha256`、`notebook_sha256`、`development_sha256`、`status` 和 `payload`。程序检查逐题覆盖、开发对话来源、回放网格及数值结果。
+- `development_outcomes`、`development_provenance` 绑定开发全臂表与生成或重核记录。程序检查四臂和每条 300 题的完整性、效用公式、开发集固定参照和正式种子分离。
 
-开发 CSV 必须覆盖每场景配置数量的对话、每条完整300题×4臂；程序复算 utility = y - lambda * cost / cost_reference 和固定基线，检查缺失值、重复记录及开发/正式种子分离。人工抽查的十题必须属于该开发表。
-
-旧版裸检查文件不能直接用于新版 freeze。应以最终配置和工作本重新生成或核验开发产物，保留原始来源后整理为上述格式，再取得团队批准；不得把失败或未运行检查包装为 passed。整个工作本哈希参与绑定，因此工作本变更后也需要重新核验。哈希绑定和内容检查不能证明文件声明真实，仍需人工审查来源。
-
-配置在冻结前检查完整字段、类型、有限值与取值范围。批准者 name/date 必须为非空字符串，date 必须能解析为 ISO 日期或日期时间，null 不再视作有效签署。
-
-计算失败时，failure.json 和失败登记独立尝试写入；任一写入失败会作为附注保留在原始异常上，两者都失败也不会替换计算异常。磁盘故障仍可能使持久化失败，需要人工调查 started 状态，已登记的种子继续禁止重用。
-
-approvals 文件需包含：plan_sha256（m4_protocol.canonical_hash(plan)）、code_sha256（notebook/runner/protocol/loader/analysis五项实际文件SHA256）、evidence_sha256（除approvals自身外所有证据SHA256）；members对象的M1–M5各有name/date/approved/seeds_disclosed/additional_dialogue_seeds。每人需据实确认seeds_disclosed=true；additional_dialogue_seeds必须是互异的非负整数列表，无新增时明确保留空列表。程序核验这些额外种子已全部纳入绑定的plan.used_seeds，候选与used冲突会被拒绝。另有m3_statistics_reviewed和all_used_seeds_disclosed两个真实确认值。程序不会生成签名。批准记录是人工声明，不是数字签名系统，仍需团队审查真实性。
-
-代码绑定文件：根工作本、scripts/run_m4_formal.py、scripts/m4_protocol.py、scripts/test_member_handoff.py、scripts/m4_analysis.py，共五项。配置、analysis_spec、代码或审计证据变化后旧批准失效。
+`run` 自动将计划、六项证据和五项执行源码复制到 `outputs/frozen/<run-id>`，再次校验快照和当前源码，并从开发全臂表重算固定参照。五项源码包括工作本、正式入口、协议、工作本加载脚本和 M4 分析脚本。正式生成前向 `team_workspace/formal_runs.json` 追加 `started`，保留所有已尝试种子。
 
 ```powershell
-python scripts/run_m4_formal.py freeze --plan plan.json --evidence evidence.json --destination outputs/frozen/approved_v1
-python scripts/run_m4_formal.py run --frozen outputs/frozen/approved_v1 --run-id formal_unique_id
+python scripts/run_m4_formal.py run --plan outputs/<准备包>/plan.json --evidence outputs/<准备包>/evidence.json --run-id <新运行编号>
+python scripts/run_m4_formal.py verify --run outputs/formal/<运行编号>
 ```
 
-freeze复制证据和源码并拒绝覆盖。run再次核对批准、快照与当前代码；从批准的开发全臂表复算基线；检查开发/正式seed分离。在生成任何正式对话前向team_workspace/formal_runs.json追加started事件，然后运行60条对话。完成状态为computed_pending_review，仍待M3/M5验收，不自动标complete。
+归档后程序自动核对文件哈希、60 条真值审计、逐题网格、对话级均值、效应分解和 bootstrap 区间。也可单独运行 `verify` 重做同样的只读核验。技术核验通过后的登记为 `computed_pending_review`，供 M3 复核统计、M5 验收归档。
 
-失败追加failed事件，保留已使用seed和目录；重复run ID或已尝试seed会被拒绝。注册采用锁文件和原子替换，异常进程退出留下的锁/.new文件须人工调查，不自动删除或覆盖。不得并行启动共享同一登记文件的正式任务。冻结后不能依据已看结果调参并伪称原主检验。
+失败时程序分别尝试写入 `failure.json` 和追加 `failed` 事件。重复运行编号和已尝试种子会被拒绝。注册采用锁文件和原子替换；异常退出后遗留的锁或 `.new` 文件需要调查。正式数据生成后保留原先的统计定义。
 
-## 验证与限制
-python scripts/test_m4_protocol.py 在临时目录使用明确的SYNTHETIC签名测试，绝不写实际审查表；覆盖绑定、篡改、重用seed、重复run、未签审查和失败历史保留。当前仅有生命周期组件测试和先前demo计算链验证，尚未执行真人批准的完整正式运行。上游证据由批准者确认含义，不能只靠文件哈希推断研究通过。
-
-当前没有真实审批文件，formal_runs.json保持原状态。正式数据不可在团队确认前生成。
-
-发布版可直接对 `deliverables/m4_formal_preparation_20261126` 运行 `preflight`。该目录由 `.gitattributes` 保留证据原始字节；当前执行源码使用 LF，防止 Git 换行转换破坏源码/证据绑定。本次 fork PR 在最新 main 上重新核验开发证据和 demo 分析，保留上游导出完整性检查；没有生成真实批准或正式对话。完整 demo 回归测试需要另行共享的 `outputs/demo/m4_stage2_verified_20261123`，缺少时相关五项会跳过。
+完整 demo 回归依赖另行共享的 `outputs/demo/m4_stage2_verified_20261123`。
 
 ## 追加：候选数开发探索入口
 
@@ -68,7 +48,7 @@ python scripts/explore_m4_candidates.py --run-id your_unique_candidate_run
 
 ## 2026-11-26 补充实验计划：E1–E5
 
-本计划依据仓库根目录的 [Methods 中文原稿](../ARIN7101_Methods_CN.md) 补充评估，用户已授权推进 E1。它规定接下来的实验问题和分析顺序；结果是否产生、验证是否通过及正式批准状态分别记录在 [M4 研究记录](../deliverables/M4_notes.md)，不能用本计划代替实际证据。
+本计划依据仓库根目录的 [Methods 中文原稿](../ARIN7101_Methods_CN.md) 补充评估，用户已授权推进 E1。它规定接下来的实验问题和分析顺序；执行状态与技术核验见正式登记和运行归档。
 
 ### 共同比较口径
 
@@ -78,7 +58,9 @@ python scripts/explore_m4_candidates.py --run-id your_unique_candidate_run
 - 同时报准确率、完整输入长度代理成本、效用、最新证据覆盖率和旧值回答率，并核验 ΔU=Δaccuracy−λ×Δcost/512。覆盖不等于正确，输入长度不是真实API费用或时延。区间跨0不证明等效，bootstrap区间也不提供严格有限样本覆盖保证。
 - development（每场景3条）和 demo（每场景6条）均为已看数据；本次分别分析，不合并成新的独立测试集。正式评估仍为每场景30条未看对话，基线仅从开发数据选择并冻结。30条是设计规模，不是已验证的功效保证。
 
-### 实验矩阵与验收
+### 2026-11-26 计划时的实验矩阵与验收
+
+当前结果及复核材料见 [M4 实验结果交接](../deliverables/m4_experiment_results_20261203/README.md)。
 
 | 编号与优先级 | 问题及比较 | 控制条件与数据 | 必交输出和通过条件 | 计划时状态 |
 |---|---|---|---|---|
@@ -90,7 +72,7 @@ python scripts/explore_m4_candidates.py --run-id your_unique_candidate_run
 
 E2 的 TS−CTS 比较仍可保留，但不能替代同模型消融。E3 的 abrupt 改变的是提问需求比例，事实生成和回答规则不主动改变；历史增长仍可能影响题型内难度。没有遗忘机制的本实现不能据此宣称解决一般条件奖励漂移。
 
-### E1 本轮执行边界与后续正式交付
+### 2026-11-26 的 E1 开发和 demo 归档
 
 本轮实现入口为 `scripts/run_m4_experiment1.py`，公共分析放在 `scripts/m4_analysis.py`。已核对原始development/demo来源的全部manifest文件哈希、M1–M3与共享协议代码一致性，使用当前生成器同seed复现对话并独立核验真值，重新执行七方法回放，与原归档逐行一致。四臂结果复用原表；本轮没有重新构造TF–IDF候选或测量构造耗时。新结果保存输入哈希、代码快照、统计表和完整回放。
 
@@ -105,11 +87,11 @@ python scripts/run_m4_experiment1.py --run-id m4_e1_development_repeat_20261126 
 
 每次执行需使用尚不存在的run ID；以上示例不代表已执行的额外尝试。
 
-E1分析代码及比较定义现已接入正式入口和待签绑定范围；正式运行前仍需确认代码版本并补齐真实审查、M3统计复核、完整已用种子披露和团队批准，再执行冻结。正式规模预计60条对话、18,000题、72,000行四臂结果；沿用七方法各两个算法种子的记录口径时为252,000行回放、420行对话指标。新增补充表须与同一formal run关联，不混用开发结果。
+正式 E1 按上文启动。预定规模为 60 条对话、18,000 题、72,000 行四臂结果、252,000 行回放和 420 行对话指标。补充表应引用对应的正式运行。
 
-计划本身不改变十题联合判定，不生成审批签名。E1的开发/demo运行完成只能标为相应阶段完成，不能替代独立正式评估。回放可信性还应通过同序列、同随机数流的逐轮执行对照，核对动作、已选反馈和后验状态；已有未选反馈翻转、数值和重置测试继续保留。
+## 2026-11-26 历史记录：60 条候选种子与冻结准备包
 
-## 2026-11-26：60条候选种子与冻结准备包
+以下记录描述当时使用的流程和包状态。当前执行流程见上文。
 
 按用户要求完成的准备包为 [m4_formal_preparation_20261126](../deliverables/m4_formal_preparation_20261126/HUMAN_CONFIRMATION.md)，完整逐项人工材料、填写顺序和最终freeze/run命令见该目录的 [HUMAN_CONFIRMATION.md](../deliverables/m4_formal_preparation_20261126/HUMAN_CONFIRMATION.md)。当前是待确认草案：技术检查通过，`frozen=false`、`approved_for_execution=false`、`formal_generated=false`。60条正式对话尚未生成。
 

@@ -1,0 +1,9 @@
+scenario,comparison,method,reference,metric,n,effect,independent_unit,analysis_role,family_adjusted,wins,losses,ties,non_ties,conditional_win_rate,p_value,tie_tolerance,status,hypothesis
+stable,cts_vs_fixed,LaplaceCTS,recent_short,utility,30,0.04493505859375002,dialogue,exploratory,False,30,0,0,30,1.0,1.862645149230957e-09,1e-12,ok,P(win | non-tie)=0.5 for independent dialogues
+stable,cts_vs_ts,LaplaceCTS,TS,utility,30,0.05713292100694444,dialogue,exploratory,False,30,0,0,30,1.0,1.862645149230957e-09,1e-12,ok,P(win | non-tie)=0.5 for independent dialogues
+stable,cts_vs_router,LaplaceCTS,RuleRouter,utility,30,-0.03240142144097221,dialogue,exploratory,False,0,30,0,30,0.0,1.862645149230957e-09,1e-12,ok,P(win | non-tie)=0.5 for independent dialogues
+stable,ts_vs_fixed,TS,recent_short,utility,30,-0.012197862413194434,dialogue,exploratory,False,3,27,0,30,0.1,8.430331945419312e-06,1e-12,ok,P(win | non-tie)=0.5 for independent dialogues
+abrupt,cts_vs_fixed,LaplaceCTS,resolved_tfidf,utility,30,0.05430832248263887,dialogue,exploratory,False,30,0,0,30,1.0,1.862645149230957e-09,1e-12,ok,P(win | non-tie)=0.5 for independent dialogues
+abrupt,cts_vs_ts,LaplaceCTS,TS,utility,30,0.1417693142361111,dialogue,exploratory,False,30,0,0,30,1.0,1.862645149230957e-09,1e-12,ok,P(win | non-tie)=0.5 for independent dialogues
+abrupt,cts_vs_router,LaplaceCTS,RuleRouter,utility,30,-0.02864046223958335,dialogue,exploratory,False,2,28,0,30,0.06666666666666667,8.67992639541626e-07,1e-12,ok,P(win | non-tie)=0.5 for independent dialogues
+abrupt,ts_vs_fixed,TS,resolved_tfidf,utility,30,-0.08746099175347223,dialogue,exploratory,False,0,30,0,30,0.0,1.862645149230957e-09,1e-12,ok,P(win | non-tie)=0.5 for independent dialogues

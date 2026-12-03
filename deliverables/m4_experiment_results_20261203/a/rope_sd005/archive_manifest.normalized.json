@@ -1,0 +1,72 @@
+{
+  "experiment": "A",
+  "operation": "analysis_only",
+  "source_run": "outputs/formal/m4_e1_formal_20261203_v1",
+  "source_manifest_sha256": "f8334a0b11118cf6a693a0f5227413779ae0d5f9dd594b11887178b03fc6ac1d",
+  "source_mode": "formal",
+  "fixture": false,
+  "config": {
+    "T": 300,
+    "n_dev_per_scenario": 3,
+    "n_demo_per_scenario": 6,
+    "n_formal_per_scenario": 30,
+    "dev_seed": 130000,
+    "demo_seed": 730000,
+    "formal_seed": 930000,
+    "algorithm_seeds": [
+      17,
+      37
+    ],
+    "p_recent_stable": 0.9,
+    "p_recent_abrupt_before": 0.9,
+    "p_recent_abrupt_after": 0.1,
+    "update_probability": 0.25,
+    "initial_conflict_fraction": 0.25,
+    "budgets": {
+      "recent_short": 128,
+      "recent_long": 512,
+      "tfidf": 256,
+      "resolved_tfidf": 256
+    },
+    "lambda": 0.5,
+    "cost_reference": 512,
+    "refit_every": 5,
+    "prior_precision": 1.0,
+    "bootstrap_seed": 2026,
+    "n_bootstrap": 2000
+  },
+  "baselines": {
+    "abrupt": "resolved_tfidf",
+    "stable": "recent_short"
+  },
+  "variant": "default",
+  "creates_dialogues": false,
+  "inference": "supplementary exploratory analysis",
+  "status": "computed_pending_review",
+  "mode": "development",
+  "formal_generated": false,
+  "created_utc": "2026-12-03T12:01:02.797442+00:00",
+  "files": {
+    "config/analysis_plan.json": "63348d33be1d34fffa012494afaebeb838473ece034b77683b0f9fb34d46c007",
+    "config/code/ARIN7101_Context_Bandit_Release_Notebook.ipynb": "a8f7d7307827113a066b5701d3c443480e02acf9bb1537f838760fa996d44354",
+    "config/code/m4_analysis.py": "8641622ccd7c5ac9e6e4d2459f9c57fa314fabf4120ca407a2443714f1ecb83b",
+    "config/code/m4_experiment_plan.py": "01119734abe3e5d57d2ce2a369fd15754ae3d537a2a6f0693cd6fa012ed78400",
+    "config/code/m4_protocol.py": "2d8e3bb50f28a8de6a2793f12967cee111d8472a1abddd283ca964b46b856d5b",
+    "config/code/m4_statistics.py": "40f623b986884d3550a230b8c5bd58e5bbb29cd14de9857c7385b282f7607cb7",
+    "config/code/m4_subgroups.py": "442881e7b61e076241e806218a4455345dea2d8824ffbf34bf842c4821612e8a",
+    "config/code/m4_temporal.py": "c479f53fd21c724d22687abf49a3a73d0af0f3ef8166a9a87e60460b79d6ebed",
+    "config/code/m4_validation.py": "e2b72a69ddcf071459ffde96063d09b0865f3f544d12650262d460981d829872",
+    "config/code/m4_variants.py": "7b94d98563deb24f43ac446f4ac77ab06e507fff8c8163525e4d635083bfe5a0",
+    "config/code/run_m4_experiment1.py": "a104dba0dee4ea31b672cd32544fe84311790e164f94ee3fd526c1c79f76e328",
+    "config/code/run_m4_formal.py": "ccf29adad2db1309f029366b3021bfc29ea27fef669191ddabf3b880726f67c6",
+    "config/code/run_m4_stages.py": "96731427221cd6f3177434d8f9f14674197f875893738f50540380b29f1d4cf0",
+    "config/code/test_member_handoff.py": "55be95dfabbb1f9468feca772eb8500dd67143f6c9b566e57c39e354b7d80e9d",
+    "config/environment.json": "7f43ed5d074550348acdf95ca9f6881c9fcc2920ccd9ed992472b3c63a0936a0",
+    "config/source_manifest.json": "f8334a0b11118cf6a693a0f5227413779ae0d5f9dd594b11887178b03fc6ac1d",
+    "tables/oracle_cumulative_summary.csv": "72fd8822c25c38087c95dfa0f3f853fa5d6d4aa532674728d3a0247bd76733a0",
+    "tables/oracle_dialogue_curves.csv": "243c1b547d44fe84819372e08f669853e82b50ae0430baac5342eff5300b1a41",
+    "tables/oracle_episode_metrics.csv": "fccebd2871ab949936e6f79b5ca325f2cdac5ef154d4ffb6082f2b4da751b382",
+    "tables/oracle_trajectory_gaps.csv": "8c24a1cfdbcf96dfb56df178ac7e0268106ac3c472a981c4def0491871829e10",
+    "tables/statistical_rope.csv": "48b53b8a98b04f20619e01f7d1aa8c5e3678824807fb5d12a358cfb94a62344d"
+  }
+}

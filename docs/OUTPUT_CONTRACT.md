@@ -1,5 +1,4 @@
-# 输出与接口契约（导出、校验及统计代码待成员实现）
-当前没有完成run。本页规定交接格式，不提供答案实现。
+# 输出与接口契约
 
 ## 路径
 统一outputs/<mode>/<run_id>/，mode为development/demo/formal；子目录data/tables/audit/config/figures/reports。第0节提供init_run创建六个目录和config/environment.json；artifact_path统一取路径；save_json/save_csv统一UTF-8并拒绝覆盖。专用序列化、研究计算和manifest生成仍由成员实现。development/demo同环境可重复初始化，formal只允许新目录；失败记录保留。默认outputs/development/local_setup仅用于首次配置。M5读取明确SOURCE_RUN，不初始化或改写M4的上游目录。
@@ -27,7 +26,7 @@ y为0/1；C包含共同指令、上下文、问题；U=y−0.5C/512；coverage�
 | M2 | tables/development_outcomes.csv、tables/strategy_by_query.csv | 回放输入和开发选择 |
 | M2/M1 | audit/audit_examples.json、audit/audit_review.csv、audit/strategy_checks.json | 10题完整证据、人工双签、策略检查 |
 | M3 | audit/method_checks.json、tables/development_replay.csv | 数值/反馈核查与联调 |
-| M4 | config/frozen_config.json、config/notebook_snapshot.ipynb、audit/review_snapshot.json | 测试前保存配置、无输出源码和人工证据 |
+| M4 | config/frozen_config.json、config/notebook_snapshot.ipynb、config/frozen_inputs/、audit/technical_validation.json | 记录执行计划、源码、开发证据及运行前技术检查。旧版归档使用 audit/review_snapshot.json |
 | M4 | data/evaluation_dialogues.jsonl.gz、tables/evaluation_outcomes.csv、tables/replay.csv | 同run数据与回放 |
 | M4 | tables/episode_metrics.csv、tables/primary_effects.csv、tables/secondary_effects.csv、tables/method_summary.csv | 聚合、主次区间、完整对照 |
 | M4 | reports/M4_handoff.md、manifest.json | 实际判断与完整性/来源 |

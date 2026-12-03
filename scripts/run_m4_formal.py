@@ -1,4 +1,4 @@
-"""Freeze approved inputs or run a new registered formal attempt."""
+"""Run a registered E1 attempt from technical evidence and verify its archive."""
 import argparse
 import gzip
 import json
@@ -6,7 +6,7 @@ import platform
 import sys
 from pathlib import Path
 from importlib.metadata import version
-from m4_protocol import freeze, verify_frozen, register_event, digest, write_new, record_failure
+from m4_protocol import freeze, verify_frozen, register_event, digest, record_failure
 from m4_analysis import METRICS, paired_comparisons, validate_outcomes, validate_replay
 from test_member_handoff import ROOT, load
 sys.path.insert(0, str(ROOT))
@@ -30,9 +30,9 @@ def _markdown_table(frame):
 
 
 def build_analysis_artifacts(ns, outcomes, replay, baselines, cfg, expected_seeds):
-    """Build E1 tables without generating data, approving, or writing files.
+    """Build E1 tables without generating data or writing files.
 
-    expected_seeds comes from the approved plan in a formal run; neither missing
+    expected_seeds comes from the frozen plan in a formal run. Neither missing
     dialogues nor globally missing methods/seeds may be inferred away from data.
     The original notebook function retains its primary-bootstrap RNG sequence.
     """
@@ -78,6 +78,123 @@ def build_analysis_artifacts(ns, outcomes, replay, baselines, cfg, expected_seed
     }
 
 
+def freeze_inputs(plan_path, evidence_path, destination):
+    evidence_path = evidence_path.resolve()
+    evidence = {name: evidence_path.parent / path for name, path in
+                json.loads(evidence_path.read_text(encoding='utf-8')).items()}
+    plan = json.loads(plan_path.read_text(encoding='utf-8'))
+    return freeze(plan, evidence, code_paths(), destination)
+
+
+def verify_run(target):
+    """Read the exported bytes and independently rebuild the formal statistics."""
+    import pandas as pd
+    from m5_query_selection import checked_table
+    from m5_raw import load_raw_run
+
+    target = Path(target).resolve()
+    checked = load_raw_run(target)
+    if checked['mode'] != 'formal':
+        raise ValueError('Expected a complete formal archive')
+    manifest = checked['manifest']
+    frozen = json.loads((target/'config/frozen_config.json').read_bytes())
+    plan = frozen['plan']
+    truth_name = 'audit/truth_checks.json'
+    if truth_name not in manifest['files']:
+        raise ValueError('Unbound formal truth audit')
+    truth = json.loads((target/truth_name).read_bytes())
+    expected = {(scenario, seed) for scenario, seeds in plan['evaluation_seeds'].items() for seed in seeds}
+    if (len(truth) != len(expected) or {(row['scenario'], row['seed']) for row in truth} != expected
+            or any(row['passed'] is not True or row['question_count'] != plan['config']['T']
+                   or row.get('errors') for row in truth)):
+        raise ValueError('Formal truth audit coverage differs from the frozen plan')
+
+    differences = ['delta_' + name for name in METRICS]
+    for table, details, keys, columns in [
+            ('paired_dialogue_differences', 'differences', ['scenario','seed','comparison'], ['reference', *differences]),
+            ('effect_decomposition', 'decomposition', ['scenario','comparison','reference'], differences)]:
+        name = f'tables/{table}.csv'
+        if name not in manifest['files']:
+            raise ValueError('Unbound formal output: ' + name)
+        checked_table(checked['tables'][details], pd.read_csv(target/name), keys, columns, table)
+
+    return dict(status='verified_pending_member_review', run_id=manifest['run_id'],
+                review_policy=manifest.get('review_policy', 'legacy_preapproved'),
+                manifest_sha256=checked['manifest_sha256'], plan_sha256=manifest['plan_sha256'],
+                verified_files=checked['verified_files'], counts=manifest['counts'],
+                questions=sum(row['question_count'] for row in truth),
+                dialogue_metrics_rows=len(checked['tables']['episode_metrics']),
+                truth_audits_passed=len(truth), raw_trajectories_verified=checked['raw_trajectories_verified'],
+                bootstrap_recomputed=checked['bootstrap_recomputed'],
+                primary_effects=checked['tables']['primary'].to_dict('records'))
+
+
+def run_formal(run_id, frozen_path):
+    frozen=verify_frozen(frozen_path)
+    for name,path in code_paths().items():
+        if digest(path)!=frozen['files']['code/'+name]:
+            raise ValueError('Current code differs from execution snapshot: '+name)
+    plan=frozen['plan'];cfg=plan['config']
+    ns=load(code_paths()['notebook'],'m2');ns.update(load(code_paths()['notebook'],'m3'))
+    nb=json.loads(code_paths()['notebook'].read_text(encoding='utf-8'))
+    exec(''.join(next(c['source'] for c in nb['cells'] if c.get('id')=='m4-experiment-skeleton')),ns)
+    # Recompute baselines from the development table in the execution snapshot.
+    development=ns['pd'].read_csv(frozen_path/'evidence'/'development_outcomes')
+    if ns['choose_fixed_baselines'](development)!=plan['baselines']:
+        raise ValueError('Baseline does not match snapshotted development data')
+    if set(development.seed) & {s for v in plan['evaluation_seeds'].values() for s in v}:
+        raise ValueError('Development/evaluation seed overlap')
+    target=ROOT/'outputs'/'formal'/run_id
+    if target.exists():raise FileExistsError(target)
+    registry=ROOT/'team_workspace'/'formal_runs.json'
+    seeds=[s for v in plan['evaluation_seeds'].values() for s in v]
+    review_policy=frozen.get('review_policy','legacy_preapproved')
+    register_event(registry,dict(run_id=run_id,status='started',evaluation_seeds=seeds,
+        plan_sha256=frozen['plan_sha256'],frozen_sha256=digest(frozen_path/'frozen_config.json'),review_policy=review_policy))
+    try:
+        target.mkdir(parents=True,exist_ok=False)
+        print(f'Auditing {len(seeds)} formal dialogues.',flush=True)
+        episodes=[ns['generate_episode'](seed,scenario,cfg) for scenario,ss in plan['evaluation_seeds'].items() for seed in ss]
+        truth=[ns['audit_truth'](e) for e in episodes]
+        if not all(t['passed'] for t in truth):raise ValueError('Truth audit failed')
+        print('Evaluating the four arms and replaying the seven methods.',flush=True)
+        outcomes,replay=ns['run_evaluation'](episodes,ns['METHODS'],cfg['algorithm_seeds'],cfg)
+        artifacts=build_analysis_artifacts(ns,outcomes,replay,plan['baselines'],cfg,plan['evaluation_seeds'])
+        artifacts.update({
+            'data/evaluation_dialogues.jsonl.gz':gzip.compress(('\n'.join(json.dumps(e) for e in episodes)+'\n').encode(),mtime=0),
+            'audit/truth_checks.json':json.dumps(truth),
+            'config/frozen_config.json':(frozen_path/'frozen_config.json').read_bytes(),
+            'config/notebook_snapshot.ipynb':code_paths()['notebook'].read_bytes()})
+        if review_policy=='post_run':
+            artifacts['audit/technical_validation.json']=json.dumps(dict(
+                plan_sha256=frozen['plan_sha256'], review_policy=review_policy,
+                technical_checks='passed', formal_generated=False,
+                dialogues=len(seeds), questions=len(seeds)*cfg['T']))
+        else:
+            artifacts['audit/review_snapshot.json']=(frozen_path/'evidence'/'approvals').read_bytes()
+        for relative in frozen['files']:
+            artifacts['config/frozen_inputs/'+relative]=(frozen_path/relative).read_bytes()
+        env=dict(python=platform.python_version(),packages={k:version(k) for k in ['numpy','pandas','scipy','scikit-learn']})
+        artifacts['config/environment.json']=json.dumps(env)
+        metadata=dict(mode='formal',run_id=run_id,config=cfg,baselines=plan['baselines'],
+            analysis_spec=plan['analysis_spec'],
+            frozen_directory=str(frozen_path.resolve()),plan_sha256=frozen['plan_sha256'],
+            code_sha256=digest(code_paths()['notebook']),environment=env,
+            seeds=dict(evaluation=seeds,algorithm=cfg['algorithm_seeds'],development=sorted(map(int,development.seed.unique()))),
+            counts=dict(dialogues=len(episodes),outcomes=len(outcomes),replay=len(replay)))
+        if review_policy=='post_run':
+            metadata['review_policy']=review_policy
+        ns['export_run'](target,artifacts,metadata)
+        print('Rebuilding statistics from the exported archive.',flush=True)
+        verified=verify_run(target)
+        register_event(registry,dict(run_id=run_id,status='computed_pending_review',
+            manifest_sha256=verified['manifest_sha256'], post_run_verification=verified['status']))
+        return verified
+    except BaseException as exc:
+        record_failure(target, registry, run_id, seeds, exc)
+        raise
+
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     commands=parser.add_subparsers(dest='command',required=True)
@@ -86,67 +203,33 @@ def main():
     prep.add_argument('--evidence',type=Path,required=True,help='JSON mapping evidence names to paths relative to this file')
     prep.add_argument('--destination',type=Path,required=True)
     run=commands.add_parser('run')
-    run.add_argument('--frozen',type=Path,required=True)
+    source=run.add_mutually_exclusive_group(required=True)
+    source.add_argument('--frozen',type=Path)
+    source.add_argument('--plan',type=Path)
+    run.add_argument('--evidence',type=Path)
     run.add_argument('--run-id',required=True)
+    verify=commands.add_parser('verify')
+    verify.add_argument('--run',type=Path,required=True)
     args=parser.parse_args()
-    if args.command=='freeze':
-        evidence={k:(args.evidence.resolve().parent/v).resolve() for k,v in json.loads(args.evidence.read_text(encoding='utf-8')).items()}
-        freeze(json.loads(args.plan.read_text(encoding='utf-8')),evidence,code_paths(),args.destination)
-        print('Frozen approved plan:',args.destination)
+    if args.command=='verify':
+        print(json.dumps(verify_run(args.run),ensure_ascii=False,indent=2,allow_nan=False))
         return
-    frozen=verify_frozen(args.frozen)
-    for name,path in code_paths().items():
-        if digest(path)!=frozen['files']['code/'+name]:
-            raise ValueError('Current code differs from approved snapshot: '+name)
+    if args.command=='freeze':
+        freeze_inputs(args.plan,args.evidence,args.destination)
+        print('Frozen execution inputs:',args.destination)
+        return
     if not args.run_id.replace('-','').replace('_','').isalnum():
-        raise ValueError('Invalid run ID')
-    plan=frozen['plan'];cfg=plan['config']
-    ns=load(code_paths()['notebook'],'m2');ns.update(load(code_paths()['notebook'],'m3'))
-    nb=json.loads(code_paths()['notebook'].read_text(encoding='utf-8'))
-    exec(''.join(next(c['source'] for c in nb['cells'] if c.get('id')=='m4-experiment-skeleton')),ns)
-    # Recompute baselines from exactly the approved development table, never test data.
-    development=ns['pd'].read_csv(args.frozen/'evidence'/'development_outcomes')
-    if ns['choose_fixed_baselines'](development)!=plan['baselines']:
-        raise ValueError('Baseline does not match approved development data')
-    if set(development.seed) & {s for v in plan['evaluation_seeds'].values() for s in v}:
-        raise ValueError('Development/evaluation seed overlap')
-    target=ROOT/'outputs'/'formal'/args.run_id
-    if target.exists():raise FileExistsError(target)
-    registry=ROOT/'team_workspace'/'formal_runs.json'
-    seeds=[s for v in plan['evaluation_seeds'].values() for s in v]
-    register_event(registry,dict(run_id=args.run_id,status='started',evaluation_seeds=seeds,
-        plan_sha256=frozen['plan_sha256'],frozen_sha256=digest(args.frozen/'frozen_config.json')))
-    try:
-        target.mkdir(parents=True,exist_ok=False)
-        episodes=[ns['generate_episode'](seed,scenario,cfg) for scenario,ss in plan['evaluation_seeds'].items() for seed in ss]
-        truth=[ns['audit_truth'](e) for e in episodes]
-        if not all(t['passed'] for t in truth):raise ValueError('Truth audit failed')
-        outcomes,replay=ns['run_evaluation'](episodes,ns['METHODS'],cfg['algorithm_seeds'],cfg)
-        artifacts=build_analysis_artifacts(ns,outcomes,replay,plan['baselines'],cfg,plan['evaluation_seeds'])
-        artifacts.update({
-            'data/evaluation_dialogues.jsonl.gz':gzip.compress(('\n'.join(json.dumps(e) for e in episodes)+'\n').encode(),mtime=0),
-            'audit/truth_checks.json':json.dumps(truth),
-            'config/frozen_config.json':(args.frozen/'frozen_config.json').read_bytes(),
-            'config/notebook_snapshot.ipynb':code_paths()['notebook'].read_bytes(),
-            'audit/review_snapshot.json':(args.frozen/'evidence'/'approvals').read_bytes()})
-        for relative in frozen['files']:
-            artifacts['config/frozen_inputs/'+relative]=(args.frozen/relative).read_bytes()
-        env=dict(python=platform.python_version(),packages={k:version(k) for k in ['numpy','pandas','scipy','scikit-learn']})
-        artifacts['config/environment.json']=json.dumps(env)
-        metadata=dict(mode='formal',run_id=args.run_id,config=cfg,baselines=plan['baselines'],
-            analysis_spec=plan['analysis_spec'],
-            frozen_directory=str(args.frozen.resolve()),plan_sha256=frozen['plan_sha256'],
-            code_sha256=digest(code_paths()['notebook']),environment=env,
-            seeds=dict(evaluation=seeds,algorithm=cfg['algorithm_seeds'],development=sorted(map(int,development.seed.unique()))),
-            counts=dict(dialogues=len(episodes),outcomes=len(outcomes),replay=len(replay)))
-        manifest=ns['export_run'](target,artifacts,metadata)
-        for name,sha in manifest['files'].items():
-            if digest(target/name)!=sha:raise ValueError('Archive hash mismatch')
-        register_event(registry,dict(run_id=args.run_id,status='computed_pending_review',manifest_sha256=digest(target/'manifest.json')))
-        print(target)
-    except BaseException as exc:
-        record_failure(target, registry, args.run_id, seeds, exc)
-        raise
+        run.error('Invalid run ID')
+    if (args.evidence is None)!=(args.plan is None):
+        run.error('--plan and --evidence must be used together')
+    if (ROOT/'outputs'/'formal'/args.run_id).exists():
+        raise FileExistsError('Formal run already exists: '+args.run_id)
+    frozen_path=args.frozen
+    if args.plan is not None:
+        frozen_path=ROOT/'outputs'/'frozen'/args.run_id
+        freeze_inputs(args.plan,args.evidence,frozen_path)
+    result=run_formal(args.run_id,frozen_path)
+    print(json.dumps(result,ensure_ascii=False,indent=2,allow_nan=False))
 
 
 if __name__=='__main__':main()

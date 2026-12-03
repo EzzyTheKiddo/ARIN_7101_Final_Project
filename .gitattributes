@@ -15,3 +15,7 @@ reference/*.ipynb -text whitespace=cr-at-eol
 
 # Preserve exact bytes bound by the complete development evidence manifest.
 /deliverables/M4_full_development_20261126/** -text whitespace=cr-at-eol,-blank-at-eof
+
+# Retain exact result-table and evidence bytes for the formal results review.
+/deliverables/m4_experiment_results_20261203/** -text whitespace=cr-at-eol,-blank-at-eof
+/deliverables/m4_experiment_results_20261203/*.docx binary

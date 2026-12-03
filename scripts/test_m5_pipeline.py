@@ -158,33 +158,116 @@ class RawTests(unittest.TestCase):
 
 class FormalBindingTests(unittest.TestCase):
     def setUp(self):
-        # Existing protocol fixture uses only SYNTHETIC attestations in a temp directory.
-        self.fixture=protocol_fixture.ProtocolTests();self.fixture.setUp();self.addCleanup(self.fixture.doCleanups)
-        p=self.fixture;frozen=p.root/'frozen';protocol.freeze(p.plan,p.evidence,p.codes,frozen)
-        self.archive=p.root/'raw_archive';(self.archive/'config').mkdir(parents=True)
-        (self.archive/'audit').mkdir()
-        shutil.copyfile(frozen/'frozen_config.json',self.archive/'config/frozen_config.json')
-        shutil.copytree(frozen/'code',self.archive/'config/frozen_inputs/code')
-        shutil.copytree(frozen/'evidence',self.archive/'config/frozen_inputs/evidence')
-        shutil.copyfile(p.codes['notebook'],self.archive/'config/notebook_snapshot.ipynb')
-        shutil.copyfile(p.evidence['approvals'],self.archive/'audit/review_snapshot.json')
-        self.manifest=dict(config=p.plan['config'],baselines=p.plan['baselines'],analysis_spec=p.plan['analysis_spec'],
-            plan_sha256=protocol.canonical_hash(p.plan),code_sha256=protocol.digest(p.codes['notebook']))
-        self.files={x.relative_to(self.archive).as_posix() for x in self.archive.rglob('*') if x.is_file()}
+        self.fixture = protocol_fixture.ProtocolTests()
+        self.fixture.setUp()
+        self.addCleanup(self.fixture.doCleanups)
+        self.build_archive()
+
+    def build_archive(self, legacy=False):
+        fixture = self.fixture
+        spec = dict(plan=fixture.plan, plan_sha256=protocol.canonical_hash(fixture.plan))
+        self.archive = fixture.root / ('legacy_archive' if legacy else 'post_run_archive')
+        (self.archive / 'config').mkdir(parents=True)
+        shutil.copyfile(fixture.codes['notebook'], self.archive / 'config/notebook_snapshot.ipynb')
+        self.manifest = {key: fixture.plan[key] for key in ('config', 'baselines', 'analysis_spec')}
+        self.manifest.update(plan_sha256=spec['plan_sha256'], code_sha256=protocol.digest(fixture.codes['notebook']))
+        if legacy:
+            # Recreate the historical archive schema with fixture-only approvals.
+            files = {}
+            for category, sources in (('code', fixture.codes), ('evidence', fixture.evidence)):
+                for name, path in sources.items():
+                    relative = f'{category}/{name}'
+                    target = self.archive / 'config/frozen_inputs' / relative
+                    target.parent.mkdir(parents=True, exist_ok=True)
+                    shutil.copyfile(path, target)
+                    files[relative] = protocol.digest(target)
+            protocol.write_new(self.archive / 'config/frozen_config.json', dict(spec, files=files,
+                status='frozen_pending_execution'))
+            review = self.archive / 'audit/review_snapshot.json'
+            review.parent.mkdir()
+            shutil.copyfile(fixture.evidence['approvals'], review)
+        else:
+            evidence = {name: path for name, path in fixture.evidence.items() if name != 'approvals'}
+            frozen = fixture.root / 'frozen'
+            protocol.freeze(fixture.plan, evidence, fixture.codes, frozen)
+            shutil.copyfile(frozen / 'frozen_config.json', self.archive / 'config/frozen_config.json')
+            for category in ('code', 'evidence'):
+                shutil.copytree(frozen / category, self.archive / 'config/frozen_inputs' / category)
+            self.manifest['review_policy'] = 'post_run'
+            validation = protocol.validate_plan(fixture.plan, evidence, fixture.codes)
+            protocol.write_new(self.archive / 'audit/technical_validation.json',
+                dict(validation, plan_sha256=spec['plan_sha256'], review_policy='post_run'))
+        self.manifest['files'] = {path.relative_to(self.archive).as_posix(): query.digest(path)
+            for path in self.archive.rglob('*') if path.is_file()}
+
     def bound(self,name):
-        query.require(name in self.files,'not bound');return self.archive/name
+        query.require(name in self.manifest['files'], 'not bound')
+        return self.archive / name
+
+    def edit_bound_json(self, name, change):
+        path = self.bound(name)
+        data = query.read_json(path)
+        change(data)
+        path.write_text(json.dumps(data), encoding='utf-8')
+        self.manifest['files'][name] = query.digest(path)
+
     def test_formal_binding_portable_and_read_only(self):
         before={p:query.digest(p) for p in self.archive.rglob('*') if p.is_file()}
         plan,development=raw.formal_binding(self.archive,self.manifest,self.bound)
         self.assertEqual(plan,self.fixture.plan);self.assertEqual(len(development),2400)
+        self.assertFalse((self.archive / 'config/frozen_inputs/evidence/approvals').exists())
         self.assertEqual(before,{p:query.digest(p) for p in self.archive.rglob('*') if p.is_file()})
         self.assertFalse((self.fixture.root/'formal_runs.json').exists())
-    def test_missing_approval_or_changed_frozen_input(self):
-        self.files.remove('config/frozen_inputs/evidence/approvals')
-        with self.assertRaisesRegex(ValueError,'not bound'):raw.formal_binding(self.archive,self.manifest,self.bound)
-        self.files.add('config/frozen_inputs/evidence/approvals')
+
+    def test_changed_frozen_input_rejected(self):
         (self.archive/'config/frozen_inputs/code/notebook').write_text('tampered')
         with self.assertRaisesRegex(ValueError,'Frozen input'):raw.formal_binding(self.archive,self.manifest,self.bound)
+
+    def test_post_run_requires_bound_technical_snapshot(self):
+        self.manifest['files'].pop('audit/technical_validation.json')
+        with self.assertRaisesRegex(ValueError, 'not bound'):
+            raw.formal_binding(self.archive, self.manifest, self.bound)
+
+    def test_post_run_rejects_extra_approval_evidence(self):
+        approvals = self.archive / 'config/frozen_inputs/evidence/approvals'
+        shutil.copyfile(self.fixture.evidence['approvals'], approvals)
+        approval_hash = query.digest(approvals)
+        self.manifest['files']['config/frozen_inputs/evidence/approvals'] = approval_hash
+        self.edit_bound_json('config/frozen_config.json',
+            lambda data: data['files'].update({'evidence/approvals': approval_hash}))
+        with self.assertRaisesRegex(ValueError, 'exactly the execution evidence'):
+            raw.formal_binding(self.archive, self.manifest, self.bound)
+
+    def test_post_run_rejects_rehashed_technical_snapshot(self):
+        self.edit_bound_json('audit/technical_validation.json', lambda data: data.update(formal_generated=0))
+        with self.assertRaisesRegex(ValueError, 'Technical validation snapshot differs'):
+            raw.formal_binding(self.archive, self.manifest, self.bound)
+
+    def test_post_run_rejects_rehashed_failed_evidence(self):
+        evidence = 'config/frozen_inputs/evidence/truth_checks'
+        self.edit_bound_json(evidence, lambda data: data.update(status='failed'))
+        self.edit_bound_json('config/frozen_config.json',
+            lambda data: data['files'].update({'evidence/truth_checks': self.manifest['files'][evidence]}))
+        with self.assertRaisesRegex(ValueError, 'Failed/unbound evidence'):
+            raw.formal_binding(self.archive, self.manifest, self.bound)
+
+    def test_legacy_archive_requires_bound_approval_and_matching_review(self):
+        self.build_archive(legacy=True)
+        plan, development = raw.formal_binding(self.archive, self.manifest, self.bound)
+        self.assertEqual(plan, self.fixture.plan)
+        self.assertEqual(len(development), 2400)
+        self.edit_bound_json('audit/review_snapshot.json', lambda data: data.update(m3_statistics_reviewed=False))
+        with self.assertRaisesRegex(ValueError, 'Review snapshot differs'):
+            raw.formal_binding(self.archive, self.manifest, self.bound)
+        self.manifest['files'].pop('config/frozen_inputs/evidence/approvals')
+        with self.assertRaisesRegex(ValueError, 'not bound'):
+            raw.formal_binding(self.archive, self.manifest, self.bound)
+
+    def test_review_policy_must_match_frozen_inputs(self):
+        self.manifest.pop('review_policy')
+        with self.assertRaisesRegex(ValueError, 'Formal review policy differs'):
+            raw.formal_binding(self.archive, self.manifest, self.bound)
+
     def test_review_and_analysis_binding_cannot_be_relabeled(self):
         self.manifest['analysis_spec']=dict(self.manifest['analysis_spec'],version='wrong')
         with self.assertRaisesRegex(ValueError,'metadata differs'):raw.formal_binding(self.archive,self.manifest,self.bound)

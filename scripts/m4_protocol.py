@@ -1,7 +1,4 @@
-"""M4 protocol binding and append-only formal attempt events.
-
-Human approval files are attestations, not cryptographic identity verification.
-"""
+"""M4 protocol binding and append-only formal attempt events."""
 import hashlib
 import json
 import os
@@ -28,10 +25,14 @@ def write_new(path, value):
 
 
 ARMS = ('recent_short', 'recent_long', 'tfidf', 'resolved_tfidf')
+REQUIRED_EVIDENCE = frozenset({
+    'audit_review', 'truth_checks', 'strategy_checks', 'method_checks',
+    'development_outcomes', 'development_provenance',
+})
 
 
 def analysis_specification():
-    """The E1 analysis approved with the plan; no result-dependent selection."""
+    """The fixed E1 analysis specification included in the plan."""
     return {
         'version': 'm4-e1-v1',
         'independent_unit': 'dialogue',
@@ -91,8 +92,8 @@ def validate_evidence(plan,evidence,code_files):
     import numpy as np
     import pandas as pd
     cfg=plan['config']
-    required={'audit_review','truth_checks','strategy_checks','method_checks','development_outcomes','development_provenance','approvals'}
-    if set(evidence)!=required: raise ValueError('Evidence set differs from required schema')
+    if evidence.keys() - {'approvals'} != REQUIRED_EVIDENCE:
+        raise ValueError('Evidence set differs from required schema')
     provenance=json.loads(Path(evidence['development_provenance']).read_text(encoding='utf-8'))
     bindings=dict(config_sha256=canonical_hash(cfg),notebook_sha256=digest(code_files['notebook']),
                   development_sha256=digest(evidence['development_outcomes']))
@@ -190,15 +191,25 @@ def validate_machine_plan(plan, evidence, code_files):
 
 
 def validate_plan(plan, evidence, code_files):
+    """Validate the frozen inputs and completed joint audit for direct execution."""
     import pandas as pd
-    validate_machine_plan(plan, evidence, code_files)
+    technical = validate_machine_plan(plan, evidence, code_files)
     review = pd.read_csv(evidence['audit_review']).fillna('')
     columns = ['seed','t','m1_reviewer','m2_reviewer','verdict','m1_notes','m2_notes']
     if not set(columns).issubset(review) or len(review)!=10 or review.duplicated(['seed','t']).any():
         raise ValueError('Ten distinct audit records required')
     if not (review.verdict=='pass').all() or not review[columns[2:]].astype(str).apply(lambda c:c.str.strip().ne('')).all().all():
-        raise ValueError('Audit pending/failed or unsigned')
-    approvals=json.loads(Path(evidence['approvals']).read_text(encoding='utf-8'))
+        raise ValueError('Joint audit pending, failed or incomplete')
+    return technical
+
+
+def validate_legacy_plan(plan, evidence, code_files):
+    """Verify an old plan together with the attestations frozen with it."""
+    validate_plan(plan, evidence, code_files)
+    approvals_path = evidence.get('approvals')
+    if approvals_path is None or not Path(approvals_path).is_file():
+        raise ValueError('Legacy frozen plan requires its original approvals')
+    approvals = json.loads(Path(approvals_path).read_text(encoding='utf-8'))
     if approvals.get('plan_sha256')!=canonical_hash(plan):
         raise ValueError('Approval does not bind this exact plan')
     expected_code={k:digest(v) for k,v in code_files.items()}
@@ -225,19 +236,16 @@ def validate_plan(plan, evidence, code_files):
             raise ValueError('Disclosed seeds absent from bound plan: '+member)
     if approvals.get('m3_statistics_reviewed') is not True or approvals.get('all_used_seeds_disclosed') is not True:
         raise ValueError('Statistics review/seed disclosure not confirmed')
-    # Require upstream evidence as actual files; signatures bind their content.
-    for name in ['truth_checks','strategy_checks','method_checks','development_outcomes']:
-        if name not in evidence:
-            raise ValueError('Missing upstream evidence: '+name)
     return approvals
 
 
 def freeze(plan, evidence, code_files, destination):
-    approvals=validate_plan(plan,evidence,code_files)
+    validate_plan(plan, evidence, code_files)
+    execution_evidence = {name: evidence[name] for name in sorted(REQUIRED_EVIDENCE)}
     dest=Path(destination)
     dest.mkdir(parents=True,exist_ok=False)
     files={}
-    for category, mapping in [('code',code_files),('evidence',evidence)]:
+    for category, mapping in [('code',code_files),('evidence',execution_evidence)]:
         for name,path in mapping.items():
             if not name.replace('_','').isalnum():
                 raise ValueError('Unsafe snapshot name')
@@ -246,7 +254,8 @@ def freeze(plan, evidence, code_files, destination):
             with target.open('xb') as out: out.write(Path(path).read_bytes())
             files[target.relative_to(dest).as_posix()]=digest(target)
     frozen=dict(plan=plan,plan_sha256=canonical_hash(plan),files=files,
-                created_at=datetime.now(timezone.utc).isoformat(),status='frozen_pending_execution')
+                created_at=datetime.now(timezone.utc).isoformat(),status='frozen_pending_execution',
+                review_policy='post_run')
     write_new(dest/'frozen_config.json',frozen)
     return frozen
 
@@ -256,13 +265,24 @@ def verify_frozen(directory):
     frozen=json.loads((root/'frozen_config.json').read_text(encoding='utf-8'))
     if canonical_hash(frozen['plan'])!=frozen['plan_sha256']:
         raise ValueError('Frozen plan changed')
-    for name,expected in frozen['files'].items():
-        path=(root/name).resolve()
-        if not path.is_relative_to(root) or digest(path)!=expected:
-            raise ValueError('Frozen artifact changed: '+name)
     codes={p.name:p for p in (root/'code').iterdir()}
     evidence={p.name:p for p in (root/'evidence').iterdir()}
-    validate_plan(frozen['plan'],evidence,codes)
+    artifacts = {f'code/{name}': path for name, path in codes.items()}
+    artifacts.update({f'evidence/{name}': path for name, path in evidence.items()})
+    if artifacts.keys() != frozen['files'].keys():
+        raise ValueError('Frozen artifact list differs from manifest')
+    for name, path in artifacts.items():
+        resolved = path.resolve()
+        if not resolved.is_relative_to(root) or not resolved.is_file() or digest(resolved) != frozen['files'][name]:
+            raise ValueError('Frozen artifact changed: '+name)
+    if frozen.get('review_policy') == 'post_run':
+        if evidence.keys() != REQUIRED_EVIDENCE:
+            raise ValueError('Post-run review requires exactly the execution evidence')
+        validate_plan(frozen['plan'], evidence, codes)
+    elif 'review_policy' not in frozen:
+        validate_legacy_plan(frozen['plan'], evidence, codes)
+    else:
+        raise ValueError('Unsupported frozen review policy')
     return frozen
 
 

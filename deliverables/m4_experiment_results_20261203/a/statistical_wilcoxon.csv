@@ -1,0 +1,9 @@
+scenario,comparison,method,reference,metric,n,effect,independent_unit,analysis_role,family_adjusted,statistic,p_value,calculation,nonzero_n,tie_tolerance,status,warning,assumption
+stable,cts_vs_fixed,LaplaceCTS,recent_short,utility,30,0.04493505859375002,dialogue,exploratory,False,0.0,1.862645149230957e-09,exact,30,1e-12,ok,,Independent differences with a symmetric distribution about a common location
+stable,cts_vs_ts,LaplaceCTS,TS,utility,30,0.05713292100694444,dialogue,exploratory,False,0.0,1.862645149230957e-09,exact,30,1e-12,ok,,Independent differences with a symmetric distribution about a common location
+stable,cts_vs_router,LaplaceCTS,RuleRouter,utility,30,-0.03240142144097221,dialogue,exploratory,False,0.0,1.862645149230957e-09,exact,30,1e-12,ok,,Independent differences with a symmetric distribution about a common location
+stable,ts_vs_fixed,TS,recent_short,utility,30,-0.012197862413194434,dialogue,exploratory,False,19.0,5.718320608139038e-07,exact,30,1e-12,ok,,Independent differences with a symmetric distribution about a common location
+abrupt,cts_vs_fixed,LaplaceCTS,resolved_tfidf,utility,30,0.05430832248263887,dialogue,exploratory,False,0.0,1.862645149230957e-09,exact,30,1e-12,ok,,Independent differences with a symmetric distribution about a common location
+abrupt,cts_vs_ts,LaplaceCTS,TS,utility,30,0.1417693142361111,dialogue,exploratory,False,0.0,1.862645149230957e-09,exact,30,1e-12,ok,,Independent differences with a symmetric distribution about a common location
+abrupt,cts_vs_router,LaplaceCTS,RuleRouter,utility,30,-0.02864046223958335,dialogue,exploratory,False,22.0,9.98377799987793e-07,exact,30,1e-12,ok,,Independent differences with a symmetric distribution about a common location
+abrupt,ts_vs_fixed,TS,resolved_tfidf,utility,30,-0.08746099175347223,dialogue,exploratory,False,0.0,1.862645149230957e-09,exact,30,1e-12,ok,,Independent differences with a symmetric distribution about a common location

@@ -1,4 +1,4 @@
-"""Unsigned preparation checks in isolated synthetic workspace fixtures.
+"""Execution input checks in isolated synthetic workspace fixtures.
 
 No formal generator, real review material, or real attempt registry is used.
 """
@@ -24,31 +24,24 @@ class PreparationTests(unittest.TestCase):
         temporary_root = ROOT / 'outputs/test_tmp'
         temporary_root.mkdir(parents=True, exist_ok=True)
         original_temporary_directory = tempfile.TemporaryDirectory
-        self.fixture = protocol_fixture.ProtocolTests('test_machine_readiness_is_not_human_approval')
+        self.fixture = protocol_fixture.ProtocolTests()
         self.addCleanup(self.fixture.doCleanups)
         with patch.object(protocol_fixture.tempfile, 'TemporaryDirectory',
                           side_effect=lambda: original_temporary_directory(
                               dir=temporary_root, prefix='m4_preparation_fixture_')):
             self.fixture.setUp()
         self.root = self.fixture.root
-        # ProtocolTests creates deliberately SYNTHETIC signatures. Remove that
-        # isolated test file before exercising the unsigned preparation path.
-        self.fixture.evidence['approvals'].unlink()
         self.package = self.root / 'package'
         self.package.mkdir()
         self.plan = self.fixture.plan
         self.plan['expected_counts'] = dict(dialogues=60, questions=18000,
             outcomes=72000, replay=252000, episode_metrics=420)
         self.put('plan.json', self.plan)
-        mapping = {name: path.name for name, path in self.fixture.evidence.items()}
-        for name, source in self.fixture.evidence.items():
-            if name != 'approvals':
-                shutil.copyfile(source, self.package / mapping[name])
-        self.put('evidence.json', mapping)
-        review_path = self.package / mapping['audit_review']
-        review = pd.read_csv(review_path)
-        review.verdict = 'pending'
-        review.to_csv(review_path, index=False)
+        self.evidence = {name: path.name for name, path in self.fixture.evidence.items()
+                         if name in preparer.EVIDENCE_NAMES}
+        for name, filename in self.evidence.items():
+            shutil.copyfile(self.fixture.evidence[name], self.package / filename)
+        self.put('evidence.json', self.evidence)
         (self.package / 'code').mkdir()
         for name, source in self.fixture.codes.items():
             shutil.copyfile(source, self.package / 'code' / name)
@@ -63,7 +56,7 @@ class PreparationTests(unittest.TestCase):
         root_patch.start()
         self.addCleanup(code_patch.stop)
         self.addCleanup(root_patch.stop)
-        self.put('approval_request.json', preparer.approval_bindings(self.package))
+        self.put(preparer.EXECUTION_BINDING, preparer.execution_bindings(self.package))
 
     def put(self, name, data):
         (self.package / name).write_text(json.dumps(data), encoding='utf-8')
@@ -71,63 +64,88 @@ class PreparationTests(unittest.TestCase):
     def get(self, name):
         return json.loads((self.package / name).read_text(encoding='utf-8'))
 
-    def test_refresh_only_creates_unsigned_template(self):
+    def test_refresh_binds_inputs_without_human_files(self):
         result = preparer.refresh(self.package)
-        template = self.get('approvals.template.json')
-        self.assertEqual(set(template['members']), set(preparer.MEMBERS))
-        for entry in template['members'].values():
-            self.assertIs(entry['approved'], False)
-            self.assertEqual(entry['name'], '')
-            self.assertEqual(entry['date'], '')
-        self.assertIs(template['m3_statistics_reviewed'], False)
-        self.assertIs(template['all_used_seeds_disclosed'], False)
-        self.assertFalse((self.package / 'approvals.json').exists())
-        self.assertFalse(result['approved_for_execution'])
+        binding = self.get(preparer.EXECUTION_BINDING)
+        self.assertEqual(binding, preparer.execution_bindings(self.package))
+        self.assertEqual(set(binding['evidence_sha256']), set(preparer.EVIDENCE_NAMES))
+        for name in ['approvals.json', 'approvals.template.json', 'seed_disclosure.template.json']:
+            self.assertFalse((self.package / name).exists())
+        self.assertTrue(result['ready_for_execution'])
+        self.assertFalse(result['formal_generated'])
         self.assertEqual(json.loads(self.registry.read_text()), [])
-        with self.assertRaisesRegex(ValueError, 'does not write human approvals'):
-            preparer.put_json(self.package / 'approvals.json', template)
+        instructions = (self.package / 'HUMAN_CONFIRMATION.md').read_text(encoding='utf-8')
+        self.assertIn('run --plan ', instructions)
+        self.assertIn('verify --run ', instructions)
+        self.assertIn(preparer.EXECUTION_BINDING, self.get('package_manifest.json')['files'])
 
-    def test_refresh_preserves_existing_approval_file(self):
-        path = self.package / 'approvals.json'
-        existing = b'{"SYNTHETIC_EXISTING_REVIEW": "must not overwrite"}'
-        path.write_bytes(existing)
-        with self.assertRaisesRegex(ValueError, 'Real approvals already exist'):
-            preparer.refresh(self.package)
-        self.assertEqual(path.read_bytes(), existing)
-        self.assertFalse((self.package / 'approvals.template.json').exists())
+    def test_legacy_binding_with_optional_approvals_mapping(self):
+        binding_path = self.package / preparer.EXECUTION_BINDING
+        legacy_path = self.package / 'approval_request.json'
+        binding_path.rename(legacy_path)
+        original_binding = legacy_path.read_bytes()
+        self.put('evidence.json', dict(self.evidence, approvals='approvals.json'))
+        result = preparer.preflight(self.package)
+        self.assertTrue(result['ready_for_execution'])
+        self.assertEqual(result['execution_binding_file'], legacy_path.name)
 
-    def test_disclosed_candidate_collision_is_rejected_before_plan_rewrite(self):
-        candidate = self.plan['evaluation_seeds']['stable'][0]
-        self.put('seed_disclosure.json', dict(members={
-            'M1': dict(additional_dialogue_seeds=[candidate])}))
-        before = (self.package / 'plan.json').read_bytes()
-        with self.assertRaisesRegex(ValueError, 'collides with candidates'):
-            preparer.refresh(self.package)
-        self.assertEqual((self.package / 'plan.json').read_bytes(), before)
-        self.assertFalse((self.package / 'approvals.json').exists())
+        approval_path = self.package / 'approvals.json'
+        approval_path.write_bytes(b'stale archived text')
+        self.assertTrue(preparer.refresh(self.package)['ready_for_execution'])
+        self.assertEqual(approval_path.read_bytes(), b'stale archived text')
+        self.assertEqual(legacy_path.read_bytes(), original_binding)
+        self.put(preparer.EXECUTION_BINDING, dict(plan_sha256='wrong'))
+        result = preparer.preflight(self.package)
+        self.assertFalse(result['ready_for_execution'])
+        self.assertIn('Execution binding is stale', result['technical_errors'][0])
 
-    def test_technical_preflight_does_not_imply_human_approval(self):
+    def test_preflight_accepts_complete_machine_inputs(self):
         result = preparer.preflight(self.package)
         self.assertTrue(result['technical_checks_passed'])
         self.assertEqual(result['technical_errors'], [])
-        self.assertEqual(result['status'], 'prepared_pending_human_confirmation')
-        for field in ['approved_for_execution', 'formal_generated', 'frozen']:
-            self.assertIs(result[field], False)
-        self.assertTrue(any(row['owner'] == 'M1/M2' for row in result['human_missing']))
-        self.assertTrue(any(row['owner'] == 'M3' for row in result['human_missing']))
-        self.assertEqual(len(result['human_missing'][0]['pending_rows']), 10)
-        self.assertFalse((self.package / 'approvals.json').exists())
+        self.assertEqual(result['status'], 'ready_for_execution')
+        self.assertTrue(result['ready_for_execution'])
+        self.assertFalse(result['formal_generated'])
 
-    def test_noncolliding_disclosure_rebinds_but_does_not_approve(self):
-        before = self.get('approval_request.json')['plan_sha256']
-        self.put('seed_disclosure.json', dict(members={
-            'M2': dict(additional_dialogue_seeds=[700001, 700002])}))
+    def test_plan_change_requires_refresh_and_retains_known_seeds(self):
+        before = self.get(preparer.EXECUTION_BINDING)['plan_sha256']
+        self.plan['used_seeds'] = [700001, 700002]
+        self.put('plan.json', self.plan)
+        result = preparer.preflight(self.package)
+        self.assertFalse(result['ready_for_execution'])
+        self.assertIn('Execution binding is stale', result['technical_errors'][0])
         result = preparer.refresh(self.package)
         self.assertEqual(self.get('plan.json')['used_seeds'], [700001, 700002])
-        self.assertNotEqual(self.get('approval_request.json')['plan_sha256'], before)
-        self.assertTrue(result['technical_checks_passed'])
-        self.assertFalse(result['approved_for_execution'])
-        self.assertFalse((self.package / 'approvals.json').exists())
+        self.assertNotEqual(self.get(preparer.EXECUTION_BINDING)['plan_sha256'], before)
+        self.assertTrue(result['ready_for_execution'])
+
+    def test_known_candidate_collision_blocks_refresh(self):
+        candidate = self.plan['evaluation_seeds']['stable'][0]
+        self.plan['used_seeds'] = [candidate]
+        self.put('plan.json', self.plan)
+        before = (self.package / preparer.EXECUTION_BINDING).read_bytes()
+        with self.assertRaisesRegex(ValueError, 'overlap'):
+            preparer.refresh(self.package)
+        self.assertEqual((self.package / preparer.EXECUTION_BINDING).read_bytes(), before)
+
+    def test_pending_joint_audit_is_a_technical_failure(self):
+        review_path = self.package / self.evidence['audit_review']
+        review = pd.read_csv(review_path)
+        review.loc[0, 'verdict'] = 'pending'
+        review.to_csv(review_path, index=False)
+        self.put(preparer.EXECUTION_BINDING, preparer.execution_bindings(self.package))
+        result = preparer.preflight(self.package)
+        self.assertFalse(result['ready_for_execution'])
+        self.assertIn('audit', result['technical_errors'][0].lower())
+
+    def test_refresh_updates_execution_source_snapshots(self):
+        source = self.fixture.codes['analysis']
+        source.write_text('revised execution analysis', encoding='utf-8')
+        result = preparer.preflight(self.package)
+        self.assertFalse(result['ready_for_execution'])
+        self.assertIn('Prepared code snapshot differs', result['technical_errors'][0])
+        self.assertTrue(preparer.refresh(self.package)['ready_for_execution'])
+        self.assertEqual(digest(self.package / 'code/analysis'), digest(source))
 
     def test_preflight_detects_new_registered_seed_collision(self):
         candidate = self.plan['evaluation_seeds']['abrupt'][0]
@@ -137,7 +155,7 @@ class PreparationTests(unittest.TestCase):
         result = preparer.preflight(self.package)
         self.assertFalse(result['technical_checks_passed'])
         self.assertIn('formal attempt registry', result['technical_errors'][0])
-        self.assertFalse(result['approved_for_execution'])
+        self.assertFalse(result['ready_for_execution'])
 
 
 if __name__ == '__main__':

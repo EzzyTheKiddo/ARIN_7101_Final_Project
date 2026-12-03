@@ -1,0 +1,211 @@
+{
+  "mode": "formal",
+  "run_id": "m4_e1_formal_20261203_v1",
+  "config": {
+    "T": 300,
+    "n_dev_per_scenario": 3,
+    "n_demo_per_scenario": 6,
+    "n_formal_per_scenario": 30,
+    "dev_seed": 130000,
+    "demo_seed": 730000,
+    "formal_seed": 930000,
+    "algorithm_seeds": [
+      17,
+      37
+    ],
+    "p_recent_stable": 0.9,
+    "p_recent_abrupt_before": 0.9,
+    "p_recent_abrupt_after": 0.1,
+    "update_probability": 0.25,
+    "initial_conflict_fraction": 0.25,
+    "budgets": {
+      "recent_short": 128,
+      "recent_long": 512,
+      "tfidf": 256,
+      "resolved_tfidf": 256
+    },
+    "lambda": 0.5,
+    "cost_reference": 512,
+    "refit_every": 5,
+    "prior_precision": 1.0,
+    "bootstrap_seed": 2026,
+    "n_bootstrap": 2000
+  },
+  "baselines": {
+    "abrupt": "resolved_tfidf",
+    "stable": "recent_short"
+  },
+  "analysis_spec": {
+    "version": "m4-e1-v1",
+    "independent_unit": "dialogue",
+    "aggregation": [
+      "mean_questions_within_algorithm_seed",
+      "mean_algorithm_seeds_within_dialogue",
+      "equal_weight_mean_dialogues_within_scenario"
+    ],
+    "primary": {
+      "method": "LaplaceCTS",
+      "reference": "development_selected_fixed_arm",
+      "metric": "utility",
+      "scenarios": [
+        "stable",
+        "abrupt"
+      ],
+      "bootstrap": "paired_dialogue_percentile",
+      "confidence": 0.95,
+      "family_confidence": 0.975,
+      "family_size": 2,
+      "practical_utility_threshold": 0.02
+    },
+    "supplementary": {
+      "comparisons": [
+        "TS_minus_fixed",
+        "CTS_minus_TS",
+        "CTS_minus_RuleRouter"
+      ],
+      "confidence": 0.95,
+      "family_adjusted": false,
+      "interpretation": "exploratory"
+    },
+    "metrics": [
+      "y",
+      "cost",
+      "utility",
+      "coverage",
+      "outdated"
+    ],
+    "baseline_selection": "development_only_equal_dialogue_utility_exact_ties_ARMS_order",
+    "bootstrap_keeps_baseline_fixed": true,
+    "direct_comparisons_share_indices_across_metrics": true,
+    "generator_defaults_bound_in_notebook": {
+      "n_projects": 6,
+      "alias_probability": 0.5
+    },
+    "failure_policy": "retain_failed_attempt_and_seeds_no_silent_row_deletion",
+    "other_experiments": "E2-E5 excluded from this E1 formal execution"
+  },
+  "frozen_directory": "outputs/frozen/m4_e1_formal_20261203_v1",
+  "plan_sha256": "b610ec287bff2931b0168c1a9ee552a6a96b5572c12dc56b148fd929e89a24e4",
+  "code_sha256": "a8f7d7307827113a066b5701d3c443480e02acf9bb1537f838760fa996d44354",
+  "environment": {
+    "python": "3.12.14",
+    "packages": {
+      "numpy": "2.5.5",
+      "pandas": "2.3.3",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.9.1"
+    }
+  },
+  "seeds": {
+    "evaluation": [
+      930000,
+      930001,
+      930002,
+      930003,
+      930004,
+      930005,
+      930006,
+      930007,
+      930008,
+      930009,
+      930010,
+      930011,
+      930012,
+      930013,
+      930014,
+      930015,
+      930016,
+      930017,
+      930018,
+      930019,
+      930020,
+      930021,
+      930022,
+      930023,
+      930024,
+      930025,
+      930026,
+      930027,
+      930028,
+      930029,
+      930100,
+      930101,
+      930102,
+      930103,
+      930104,
+      930105,
+      930106,
+      930107,
+      930108,
+      930109,
+      930110,
+      930111,
+      930112,
+      930113,
+      930114,
+      930115,
+      930116,
+      930117,
+      930118,
+      930119,
+      930120,
+      930121,
+      930122,
+      930123,
+      930124,
+      930125,
+      930126,
+      930127,
+      930128,
+      930129
+    ],
+    "algorithm": [
+      17,
+      37
+    ],
+    "development": [
+      130000,
+      130001,
+      130002,
+      130100,
+      130101,
+      130102
+    ]
+  },
+  "counts": {
+    "dialogues": 60,
+    "outcomes": 72000,
+    "replay": 252000
+  },
+  "review_policy": "post_run",
+  "status": "computed_pending_review",
+  "files": {
+    "audit/technical_validation.json": "46ffa5bf37959853907f5b175411287c0c5ee53f50191e0909e4b58a195558f1",
+    "audit/truth_checks.json": "f31ad8fcc3ed61be64288cf26e4ad737028e1ffc650a89b25185c70e87c7f6d9",
+    "config/environment.json": "656f4e028d7552acd873193e52a1c1466fa08ee7ee0ddba9d7ad6984f2390b90",
+    "config/frozen_config.json": "4252869027b8954e747476c5d615ac2af7b1aabef3115f28088bd0b70ba3969b",
+    "config/frozen_inputs/code/analysis": "8641622ccd7c5ac9e6e4d2459f9c57fa314fabf4120ca407a2443714f1ecb83b",
+    "config/frozen_inputs/code/loader": "55be95dfabbb1f9468feca772eb8500dd67143f6c9b566e57c39e354b7d80e9d",
+    "config/frozen_inputs/code/notebook": "a8f7d7307827113a066b5701d3c443480e02acf9bb1537f838760fa996d44354",
+    "config/frozen_inputs/code/protocol": "2d8e3bb50f28a8de6a2793f12967cee111d8472a1abddd283ca964b46b856d5b",
+    "config/frozen_inputs/code/runner": "ccf29adad2db1309f029366b3021bfc29ea27fef669191ddabf3b880726f67c6",
+    "config/frozen_inputs/evidence/audit_review": "ef3d30d0c1bc4c75261a7b7f684e298d3a31a7e74caf922378e2e1eec553093c",
+    "config/frozen_inputs/evidence/development_outcomes": "1eb32298b82ee9cdc7ddf2940d2d778b1bd43b256c8b6ddbeb375e0d5b211813",
+    "config/frozen_inputs/evidence/development_provenance": "4056a13d515eedcef86d33d083b8e5bf456a3ddca91a2a8cec65a635ce9ec115",
+    "config/frozen_inputs/evidence/method_checks": "0ae9e3cff0757739cdc03843906f2e12e057cd5ab863e27961f8d562f6a5d034",
+    "config/frozen_inputs/evidence/strategy_checks": "75470d7c272a53816101d6c75478d414e15e1681e2d7403ae2b7aae1d2c15c1a",
+    "config/frozen_inputs/evidence/truth_checks": "b61d3ed4229d5a7fec391a57b005668aa6265c82828bf9bd9784096ea1e9a538",
+    "config/notebook_snapshot.ipynb": "a8f7d7307827113a066b5701d3c443480e02acf9bb1537f838760fa996d44354",
+    "data/evaluation_dialogues.jsonl.gz": "35cdab895c87c1fb63360781e33b15707de15fb3a602f4011bdc5ba2f96995ac",
+    "reports/M4_handoff.md": "dccc63e0aed65bbfff5182c26a831ff7f036b63fa738fcb217220ead86cd8991",
+    "tables/direct_comparisons.csv": "47c232b2607e0540d5b5e96068640fdb3ef1efdfb05d3f3f3238b8d767567c0b",
+    "tables/effect_decomposition.csv": "f8fe477f05af2c97613de901755d001189581ebf0b6c396551c7399021014257",
+    "tables/episode_metrics.csv": "7e07e9a9eab6d9b93223b5dbd52106ec20dc053b5cf36a0258b32e47bdb26164",
+    "tables/evaluation_outcomes.csv": "4eca8a40a4e6d5d6f0ec9fba9483b638150081c1a57a469d66225fa8749566be",
+    "tables/method_summary.csv": "51f73e9078a6872c0f180d03113d6fd4d1a9fd56405af984576ba441cbc3c267",
+    "tables/paired_dialogue_differences.csv": "529a5f135972be7b0368b83f7ad4d82b7a8d848cc5981d2873065cb757c1019a",
+    "tables/primary_effects.csv": "9a35992517e9d60a72e2c883f01fad4c0ffc170c4087c361c0b63816928c7499",
+    "tables/replay.csv": "8b8bbfa4ca759190fa0ec90ebeb77a4681408dde6f290b9dd82cdc42ef8724c1",
+    "tables/secondary_effects.csv": "ffa00cefc96efb9865102b6031dec407639f9f018187b93fa1624060359fa002"
+  }
+}

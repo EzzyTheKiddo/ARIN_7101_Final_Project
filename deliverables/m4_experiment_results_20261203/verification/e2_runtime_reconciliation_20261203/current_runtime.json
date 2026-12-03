@@ -1,0 +1,286 @@
+{
+  "python": "3.12.14",
+  "packages": {
+    "numpy": "2.5.5",
+    "pandas": "2.3.3",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.1"
+  },
+  "archive_manifest_sha256": "53fb7ddef426d4765adb0b97fb32d04d25e4b4c8797c84bb313db9ba2ca8edbc",
+  "archive_files_verified": 98,
+  "equivalent_notebook_cells": 22,
+  "adapter_sha256": "7b94d98563deb24f43ac446f4ac77ab06e507fff8c8163525e4d635083bfe5a0",
+  "variants": {
+    "default": {
+      "outcomes_sha256": "f71cea863881572fcd5aa28890744c6ce0262f9b0b8fcd1dedca1de4715aa0c1",
+      "replay_rows": 3600,
+      "changed_actions": 280,
+      "changed_actions_by_scenario": {
+        "abrupt": 178,
+        "stable": 102
+      },
+      "first_changed_actions": [
+        {
+          "scenario": "abrupt",
+          "seed": 130100,
+          "alg_seed": 17,
+          "t": 30
+        },
+        {
+          "scenario": "abrupt",
+          "seed": 130100,
+          "alg_seed": 37,
+          "t": 39
+        },
+        {
+          "scenario": "abrupt",
+          "seed": 130101,
+          "alg_seed": 17,
+          "t": 30
+        },
+        {
+          "scenario": "abrupt",
+          "seed": 130101,
+          "alg_seed": 37,
+          "t": 33
+        },
+        {
+          "scenario": "abrupt",
+          "seed": 130102,
+          "alg_seed": 17,
+          "t": 52
+        },
+        {
+          "scenario": "abrupt",
+          "seed": 130102,
+          "alg_seed": 37,
+          "t": 39
+        },
+        {
+          "scenario": "stable",
+          "seed": 130000,
+          "alg_seed": 17,
+          "t": 13
+        },
+        {
+          "scenario": "stable",
+          "seed": 130000,
+          "alg_seed": 37,
+          "t": 33
+        },
+        {
+          "scenario": "stable",
+          "seed": 130001,
+          "alg_seed": 17,
+          "t": 34
+        },
+        {
+          "scenario": "stable",
+          "seed": 130001,
+          "alg_seed": 37,
+          "t": 28
+        },
+        {
+          "scenario": "stable",
+          "seed": 130002,
+          "alg_seed": 17,
+          "t": 40
+        },
+        {
+          "scenario": "stable",
+          "seed": 130002,
+          "alg_seed": 37,
+          "t": 72
+        }
+      ],
+      "historical": {
+        "abrupt": {
+          "y": 0.8305555555555556,
+          "cost": 151.51277777777779,
+          "utility": 0.6825938585069444,
+          "coverage": 0.8183333333333334,
+          "outdated": 0.13
+        },
+        "stable": {
+          "y": 0.9566666666666667,
+          "cost": 100.75555555555556,
+          "utility": 0.8582725694444444,
+          "coverage": 0.9472222222222222,
+          "outdated": 0.016666666666666666
+        }
+      },
+      "computed": {
+        "abrupt": {
+          "y": 0.8433333333333334,
+          "cost": 152.0211111111111,
+          "utility": 0.6948752170138889,
+          "coverage": 0.8261111111111111,
+          "outdated": 0.1238888888888889
+        },
+        "stable": {
+          "y": 0.9616666666666667,
+          "cost": 100.06055555555555,
+          "utility": 0.8639512803819445,
+          "coverage": 0.9511111111111111,
+          "outdated": 0.01611111111111111
+        }
+      }
+    },
+    "constant_features": {
+      "outcomes_sha256": "f71cea863881572fcd5aa28890744c6ce0262f9b0b8fcd1dedca1de4715aa0c1",
+      "replay_rows": 3600,
+      "changed_actions": 0,
+      "changed_actions_by_scenario": {},
+      "first_changed_actions": [],
+      "historical": {
+        "abrupt": {
+          "y": 0.5983333333333334,
+          "cost": 110.48833333333333,
+          "utility": 0.4904345703125,
+          "coverage": 0.5922222222222222,
+          "outdated": 0.05333333333333334
+        },
+        "stable": {
+          "y": 0.8866666666666667,
+          "cost": 85.88888888888889,
+          "utility": 0.8027907986111111,
+          "coverage": 0.8855555555555555,
+          "outdated": 0.0016666666666666668
+        }
+      },
+      "computed": {
+        "abrupt": {
+          "y": 0.5983333333333334,
+          "cost": 110.48833333333333,
+          "utility": 0.4904345703125,
+          "coverage": 0.5922222222222222,
+          "outdated": 0.05333333333333334
+        },
+        "stable": {
+          "y": 0.8866666666666667,
+          "cost": 85.88888888888889,
+          "utility": 0.8027907986111111,
+          "coverage": 0.8855555555555555,
+          "outdated": 0.0016666666666666668
+        }
+      }
+    }
+  },
+  "trace": {
+    "t": 13,
+    "question": "What is its current dataset?",
+    "arm": "recent_short",
+    "means": [
+      [
+        -0.1211304422970274,
+        -0.8337269714585558,
+        0.7125965291615284
+      ],
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.14355577265142833,
+        0.0,
+        0.14355577265142833
+      ],
+      [
+        0.0,
+        0.0,
+        0.0
+      ]
+    ],
+    "covariances": [
+      [
+        [
+          0.591628918842947,
+          -0.22232864927739193,
+          -0.1860424318796609
+        ],
+        [
+          -0.22232864927739193,
+          0.7077583338454424,
+          0.06991301687716561
+        ],
+        [
+          -0.1860424318796609,
+          0.06991301687716561,
+          0.7440445512431735
+        ]
+      ],
+      [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      [
+        [
+          0.6449620327390222,
+          0.0,
+          -0.3550379672609779
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          -0.3550379672609779,
+          0.0,
+          0.6449620327390222
+        ]
+      ],
+      [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    ],
+    "features": [
+      1.0,
+      0.0,
+      1.0
+    ],
+    "costs": [
+      83.0,
+      546.0,
+      134.0,
+      190.0
+    ],
+    "state": {
+      "bit_generator": "PCG64",
+      "state": {
+        "state": 84205661042522891421154867330986921613,
+        "inc": 78856291631749604729656725519709880197
+      },
+      "has_uint32": 0,
+      "uinteger": 0
+    }
+  }
+}

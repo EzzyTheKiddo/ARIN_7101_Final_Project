@@ -1,0 +1,3 @@
+scenario,method,baseline,n,effect,low,high,family_low,family_high
+stable,TS,recent_short,30,-0.012197862413194434,-0.016633786349826367,-0.008388612196180542,,
+abrupt,TS,resolved_tfidf,30,-0.08746099175347223,-0.10111862250434028,-0.07328279079861114,,

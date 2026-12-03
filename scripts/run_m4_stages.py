@@ -1,4 +1,4 @@
-"""Run E0-E7 development experiments or analyze an existing archive; never run formal data."""
+"""Run development experiments or supplemental analyses of completed archives."""
 import argparse
 from copy import deepcopy
 from datetime import datetime, timezone
@@ -341,29 +341,86 @@ def _verified_analysis_source(path, variant='default'):
     return root, manifest, cfg, outcomes, replay
 
 
+def _e2_formal_tables(cfg, outcomes, archived_replay, baselines):
+    """Replay both CTS feature settings against exactly the archived arm outcomes."""
+    full = load_namespace(NOTEBOOK)
+    constant = configure_namespace(full, {'feature_mode': 'constant'})
+    unaffected = archived_replay[archived_replay.method.ne('LaplaceCTS')]
+    expected_cts = archived_replay[archived_replay.method.eq('LaplaceCTS')]
+    dialogues = outcomes.groupby(['scenario', 'seed'], sort=True)
+    feature_checks, metrics, tables = [], {}, {}
+    for variant, ns in [('default', full), ('constant_features', constant)]:
+        print(f'E2/{variant}: {len(dialogues)} archived dialogues.', flush=True)
+        trajectories = []
+        for (scenario, seed), dialogue in dialogues:
+            for alg_seed in cfg['algorithm_seeds']:
+                frame = ns['replay_episode'](dialogue, 'LaplaceCTS', alg_seed, cfg)
+                trajectories.append(frame)
+                if variant == 'constant_features':
+                    selector = ns['_variant_last_selector']
+                    features_checked = 0
+                    for arm, features, rewards in zip(ARMS, selector.features, selector.rewards):
+                        selected = frame[frame.arm.eq(arm)].y.tolist()
+                        if len(features) != len(selected) or rewards != selected:
+                            raise ValueError('Constant CTS feedback differs from its selected outcomes')
+                        if features and not np.all(np.asarray(features) == [1., 1., 0.]):
+                            raise ValueError('Constant CTS changed its feature vector')
+                        features_checked += len(features)
+                    feature_checks.append(dict(scenario=scenario, seed=int(seed), alg_seed=alg_seed,
+                        selected_features_verified=features_checked))
+        cts = pd.concat(trajectories, ignore_index=True)
+        if variant == 'default':
+            _assert_default(cts, expected_cts)
+        replay = pd.concat([unaffected, cts], ignore_index=True)
+        validate_replay(replay, outcomes, cfg)
+        metrics[variant] = aggregate_dialogues(replay)
+        tables[f'{variant}_cts_replay'] = cts
+        temporal = temporal_analysis(replay, outcomes, baselines, cfg)
+        for table in ['arm_choice_by_query', 'arm_choice_by_query_summary',
+                      'arm_choice_by_phase_query_summary']:
+            tables[f'{variant}_{table}'] = temporal[table]
+    tables['episode_metrics'] = pd.concat([frame.assign(variant=name)
+        for name, frame in metrics.items()], ignore_index=True)
+    tables['constant_feature_checks'] = pd.DataFrame(feature_checks)
+    tables.update(_variant_effects(metrics, {'stage': 'E2', 'config': cfg}))
+    return tables
+
+
 def analyze_archive(source, run_id, analysis, variant='default', options=None):
-    """E3 or A analyses on a hashed archive, including future already-computed formal data."""
-    if analysis not in ('E3', 'A'):
-        raise ValueError('analysis must be E3 or A')
+    """Explore a completed archive without generating additional dialogues."""
+    if analysis not in ('E2', 'E3', 'A'):
+        raise ValueError('analysis must be E2, E3 or A')
     root, source_manifest, cfg, outcomes, replay = _verified_analysis_source(source, variant)
     baselines = source_manifest['baselines']
-    metrics = aggregate_dialogues(replay)
+    if analysis == 'E2':
+        from run_m4_formal import verify_run
+        if source_manifest['mode'] != 'formal' or variant != 'default' or options is not None:
+            raise ValueError('Supplemental E2 requires the completed formal E1 source and default options')
+        verify_run(root)
+        if digest(NOTEBOOK) != source_manifest['code_sha256']:
+            raise ValueError('Current notebook differs from the formal E1 execution snapshot')
     if analysis == 'A' and options is None:
         raise ValueError('A analyses require an explicit options JSON, including ROPE priors when selected')
     run = _run_directory(run_id)
-    meta = dict(experiment=analysis, operation='analysis_only', source_run=str(root),
+    meta = dict(experiment=analysis, operation='replay_only' if analysis == 'E2' else 'analysis_only', source_run=str(root),
         source_manifest_sha256=digest(root / 'manifest.json'), source_mode=source_manifest.get('mode'),
         fixture=source_manifest.get('fixture', False), config=cfg, baselines=baselines,
         variant=variant, creates_dialogues=False, inference='supplementary exploratory analysis')
+    if analysis == 'E2':
+        meta.update(feature_config={'default': 'original notebook features', 'constant_features': [1., 1., 0.]},
+                    source_outcomes_sha256=source_manifest['files']['tables/evaluation_outcomes.csv'],
+                    source_replay_sha256=source_manifest['files']['tables/replay.csv'])
     try:
         write_new(run / 'config/analysis_plan.json', dict(meta, statistics=options))
         _snapshot(run)
         shutil.copyfile(root / 'manifest.json', run / 'config/source_manifest.json')
-        if analysis == 'E3':
+        if analysis == 'E2':
+            tables = _e2_formal_tables(cfg, outcomes, replay, baselines)
+        elif analysis == 'E3':
             tables = temporal_analysis(replay, outcomes, baselines, cfg)
         else:
             from m4_statistics import statistical_analysis
-            tables = statistical_analysis(metrics, baselines, cfg, options)
+            tables = statistical_analysis(aggregate_dialogues(replay), baselines, cfg, options)
             tables.update(oracle_analysis(replay, outcomes, cfg))
         _tables(run / 'tables', tables)
         _assert_code_unchanged()
@@ -390,7 +447,7 @@ def main():
             command.add_argument('--run-id', required=True)
     analysis = sub.add_parser('analyze')
     analysis.add_argument('--source-run', required=True)
-    analysis.add_argument('--analysis', choices=['E3', 'A'], required=True)
+    analysis.add_argument('--analysis', choices=['E2', 'E3', 'A'], required=True)
     analysis.add_argument('--variant', default='default')
     analysis.add_argument('--options', type=Path)
     analysis.add_argument('--run-id', required=True)

@@ -47,6 +47,14 @@ class StageTests(unittest.TestCase):
                 runner.run_experiment(plan, 'must_not_exist')
             directory.assert_not_called()
 
+    def test_supplemental_e2_requires_a_completed_formal_e1_archive(self):
+        source = (Path('development_fixture'), {'mode': 'development', 'baselines': {}}, {}, None, None)
+        with patch.object(runner, '_verified_analysis_source', return_value=source), \
+                patch.object(runner, '_run_directory') as directory:
+            with self.assertRaisesRegex(ValueError, 'requires the completed formal E1 source'):
+                runner.analyze_archive(source[0], 'not_created', 'E2')
+            directory.assert_not_called()
+
     def test_variant_contrast_sign_and_lambda_scope(self):
         fixture = temporal_fixture.TemporalTests(); fixture.setUp()
         default = aggregate_dialogues(fixture.replay)
