@@ -3,7 +3,7 @@
 
 目标：受控合成长对话中的贝叶斯上下文选择，研究正确性与输入成本取舍。无需真实LLM、外部数据或API密钥。
 
-M4 已完成正式 E1 的 60 条对话，并核验正式效应和 E2、E3、A1–A7 补充分析。[实验报告、结果表与核验记录](deliverables/m4_experiment_results_20261203/README.md) · [成员进度表](team_workspace/team_progress.csv) · [M4 正式执行与核验](docs/M4_FORMAL_WORKFLOW.md)
+M4 已完成正式 E1 的 60 条对话，并核验正式效应和 E2、E3、A1–A7 补充分析。[实验报告、结果表与核验记录](deliverables/m4_experiment_results_20261203/README.md) · [千问补充实验与 M5 选图交接](deliverables/m4_m5_experiment_handoff_20261204/README.md) · [成员进度表](team_workspace/team_progress.csv) · [M4 正式执行与核验](docs/M4_FORMAL_WORKFLOW.md)
 
 [M1–M5 交接验收指南](deliverables/M4_MEMBER_ACCEPTANCE_20261130.md) · [各成员交接包与完整原始归档](deliverables/m4_member_handoffs_20261130/README.md)
 
@@ -58,7 +58,7 @@ M4 的开发、demo 和正式结果均有归档。完整逐题运行数据按仓
 
 成员分支只改本人cell/说明；公共接口变化写team_workspace/interface_decisions.md并通知下游，M4顺序合并。Git提交源码和人工证据；完整run另行共享，登记commit/地址/校验和。
 
-[变更说明](docs/RELEASE_NOTES.md) · [历史脚手架验证范围](docs/VALIDATION.md) · [当前进度与验证证据](project_progress_12.3.md)。成员最终验收和汇报待完成。
+[变更说明](docs/RELEASE_NOTES.md) · [历史脚手架验证范围](docs/VALIDATION.md) · [当前进度与验证证据](project_progress_12.4.md)。成员最终验收和汇报待完成。
 
 ## M1–M3 接入自检（试用）
 

@@ -1,41 +1,34 @@
-# 项目进度报告｜2026 年 12 月 3 日
+# 项目进度报告｜2026 年 12 月 4 日
 
-## 当日实验完成后
+**正式 E1 已完成计算，登记状态为 `computed_pending_review`。** 相比 12 月 3 日，新增了千问真实 API 补充实验及 M4 给 M5 的结果交接。可以开始准备正式图表。接下来需要 M3 独立复核正式统计、M5 提交选图与补分析意见，以及各接收人记录实际验收的归档版本。[12 月 3 日报告](https://github.com/Space-ash/ARIN_7101_Final_Project/blob/de4d6d1cc4091554b5d53b7f976210c01d947d9b/project_progress_12.3.md) · [PR #18](https://github.com/Space-ash/ARIN_7101_Final_Project/pull/18) · [正式运行登记](team_workspace/formal_runs.json)
 
-正式 E1 已完成并通过归档核验。stable 和 abrupt 各 30 条对话，CTS 相对开发固定臂的效用差为 +0.04494 和 +0.05431。E2、E3、A1–A7 基于同一归档完成探索性补充，历史 E2 环境差异已复现。M3/M5 成员验收待完成。
+## 两组实验各自回答什么问题
 
-[实验报告与核验](deliverables/m4_experiment_results_20261203/README.md) · [正式运行登记](team_workspace/formal_runs.json)
+两组实验都比较七种方法，每组有 60 条对话，stable 和 abrupt 各 30 条，每条含 300 题。下表的效用差为 LaplaceCTS 减去该行参照。每个场景先在对话内平均两枚算法种子，再对 30 条对话的配对差重采样。区间在各自实验内对两项主比较作了校正。[E1 主效应表](deliverables/m4_experiment_results_20261203/e1/primary_effects.csv) · [千问配对效应表](deliverables/m4_qwen_experiment_20261204/full_effects.csv)
 
-## 当日启动前的记录
+| 实验 | 场景 | 预先指定的参照 | 平均效用差 | 97.5% 校正区间 |
+| --- | --- | --- | ---: | --- |
+| 正式 E1，规则回答器 | stable | `recent_short` | +0.04494 | [0.03749, 0.05266] |
+| 正式 E1，规则回答器 | abrupt | `resolved_tfidf` | +0.05431 | [0.04709, 0.06197] |
+| 千问补充实验 | stable | RuleRouter | −0.03147 | [−0.03466, −0.02826] |
+| 千问补充实验 | abrupt | RuleRouter | −0.02500 | [−0.03172, −0.01774] |
 
-以下保留发布 #17 后、正式 E1 启动前的记录。
+E1 中，LaplaceCTS 相对预选固定臂的收益，在 stable 主要来自正确率提高，在 abrupt 主要来自输入缩短。RuleRouter 在两组实验的两个场景中平均效用均居首。千问实验使用另一批对话种子，回答器也发生了变化，因此无法从两组差值单独估计更换回答器的影响。千问完整阶段取得 72,000 个四臂响应，含 3 次重试共调用 72,003 次。加上 200 次试跑，按已知用量估算共 ¥7.29949，实际费用以账户账单为准。[E1 效用分解](deliverables/m4_experiment_results_20261203/e1/effect_decomposition.csv) · [千问运行与用量](deliverables/m4_qwen_experiment_20261204/README.md)
 
-**M3 已完成历史 E1 demo 的逐题统计复核，M5 已将 E1–E7、E2 按题型选臂及完整 demo 的制图入口接入主工作本。正式实验仍未冻结或启动。** 当前最先要解决的是工作本版本绑定：M5 接入后，正式准备包保存的旧工作本与当前源码哈希不同。12 月 3 日技术预检未通过，M4 需在最终工作本上重建或重新核验证据，再征集五人对同一版本的批准。[本次预检](deliverables/m4_formal_preparation_20261126/readiness.json) · [正式运行登记](team_workspace/formal_runs.json)
+E2 特征消融、E3 阶段与题型分析、A1–A7 统计补充复用了正式 E1 的 60 条对话，属于探索性分析。E0、E4–E7 仍来自每场景 3 条对话的开发实验。M4 已在相同代码、种子和四臂结果下复现历史 E2 的环境差异，默认 CTS 有 280 个逐题选臂不同。报告和图注应注明使用的归档与环境。[正式及探索性结果索引](deliverables/m4_experiment_results_20261203/README.md) · [历史 E2 对账](deliverables/m4_experiment_results_20261203/verification/m4_historical_development_verification_20261203.json)
 
-### 相比 11 月 30 日的变化
+## M1–M5 进度与下一步
 
-| 交付 | 仓库证据与本轮复核 |
-|---|---|
-| [#16 · M3 历史逐题复核](https://github.com/Space-ash/ARIN_7101_Final_Project/pull/16) 已在远端合并 | M3 记录已接收历史 E1 demo ZIP，核对清单中 29 个文件，按所选臂核对 50,400 行回放，重建 84 行对话指标，最大绝对差为 5.68 × 10⁻¹⁴。主比较、区间和效用分解在 10⁻¹² 容差内复现。本轮回读的检查表为 `confirmed: true`，0.02 效用阈值仍待团队决定。[复核记录](deliverables/m4_formal_preparation_20261126/M3_STATISTICS_REVIEW_20261129.md) · [检查表](deliverables/m4_formal_preparation_20261126/statistics_review.json) |
-| [#17 · M5 完整制图与 Notebook 接入](https://github.com/Space-ash/ARIN_7101_Final_Project/pull/17) | 三个 M5 接口已接入主本，49 个单元通过结构检查，M1–M5 的占位接口均为零。本轮在本机修复了 demo 报告筛选最后一个时间点时的 pandas 错误，重跑 69 项 M5 测试，并通过命令行验证三组导出。[统一入口](scripts/m5_pipeline.py) · [复现命令](docs/M5_COMPLETE_WORKFLOW.md) |
-| 正式准备包 | 11 月 30 日通过预检的工作本哈希以 `16cf1b9f` 开头，当前工作本为 `a8f7d730`。预检报告开发数据与代码绑定不一致；已同步预检结果和文件清单。成员披露与正式批准仍待完成，登记为 `[]`。[准备包清单](deliverables/m4_formal_preparation_20261126/package_manifest.json) · [冻结步骤](deliverables/m4_formal_preparation_20261126/HUMAN_CONFIRMATION.md) |
+| 成员 | 已完成及依据 | 下一项可交付工作 |
+| --- | --- | --- |
+| **M1 · 对话与真值** | 已归档 6 条开发对话、1,800 题真值与分布，完成与 M2 的十题联审。正式 E1 与千问实验分别使用两批新对话。[M1 原包](deliverables/m1_development_20261109) · [技术接收记录](deliverables/M4_M1_acceptance_20261130.json) | 与 M2/M4 对齐接收的生成器与数据版本。给 M5 确认一个可用于背景页的近期题或历史题，附公开前缀、真值及证据位置。 |
+| **M2 · 四臂策略与评价** | 开发四臂表含 7,200 行，已有 40 条策略抽查和十题联审记录。正式 E1 与千问各有 72,000 条四臂结果。[联审表](deliverables/m4_formal_preparation_20261126/audit_review.csv) · [千问回答状态](deliverables/m4_qwen_experiment_20261204/full_answer_status.csv) | 与 M3/M4 记录实际接收的四臂表及配置版本。抽查千问回答的正确、过期与无效判定，并向 M5 说明效用中的输入长度、API token 和人民币费用各用哪个字段。 |
+| **M3 · 回放与统计** | 已独立确认历史 demo 的 50,400 行回放与 84 行对话指标。正式 E1 已发布 252,000 行回放的核验记录和 420 行对话指标，本次审查已复算主效应。[历史复核](deliverables/m4_formal_preparation_20261126/statistics_review.json) · [正式对话指标](deliverables/m4_experiment_results_20261203/e1/episode_metrics.csv) | 从正式原始归档按所选臂回连，验证逐题回放到对话指标的聚合，核对两项校正区间并回执 M4。与 M5 确认图中参照、样本单位与实际意义阈值 0.02 的解释。 |
+| **M4 · 正式运行与交接** | E1 已按先冻结、登记、运行，再归档验收的流程完成。正式登记与结果索引中的计划及原始清单哈希一致。E2/E3、A1–A7 和千问补充已交付。[运行流程](docs/M4_FORMAL_WORKFLOW.md) · [M4 至 M5 交接](deliverables/m4_m5_experiment_handoff_20261204/README.md) | 将索引对应的 E1 和千问完整 ZIP 交给需要逐题复核的成员，记录版本、哈希与接收回执。收齐 M3 统计意见和 M5 选图反馈后更新验收状态。 |
+| **M5 · 可视化与汇报** | 开发及 demo 制图入口已接入工作本，已有 22 张历史图。M4 已提供正式 E1 与千问候选图、源表和回执模板。[既有图表交付](deliverables/M5_TECHNICAL_HANDOFF_20261202.md) · [选图交接](deliverables/m4_m5_experiment_handoff_20261204/M5_experiment_update.md) | 区分正文和附录用图，逐图写明问题、实验、源表、参照、单位与区间。反馈现有结果是否足够、是否需从归档补算或另做实验；与 M3 核图后交付 PNG、SVG、原精度 CSV 和图注，完成 slides 与视频。 |
 
-### 启动前的 M5 导出
+## 本次审查核实到哪一步
 
-| 输入 | 图数 | CSV 数 | 已复核的文件哈希数 |
-|---|---:|---:|---:|
-| 仓库发布的 E1–E7 开发汇总，每场景 3 条开发对话 | 15 | 44 | 92 |
-| 11 月 30 日本地完整 E2 重跑，两种特征设置的按题型选臂比例 | 1 | 8 | 23 |
-| 11 月 30 日本地完整 demo，每场景 6 条对话 | 6 | 41 | 67 |
-
-三组共 **22 张图、93 份 CSV**。每张图的 PNG、SVG 和对应数据表均已核对，报告中的本地链接可解析。历史发布汇总与两份本地重跑使用各自的来源清单。formal 读取路径目前仅有测试证据，正式运行登记仍为空。[M5 交接说明](deliverables/M5_TECHNICAL_HANDOFF_20261202.md) · [11 月 30 日主线报告](https://github.com/Space-ash/ARIN_7101_Final_Project/blob/40eb87f/project_progress_11.30.md)
-
-### 启动前的各成员进度
-
-| 成员 | 当前进度 | 后续工作与接收人 |
-|---|---|---|
-| **M1 · 原包与十题联审已完成** | 六条原始开发对话、1,800 题真值及分布表已归档，M4 已完成技术接收。M5 已将 `130000/t=0` 和 `t=2` 的近期题、历史题作为背景候选案例对账。 | 与 M2/M4 记录实际接收的原包版本；与 M5 确定背景页最终采用的例子，确认前缀、答案和证据位置。[原始包](deliverables/m1_development_20261109) · [技术接收](deliverables/M4_M1_acceptance_20261130.json) |
-| **M2 · 四臂表与联审已完成** | 7,200 行评价可回连 1,800 道原题，40 条抽查策略已有重建证据。协作表和准备包均为 10/10 通过；开发候选数保留 8。 | 向 M3/M4 确认实际消费的四臂表、策略配置和终版联审表哈希，收取接收人回执，补齐个人种子披露。[联审表](deliverables/m4_formal_preparation_20261126/audit_review.csv) · [接口决策](team_workspace/interface_decisions.md) |
-| **M3 · 历史逐题统计已确认** | 已用历史回放核对 12 条对话、七种方法及算法种子 17/37 的完整轨迹，确认先在轨迹内平均 300 题，再在对话内平均种子的统计口径。 | 与团队定案 0.02 阈值；与 M4/M5 区分历史归档复现和不同环境下的重跑差异。新版本冻结前核对待批方案，正式运行后复核正式效应表。[统计复核](deliverables/m4_formal_preparation_20261126/statistics_review.json) |
-| **M4 · 需更新源码与证据绑定** | 已交付 E0–E7 开发结果、E1 demo 与 60 条正式对话草案。M3 已收到历史 E1 demo；五份成员包与两份原始归档已有索引。 | 优先按当前工作本核验或重生成开发证据，更新未签快照与批准请求，复跑预检。向 M5 交付历史开发原包，收齐回执、种子披露和全员同版批准后，再冻结、登记和运行。[交接包索引](deliverables/m4_member_handoffs_20261130/README.md) · [正式流程](docs/M4_FORMAL_WORKFLOW.md) |
-| **M5 · 当前数据制图已接入主线** | 已从开发汇总生成 E1–E7 十五图，完成本地 E2 题型补充图与 demo 六图。发布记录中，本地 E2 与历史汇总对照有 10/140 项指标超过 10⁻⁹，均属默认 CTS。 | 接收 M4 历史原包后按逐题动作和执行快照定位差异，与 M3/M4 逐图确认统计及解释，完成成员签收。待正式归档后生成最终图表、slides 和视频。[E2 对账说明](docs/M5_E2_LOCAL_REPRODUCTION.md) · [提交清单](deliverables/SUBMISSION_CHECKLIST.md) |
+- 已逐文件核对 E1 及补充分析索引中的 61 项 SHA-256，以及千问索引中的 17 项。正式登记先记录 `started`，再记录 `computed_pending_review`，对应同一运行。当前工作流将成员验收安排在归档后，12 月 3 日报告里的启动前清单是当时的记录。[E1 索引](deliverables/m4_experiment_results_20261203/result_index.json) · [千问索引](deliverables/m4_qwen_experiment_20261204/result_index.json)
+- 已从两份各 420 行的对话指标表独立重算上表四项效用差和校正区间，并核对七种方法的平均效用排序。完整逐题归档按项目约定另行共享；本次复核从 Git 内的对话表开始，逐题数据仍以成员取得 ZIP 后的核验和回执为准。[E1 对话表](deliverables/m4_experiment_results_20261203/e1/episode_metrics.csv) · [千问对话表](deliverables/m4_qwen_experiment_20261204/full_dialogues.csv)
+- 工作本 49 个单元通过结构检查，M1–M5 均无占位接口。M1–M3 的小样本接口自检全部通过。离线回归记录为 `Ran 197 tests`、`OK (skipped=1)`。跳过的是依赖 11 月 23 日指定 demo 原始归档的测试类。
