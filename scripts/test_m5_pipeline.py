@@ -328,6 +328,8 @@ class ExtensionTests(unittest.TestCase):
         try:
             with patch.object(pipeline,'ROOT',Path(self.temp.name)):
                 dest=pipeline.export_visual_evidence(figures,tables,self.source,'published_dependencies')
+            subprocess.run([sys.executable, 'm5_pipeline.py', '--help'], cwd=dest/'config/code',
+                           check=True, capture_output=True, text=True)
             support=dest/'tables/E3_post_pre_support.csv'
             pd.testing.assert_frame_equal(pd.read_csv(support),result['post_pre'],
                 check_dtype=False,check_exact=False,atol=1e-12,rtol=0)

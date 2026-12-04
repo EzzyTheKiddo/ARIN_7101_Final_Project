@@ -19,15 +19,13 @@
 在项目根目录使用现有环境。以下命令只读取已有结果和制图，不重新运行实验或调用 API。
 
 ```powershell
-Set-Location "C:\Users\Lenovo\Desktop\ARIN_7101_Final_Project"
-
 & .\.venv\Scripts\python.exe -X utf8 -m unittest discover -s scripts -p "test_m5*.py"
 & .\.venv\Scripts\python.exe -X utf8 scripts/validate_release.py
 
-& .\.venv\Scripts\python.exe -X utf8 scripts/m5_pipeline.py --source-run configs/m5_results_20261204.json --render-id m5_results_check
+& .\.venv\Scripts\python.exe -X utf8 scripts/m5_pipeline.py --source-run configs/m5_results_20261204.json --render-id m5_results_20261204
 ```
 
-最后一条命令生成 `outputs/m5_results/m5_results_check/index.html`。每次运行须使用尚不存在的 `render-id`，例如 `m5_results_check_2`；程序拒绝覆盖已有交付。检查和生成是两个步骤，单跑测试不会在项目输出区产生正式图表。
+最后一条命令生成 `outputs/m5_results/m5_results_20261204/index.html`。每次运行须使用尚不存在的 `render-id`，例如 `m5_results_check_2`；程序拒绝覆盖已有交付。检查和生成是两个步骤，单跑测试不会在项目输出区产生正式图表。
 
 原有 Notebook 三个 M5 接口继续使用。可在交互会话把输入设为 `configs/m5_results_20261204.json`，传入同一组 `load_verified_run`、`build_figures`、`export_visual_evidence`。本轮未修改 Notebook 文件或上游冻结绑定。
 

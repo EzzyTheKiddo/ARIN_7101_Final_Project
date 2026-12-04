@@ -31,7 +31,7 @@ else:
 ROOT=Path(__file__).resolve().parents[1]
 require=query.require
 CODE_FILES=['m5_pipeline.py','m5_visuals.py','m5_sensitivity.py','m5_extensions.py','m5_raw.py',
-    'm5_query_selection.py','m4_analysis.py','m4_temporal.py','m4_protocol.py']
+    'm5_query_selection.py','m5_results.py','m5_results_figures.py','m4_analysis.py','m4_temporal.py','m4_protocol.py']
 
 
 def load_verified_run(run_dir):
