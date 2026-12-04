@@ -18,21 +18,27 @@ if __package__:
     from . import m5_extensions as extensions
     from . import m5_raw as raw
     from . import m5_query_selection as query
+    from . import m5_results as compact
+    from . import m5_results_figures as compact_figures
 else:
     import m5_visuals as published
     import m5_extensions as extensions
     import m5_raw as raw
     import m5_query_selection as query
+    import m5_results as compact
+    import m5_results_figures as compact_figures
 
 ROOT=Path(__file__).resolve().parents[1]
 require=query.require
 CODE_FILES=['m5_pipeline.py','m5_visuals.py','m5_sensitivity.py','m5_extensions.py','m5_raw.py',
-    'm5_query_selection.py','m4_analysis.py','m4_temporal.py','m4_protocol.py']
+    'm5_query_selection.py','m5_results.py','m5_results_figures.py','m4_analysis.py','m4_temporal.py','m4_protocol.py']
 
 
 def load_verified_run(run_dir):
     """Read one explicitly named source. No latest-directory inference or writes."""
     source=Path(run_dir).resolve()
+    if source.is_file():
+        return compact.load_results(source)
     if (source/'artifact_manifest.json').is_file():
         result=published.load_verified_run(source)
         result['extensions']=extensions.load_extensions(result)
@@ -57,6 +63,8 @@ def raw_figure_tables(results):
 
 
 def expected_tables(results):
+    if results['source_kind']=='compact_results':
+        return {k:v.copy() for k,v in results['tables'].items()}
     if results['source_kind']=='published_summary':
         return {**published._figure_tables(results),**extensions.figure_tables(results)}
     if results['source_kind']=='raw_e2':
@@ -139,6 +147,8 @@ def itertools_product(a,b):
 
 def build_figures(results,cfg):
     require(cfg==results['config'],'Plot configuration differs from verified source')
+    if results['source_kind']=='compact_results':
+        return compact_figures.build_figures(results)
     if results['source_kind']=='published_summary':
         figures,tables=published.build_figures(results,cfg)
         extra,extra_tables=extensions.build_figures(results)
@@ -283,6 +293,8 @@ def raw_report(results):
 def export_visual_evidence(figures,figure_tables,source_run,render_id):
     require(bool(re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_-]{0,79}',render_id)),'Invalid render ID')
     results=load_verified_run(source_run)
+    if results['source_kind']=='compact_results':
+        return compact_figures.export_visual_evidence(figures,figure_tables,source_run,render_id)
     expected=expected_tables(results)
     require(set(figures)==set(figure_tables)==set(expected),'Figure/table IDs differ')
     for name,frame in expected.items():

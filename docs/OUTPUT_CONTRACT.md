@@ -40,3 +40,10 @@ M4实现manifest生成：mode/run_id/config/code_sha256、各类seeds、包版�
 M5自己实现校验，拒绝缺文件、改表、模式混用、样本不一致；figure_manifest记录上游manifest哈希、图表代码版本、图/表清单。M5不改M4表或manifest，重绘用新figure_id或render子目录并记录实际提交版本。
 
 team_workspace和deliverables为人工协作/研究记录，进入Git；run另行共享，提供完整目录、commit、链接和校验和。旧参考实现或输出不能充当本组已完成证据。
+
+
+## M5 多来源制图集合（2026-12-04）
+
+正式 E1 与千问补充结果采用显式 `configs/m5_results_20261204.json` 绑定，输出到 `outputs/m5_results/<render_id>/`。这是两份已完成实验的可视化集合，`m5_results` 不是新的实验 mode，不初始化 M4 运行或修改正式尝试登记。各图分别注明实验、参照、样本和区间；不能混合计算两组种子或将探索性结果标成正式主比较。
+
+集合包含 `figures/`、`tables/`、`reports/`、`config/code/`、`sources/E1/` 和 `sources/Qwen/`。其中 `reports/figure_interpretations.md`、`reports/captions.md`、`reports/verification.json` 与 `reports/figure_manifest.json` 记录解释、图注、技术检查范围及哈希。便携配置和实际源文件副本支持重建；原始 ZIP 的逐题验收与人工签收另外记录。保留显式输入、禁止改写来源、禁止覆盖输出及不把测试当真实结果的原有约定。
