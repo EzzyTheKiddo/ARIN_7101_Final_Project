@@ -18,3 +18,10 @@
 | 2026-12-02 | M5 / Fang Ruiyu（Codex 协助实现，待本人复核） | 发布汇总与完整归档结构不同；M5 需要在新内核独立运行 | 统一入口按明确来源分流；读取/导出均核验且不覆盖上游；只替换三个 M5 单元，默认关闭自动导出 | scripts/m5_pipeline.py、m5_raw.py、m5_extensions.py；release 的三个 M5 单元；docs/M5_COMPLETE_WORKFLOW.md。工作本哈希改变，M4 需刷新正式准备材料绑定 | 待 M4/M3 和全组确认；尚未代发通知或代签 | 已看发布开发汇总及本地 development/demo；68 项 M5 测试与新内核运行通过；无正式实验 |
 
 | 2026-12-03 | M4（Codex 协助） | 正式 E1 和归档后验收 | 技术预检、种子防重、冻结与登记完成后直接运行。归档后独立重算主效应和区间。E2、E3、A1–A7 使用 E1 归档做探索性补充 | [结果及证据](../deliverables/m4_experiment_results_20261203/README.md)，docs/M4_FORMAL_WORKFLOW.md，formal_runs.json | 技术核验通过，M3/M5 验收待成员完成 | 60 条正式对话，两个场景各 30 条 |
+
+
+## 2026-12-04：M5 正式 E1 与千问精简表适配
+
+Fang Ruiyu 的 M5 工作由 Codex 协助接入 `m5-results-selection-v1` 配置文件。原 `load_verified_run`、`build_figures`、`export_visual_evidence` 三接口不变；输入为文件时，按显式两份结果索引校验并分别统计。来源种子、主参照和区间不混合。实际代码及源表已看，生成图用于本批结果解释，不构成新实验或事前注册。
+
+混合来源图表导出到 `outputs/m5_results/<render_id>/`，保留每图来源、转换、样本和区间信息；重复 ID 拒绝覆盖。来源、Notebook 与正式登记不修改。旧目录型输入继续使用原适配器。接收人 M3/M4/全组尚待确认；具体回执见 `deliverables/M5_RESULTS_HANDOFF_20261204.md`。

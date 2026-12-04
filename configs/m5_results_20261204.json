@@ -1,0 +1,11 @@
+{
+  "schema": "m5-results-selection-v1",
+  "e1": {
+    "path": "../deliverables/m4_experiment_results_20261203",
+    "index_sha256": "7dcc8c0320fb7d23a9d2e83dede7ff037bf81dfc94b47963d7eed33fff3a2e59"
+  },
+  "qwen": {
+    "path": "../deliverables/m4_qwen_experiment_20261204",
+    "index_sha256": "71d2428f4f929c609b8cf49c2e4b949e512752e340858b4c19c64dfbf2206e1c"
+  }
+}
