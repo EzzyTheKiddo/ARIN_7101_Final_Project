@@ -1,8 +1,18 @@
 # 项目进度报告｜2026 年 12 月 3 日
 
+## 当日实验完成后
+
+正式 E1 已完成并通过归档核验。stable 和 abrupt 各 30 条对话，CTS 相对开发固定臂的效用差为 +0.04494 和 +0.05431。E2、E3、A1–A7 基于同一归档完成探索性补充，历史 E2 环境差异已复现。M3/M5 成员验收待完成。
+
+[实验报告与核验](deliverables/m4_experiment_results_20261203/README.md) · [正式运行登记](team_workspace/formal_runs.json)
+
+## 当日启动前的记录
+
+以下保留发布 #17 后、正式 E1 启动前的记录。
+
 **M3 已完成历史 E1 demo 的逐题统计复核，M5 已将 E1–E7、E2 按题型选臂及完整 demo 的制图入口接入主工作本。正式实验仍未冻结或启动。** 当前最先要解决的是工作本版本绑定：M5 接入后，正式准备包保存的旧工作本与当前源码哈希不同。12 月 3 日技术预检未通过，M4 需在最终工作本上重建或重新核验证据，再征集五人对同一版本的批准。[本次预检](deliverables/m4_formal_preparation_20261126/readiness.json) · [正式运行登记](team_workspace/formal_runs.json)
 
-## 相比 11 月 30 日的变化
+### 相比 11 月 30 日的变化
 
 | 交付 | 仓库证据与本轮复核 |
 |---|---|
@@ -10,7 +20,7 @@
 | [#17 · M5 完整制图与 Notebook 接入](https://github.com/Space-ash/ARIN_7101_Final_Project/pull/17) | 三个 M5 接口已接入主本，49 个单元通过结构检查，M1–M5 的占位接口均为零。本轮在本机修复了 demo 报告筛选最后一个时间点时的 pandas 错误，重跑 69 项 M5 测试，并通过命令行验证三组导出。[统一入口](scripts/m5_pipeline.py) · [复现命令](docs/M5_COMPLETE_WORKFLOW.md) |
 | 正式准备包 | 11 月 30 日通过预检的工作本哈希以 `16cf1b9f` 开头，当前工作本为 `a8f7d730`。预检报告开发数据与代码绑定不一致；已同步预检结果和文件清单。成员披露与正式批准仍待完成，登记为 `[]`。[准备包清单](deliverables/m4_formal_preparation_20261126/package_manifest.json) · [冻结步骤](deliverables/m4_formal_preparation_20261126/HUMAN_CONFIRMATION.md) |
 
-## 本轮实际导出
+### 启动前的 M5 导出
 
 | 输入 | 图数 | CSV 数 | 已复核的文件哈希数 |
 |---|---:|---:|---:|
@@ -20,7 +30,7 @@
 
 三组共 **22 张图、93 份 CSV**。每张图的 PNG、SVG 和对应数据表均已核对，报告中的本地链接可解析。历史发布汇总与两份本地重跑使用各自的来源清单。formal 读取路径目前仅有测试证据，正式运行登记仍为空。[M5 交接说明](deliverables/M5_TECHNICAL_HANDOFF_20261202.md) · [11 月 30 日主线报告](https://github.com/Space-ash/ARIN_7101_Final_Project/blob/40eb87f/project_progress_11.30.md)
 
-## M1–M5 进度与下一次交付
+### 启动前的各成员进度
 
 | 成员 | 当前进度 | 后续工作与接收人 |
 |---|---|---|

@@ -1,0 +1,3 @@
+scenario,metric,n,methods,statistic,p_value,status,analysis_role,reference_distribution
+stable,utility,30,7,178.84285714285716,5.9749304587741466e-36,ok,exploratory,asymptotic chi-square; small-dialogue accuracy not guaranteed
+abrupt,utility,30,7,178.39999999999998,7.41939801420434e-36,ok,exploratory,asymptotic chi-square; small-dialogue accuracy not guaranteed

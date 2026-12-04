@@ -1,0 +1,270 @@
+{
+  "schema_version": "m4-e3-a-independent-verification-v1",
+  "status": "passed",
+  "verified_at_utc": "2026-12-03T12:03:58.126618+00:00",
+  "inference": "exploratory supplement using the completed E1 formal archive",
+  "e1_source": {
+    "run_id": "m4_e1_formal_20261203_v1",
+    "archive_path": "outputs/formal/m4_e1_formal_20261203_v1",
+    "manifest_sha256": "f8334a0b11118cf6a693a0f5227413779ae0d5f9dd594b11887178b03fc6ac1d",
+    "manifest_bound_files_verified": 27
+  },
+  "environment": {
+    "python": "3.12.14",
+    "packages": {
+      "numpy": "2.5.5",
+      "pandas": "2.3.3",
+      "scipy": "1.18.1"
+    }
+  },
+  "input_grid": {
+    "dialogues": 60,
+    "dialogues_per_scenario": 30,
+    "questions_per_dialogue": 300,
+    "methods": 7,
+    "algorithm_seeds": [
+      17,
+      37
+    ],
+    "four_arm_rows": 72000,
+    "replay_rows": 252000
+  },
+  "e3": {
+    "run_id": "m4_e3_formal_source_20261203_v1",
+    "archive_path": "outputs/development/m4_e3_formal_source_20261203_v1",
+    "manifest_sha256": "0a5d9a52f721b84adf12021ab42368185762c4c773260ffa8796116e8d5e9c77",
+    "manifest_bound_files_verified": 40,
+    "source_manifest_sha256": "f8334a0b11118cf6a693a0f5227413779ae0d5f9dd594b11887178b03fc6ac1d",
+    "independently_rebuilt": [
+      "phase, query-type, phase-by-query-type and 25-question window dialogue metrics",
+      "query-type and phase-by-query-type arm shares",
+      "post-minus-pre paired dialogue effects and intervals",
+      "every per-dialogue cumulative difference and all 1,800 pointwise estimates and intervals"
+    ],
+    "phase_question_counts": [
+      150,
+      150
+    ],
+    "windows_per_dialogue": 12,
+    "questions_per_window": 25,
+    "utility_post_minus_pre": [
+      {
+        "scenario": "abrupt",
+        "comparison": "cts_vs_fixed",
+        "n": 30,
+        "effect": -0.015246853298611116,
+        "low": -0.027355352105034727,
+        "high": -0.0006170871310763975
+      },
+      {
+        "scenario": "abrupt",
+        "comparison": "cts_vs_router",
+        "n": 30,
+        "effect": 0.05974576822916663,
+        "low": 0.049165207248263884,
+        "high": 0.07150209418402774
+      },
+      {
+        "scenario": "abrupt",
+        "comparison": "cts_vs_ts",
+        "n": 30,
+        "effect": 0.19454513888888889,
+        "low": 0.15496703830295136,
+        "high": 0.23301471625434023
+      },
+      {
+        "scenario": "stable",
+        "comparison": "cts_vs_fixed",
+        "n": 30,
+        "effect": 0.028219292534722218,
+        "low": 0.019942830403645837,
+        "high": 0.03700568033854165
+      },
+      {
+        "scenario": "stable",
+        "comparison": "cts_vs_router",
+        "n": 30,
+        "effect": 0.05844737413194445,
+        "low": 0.05468276095920138,
+        "high": 0.06226088867187502
+      },
+      {
+        "scenario": "stable",
+        "comparison": "cts_vs_ts",
+        "n": 30,
+        "effect": 0.02989887152777779,
+        "low": 0.020682215711805577,
+        "high": 0.04025520833333336
+      }
+    ],
+    "utility_cts_minus_fixed_by_phase": [
+      {
+        "scenario": "abrupt",
+        "comparison": "cts_vs_fixed",
+        "phase": "post",
+        "n": 30,
+        "effect": 0.046684895833333316,
+        "low": 0.035084803602430555,
+        "high": 0.060294078233506916
+      },
+      {
+        "scenario": "abrupt",
+        "comparison": "cts_vs_fixed",
+        "phase": "pre",
+        "n": 30,
+        "effect": 0.061931749131944436,
+        "low": 0.05731437988281252,
+        "high": 0.06642163628472222
+      },
+      {
+        "scenario": "stable",
+        "comparison": "cts_vs_fixed",
+        "phase": "post",
+        "n": 30,
+        "effect": 0.05904470486111113,
+        "low": 0.052082373046875005,
+        "high": 0.06664078504774304
+      },
+      {
+        "scenario": "stable",
+        "comparison": "cts_vs_fixed",
+        "phase": "pre",
+        "n": 30,
+        "effect": 0.030825412326388895,
+        "low": 0.02263444824218751,
+        "high": 0.03950359971788195
+      }
+    ]
+  },
+  "a": {
+    "run_id": "m4_a_formal_source_20261203_v1",
+    "archive_path": "outputs/development/m4_a_formal_source_20261203_v1",
+    "manifest_sha256": "bb4450692bc7186c2587c83b7554ff2c63da5ac35c111be3405169712134bb99",
+    "manifest_bound_files_verified": 29,
+    "source_manifest_sha256": "f8334a0b11118cf6a693a0f5227413779ae0d5f9dd594b11887178b03fc6ac1d",
+    "independently_rebuilt": [
+      "paired percentile and BCa bootstrap intervals",
+      "paired t intervals and p-values",
+      "sign, sign-flip and Wilcoxon p-values",
+      "Friedman statistics, ranks, and within-scenario Holm adjustment",
+      "ROPE posteriors via independent dense-grid quadrature",
+      "all 252,000 oracle gaps, per-dialogue curves and 4,200 pointwise oracle estimates and intervals"
+    ],
+    "average_realized_hindsight_oracle_gaps": [
+      {
+        "scenario": "abrupt",
+        "method": "LaplaceCTS",
+        "n": 30,
+        "mean_oracle_gap": 0.11614491102430556
+      },
+      {
+        "scenario": "abrupt",
+        "method": "RuleRouter",
+        "n": 30,
+        "mean_oracle_gap": 0.08750444878472223
+      },
+      {
+        "scenario": "stable",
+        "method": "LaplaceCTS",
+        "n": 30,
+        "mean_oracle_gap": 0.04285009765625
+      },
+      {
+        "scenario": "stable",
+        "method": "RuleRouter",
+        "n": 30,
+        "mean_oracle_gap": 0.010448676215277779
+      }
+    ],
+    "rope_prior_sensitivity": {
+      "delta": 0.02,
+      "sigma_squared_prior": "InverseGamma(shape=2, scale=0.01)",
+      "posterior_rows_rebuilt": 24,
+      "observed_max_absolute_probability_difference_approx": 1.2e-12,
+      "quadrature": "Trapezoid integration on 34,001 points over log variance [-24, 10]",
+      "runs": [
+        {
+          "run_id": "m4_a5_sd005_formal_source_20261203_v1",
+          "archive_path": "outputs/development/m4_a5_sd005_formal_source_20261203_v1",
+          "manifest_sha256": "c98bc91e4cb8af6cddf7e1b16fbdecd64671ef3c940f285f9e6ea3621a2296d4",
+          "manifest_bound_files_verified": 21,
+          "source_manifest_sha256": "f8334a0b11118cf6a693a0f5227413779ae0d5f9dd594b11887178b03fc6ac1d",
+          "mean_prior_sd": 0.05,
+          "posterior_rows_rebuilt": 8,
+          "cts_minus_fixed": [
+            {
+              "scenario": "stable",
+              "comparison": "cts_vs_fixed",
+              "n": 30,
+              "p_loss": 2.1102844593210253e-13,
+              "p_equivalent": 5.2660047301883304e-05,
+              "p_gain": 0.9999473399525406
+            },
+            {
+              "scenario": "abrupt",
+              "comparison": "cts_vs_fixed",
+              "n": 30,
+              "p_loss": 1.954347551160463e-15,
+              "p_equivalent": 4.468921895476936e-07,
+              "p_gain": 0.9999995531090324
+            }
+          ]
+        },
+        {
+          "run_id": "m4_a_formal_source_20261203_v1",
+          "archive_path": "outputs/development/m4_a_formal_source_20261203_v1",
+          "manifest_sha256": "bb4450692bc7186c2587c83b7554ff2c63da5ac35c111be3405169712134bb99",
+          "manifest_bound_files_verified": 29,
+          "source_manifest_sha256": "f8334a0b11118cf6a693a0f5227413779ae0d5f9dd594b11887178b03fc6ac1d",
+          "mean_prior_sd": 0.1,
+          "posterior_rows_rebuilt": 8,
+          "cts_minus_fixed": [
+            {
+              "scenario": "stable",
+              "comparison": "cts_vs_fixed",
+              "n": 30,
+              "p_loss": 1.7124851617036017e-13,
+              "p_equivalent": 4.08825596682599e-05,
+              "p_gain": 0.9999591174402058
+            },
+            {
+              "scenario": "abrupt",
+              "comparison": "cts_vs_fixed",
+              "n": 30,
+              "p_loss": 1.4406419494085515e-15,
+              "p_equivalent": 3.0240561492580965e-07,
+              "p_gain": 0.9999996975952112
+            }
+          ]
+        },
+        {
+          "run_id": "m4_a5_sd020_formal_source_20261203_v1",
+          "archive_path": "outputs/development/m4_a5_sd020_formal_source_20261203_v1",
+          "manifest_sha256": "5432d775a439f952b324481782456cc775e2cda5443a6e4eeed85b0b92da4860",
+          "manifest_bound_files_verified": 21,
+          "source_manifest_sha256": "f8334a0b11118cf6a693a0f5227413779ae0d5f9dd594b11887178b03fc6ac1d",
+          "mean_prior_sd": 0.2,
+          "posterior_rows_rebuilt": 8,
+          "cts_minus_fixed": [
+            {
+              "scenario": "stable",
+              "comparison": "cts_vs_fixed",
+              "n": 30,
+              "p_loss": 1.8914639944141953e-13,
+              "p_equivalent": 3.8340924077858316e-05,
+              "p_gain": 0.9999616590758035
+            },
+            {
+              "scenario": "abrupt",
+              "comparison": "cts_vs_fixed",
+              "n": 30,
+              "p_loss": 1.826698964983877e-15,
+              "p_equivalent": 2.7391346211025707e-07,
+              "p_gain": 0.999999726087288
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

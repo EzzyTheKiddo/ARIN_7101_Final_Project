@@ -3,7 +3,7 @@
 
 目标：受控合成长对话中的贝叶斯上下文选择，研究正确性与输入成本取舍。无需真实LLM、外部数据或API密钥。
 
-当前进度见 [2026-12-03 项目进度报告](project_progress_12.3.md)。M3 已确认历史 E1 demo 逐题统计，M5 已接入主工作本并完成三组开发与 demo 制图。正式实验待 M4 更新工作本与证据绑定、复跑预检并取得全员批准。[成员进度表](team_workspace/team_progress.csv) · [正式确认清单](deliverables/m4_formal_preparation_20261126/HUMAN_CONFIRMATION.md)
+M4 已完成正式 E1 的 60 条对话，并核验正式效应和 E2、E3、A1–A7 补充分析。[实验报告、结果表与核验记录](deliverables/m4_experiment_results_20261203/README.md) · [成员进度表](team_workspace/team_progress.csv) · [M4 正式执行与核验](docs/M4_FORMAL_WORKFLOW.md)
 
 [M1–M5 交接验收指南](deliverables/M4_MEMBER_ACCEPTANCE_20261130.md) · [各成员交接包与完整原始归档](deliverables/m4_member_handoffs_20261130/README.md)
 
@@ -44,7 +44,7 @@ PowerShell激活：.\.venv\Scripts\Activate.ps1；macOS/Linux：source .venv/bin
 - reference：原始可行性完整本，以及应要求保留的修改前完整release（ARIN7101_Context_Bandit_Release_v1_Complete_Reference.ipynb）；当前工作本不导入或执行。借鉴须注明来源和自己的理解/验证，复制运行不是个人贡献。
 - outputs/<mode>/<run_id>：第0节初始化data/tables/audit/config/figures/reports分区和环境记录，研究文件由成员实现后生成，Git忽略。详见[输出契约](docs/OUTPUT_CONTRACT.md)。
 
-当前 M4 已有开发/demo 结果和正式准备包；完整运行数据位于被 Git 忽略的 outputs 目录，需另行共享归档。M5 当前可用数据的读取、制图和技术核验已实现，历史原包对账与本人/组员复核仍待完成。
+M4 的开发、demo 和正式结果均有归档。完整逐题运行数据按仓库约定另行共享，Git 内保留报告、精简结果和核验记录。
 
 ## 提交检查
     python scripts/clean_notebook.py
@@ -58,7 +58,7 @@ PowerShell激活：.\.venv\Scripts\Activate.ps1；macOS/Linux：source .venv/bin
 
 成员分支只改本人cell/说明；公共接口变化写team_workspace/interface_decisions.md并通知下游，M4顺序合并。Git提交源码和人工证据；完整run另行共享，登记commit/地址/校验和。
 
-[变更说明](docs/RELEASE_NOTES.md) · [历史脚手架验证范围](docs/VALIDATION.md) · [当前进度与验证证据](project_progress_12.3.md)。成员最终验收、正式结果和最终汇报仍待小组完成。
+[变更说明](docs/RELEASE_NOTES.md) · [历史脚手架验证范围](docs/VALIDATION.md) · [当前进度与验证证据](project_progress_12.3.md)。成员最终验收和汇报待完成。
 
 ## M1–M3 接入自检（试用）
 
@@ -72,4 +72,4 @@ PowerShell激活：.\.venv\Scripts\Activate.ps1；macOS/Linux：source .venv/bin
 
 分阶段代码入口、短对话检查、完整开发实验与已有归档分析命令，见 [实验代码运行说明](docs/EXPERIMENT_EXECUTION.md)。新入口不启动正式实验。
 
-完整开发实验E0–E7（含预算）及A1–A7的计算与归档已完成，见[逐项结果与解释](docs/EXPERIMENT_RESULTS_DEVELOPMENT_20261126.md)。每场景3条已见开发对话，结果待研究审阅；60条正式实验仍未启动。
+完整开发实验E0–E7（含预算）及A1–A7的计算与归档已完成，见[逐项结果与解释](docs/EXPERIMENT_RESULTS_DEVELOPMENT_20261126.md)。每场景 3 条已见开发对话。正式 E1 每场景另有 30 条对话，见[结果交接](deliverables/m4_experiment_results_20261203/README.md)。

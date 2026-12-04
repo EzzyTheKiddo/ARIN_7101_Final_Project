@@ -5,7 +5,11 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 import pandas as pd
-from m4_protocol import *
+from m4_protocol import (
+    ARMS, REQUIRED_EVIDENCE, analysis_specification, canonical_hash, digest,
+    freeze, record_failure, register_event, validate_legacy_plan,
+    validate_machine_plan, validate_plan, verify_frozen,
+)
 
 
 class ProtocolTests(unittest.TestCase):
@@ -21,7 +25,7 @@ class ProtocolTests(unittest.TestCase):
         self.plan=dict(config=cfg,analysis_spec=analysis_specification(),evaluation_seeds=dict(stable=list(range(800000,800030)),abrupt=list(range(800100,800130))),used_seeds=[],baselines=dict(stable=ARMS[0],abrupt=ARMS[0]))
         self.codes={k:self.root/k for k in ['notebook','runner','protocol','loader','analysis']}
         for p in self.codes.values():p.write_text('synthetic source')
-        names=['truth_checks','strategy_checks','method_checks','development_outcomes','audit_review','development_provenance','approvals']
+        names=sorted(REQUIRED_EVIDENCE | {'approvals'})
         self.evidence={k:self.root/(k+'.json') for k in names}
         data=pd.DataFrame([dict(scenario=sc,seed=seed,t=t,arm=a,y=1,cost=10,utility=1-.5*10/512,coverage=1,outdated=0)
             for sc,seed in [('stable',130000),('abrupt',130100)] for t in range(300) for a in ARMS])
@@ -41,17 +45,67 @@ class ProtocolTests(unittest.TestCase):
     def validate(self):return validate_plan(self.plan,self.evidence,self.codes)
 
     def test_valid_freeze_and_tamper(self):
-        dest=self.root/'frozen';freeze(self.plan,self.evidence,self.codes,dest);verify_frozen(dest)
+        self.evidence.pop('approvals').unlink()
+        self.assertEqual(self.validate(), {
+            'technical_checks': 'passed', 'formal_generated': False,
+            'dialogues': 60, 'questions': 18000,
+        })
+        dest = self.root / 'frozen'
+        frozen = freeze(self.plan, self.evidence, self.codes, dest)
+        self.assertEqual(frozen['review_policy'], 'post_run')
+        self.assertEqual(frozen['status'], 'frozen_pending_execution')
+        self.assertEqual({path.name for path in (dest / 'evidence').iterdir()}, REQUIRED_EVIDENCE)
+        self.assertEqual(verify_frozen(dest), frozen)
         with self.assertRaises(FileExistsError):freeze(self.plan,self.evidence,self.codes,dest)
         (dest/'code/notebook').write_text('changed')
         with self.assertRaises(ValueError):verify_frozen(dest)
 
+    def test_direct_freeze_does_not_read_legacy_approvals(self):
+        self.evidence['approvals'].write_text('invalid JSON')
+        dest = self.root / 'frozen'
+        freeze(self.plan, self.evidence, self.codes, dest)
+        self.assertNotIn('evidence/approvals', verify_frozen(dest)['files'])
+
+    def test_frozen_artifact_cannot_be_omitted_from_manifest(self):
+        dest = self.root / 'frozen'
+        frozen = freeze(self.plan, self.evidence, self.codes, dest)
+        del frozen['files']['code/analysis']
+        (dest / 'frozen_config.json').write_text(json.dumps(frozen))
+        with self.assertRaisesRegex(ValueError, 'artifact list'):
+            verify_frozen(dest)
+
+    def test_legacy_frozen_binding_is_still_validated(self):
+        dest = self.root / 'legacy'
+        frozen = freeze(self.plan, self.evidence, self.codes, dest)
+        del frozen['review_policy']
+        approvals_path = dest / 'evidence' / 'approvals'
+        approvals_path.write_bytes(self.evidence['approvals'].read_bytes())
+        frozen['files']['evidence/approvals'] = digest(approvals_path)
+        (dest / 'frozen_config.json').write_text(json.dumps(frozen))
+        self.assertEqual(verify_frozen(dest), frozen)
+
+        approvals = self.get('approvals')
+        approvals['m3_statistics_reviewed'] = False
+        approvals_path.write_text(json.dumps(approvals))
+        frozen['files']['evidence/approvals'] = digest(approvals_path)
+        (dest / 'frozen_config.json').write_text(json.dumps(frozen))
+        with self.assertRaisesRegex(ValueError, 'Statistics review/seed disclosure'):
+            verify_frozen(dest)
+
+    def test_removing_review_policy_does_not_create_valid_legacy_snapshot(self):
+        dest = self.root / 'frozen'
+        frozen = freeze(self.plan, self.evidence, self.codes, dest)
+        del frozen['review_policy']
+        (dest / 'frozen_config.json').write_text(json.dumps(frozen))
+        with self.assertRaisesRegex(ValueError, 'requires its original approvals'):
+            verify_frozen(dest)
+
     def test_analysis_is_bound_and_spec_is_fixed(self):
         (self.root/'analysis').write_text('changed analysis')
-        with self.assertRaisesRegex(ValueError,'code hashes'):self.validate()
+        with self.assertRaisesRegex(ValueError, 'code hashes'):
+            validate_legacy_plan(self.plan, self.evidence, self.codes)
         self.sign()
         self.plan['analysis_spec']['primary']['family_size']=1
-        self.sign()
         with self.assertRaisesRegex(ValueError,'Analysis specification'):self.validate()
 
     def test_machine_readiness_is_not_human_approval(self):
@@ -63,11 +117,23 @@ class ProtocolTests(unittest.TestCase):
         self.assertFalse(result['formal_generated'])
         with self.assertRaisesRegex(ValueError,'pending'):self.validate()
 
+    def test_direct_execution_requires_complete_joint_audit(self):
+        path = self.evidence['audit_review']
+        review = pd.read_csv(path)
+        review.loc[0, 'm2_notes'] = '  '
+        review.to_csv(path, index=False)
+        with self.assertRaisesRegex(ValueError, 'Joint audit'):
+            self.validate()
+        review.iloc[1:].to_csv(path, index=False)
+        with self.assertRaisesRegex(ValueError, 'Ten distinct audit records'):
+            self.validate()
+
     def test_individual_seed_disclosure_cannot_bypass_bound_plan(self):
         approvals=self.get('approvals')
         approvals['members']['M2']['additional_dialogue_seeds']=[800000]
         self.put('approvals',approvals)
-        with self.assertRaisesRegex(ValueError,'absent from bound plan'):self.validate()
+        with self.assertRaisesRegex(ValueError, 'absent from bound plan'):
+            validate_legacy_plan(self.plan, self.evidence, self.codes)
         self.plan['used_seeds']=[800000]
         self.sign()
         with self.assertRaisesRegex(ValueError,'overlap'):self.validate()
@@ -112,9 +178,11 @@ class ProtocolTests(unittest.TestCase):
         for value in [None,'','   ',123]:
             for field in ['name','date']:
                 self.sign();a=self.get('approvals');a['members']['M1'][field]=value;self.put('approvals',a)
-                with self.assertRaises(ValueError):self.validate()
+                with self.assertRaises(ValueError):
+                    validate_legacy_plan(self.plan, self.evidence, self.codes)
         self.sign();a=self.get('approvals');a['members']['M1']['date']='not-a-date';self.put('approvals',a)
-        with self.assertRaises(ValueError):self.validate()
+        with self.assertRaises(ValueError):
+            validate_legacy_plan(self.plan, self.evidence, self.codes)
 
     def test_development_config_mismatch(self):
         self.plan['config']['lambda']=1.;self.sign()

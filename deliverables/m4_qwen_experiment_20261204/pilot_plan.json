@@ -1,0 +1,63 @@
+{
+  "mode": "pilot",
+  "model": "qwen3.7-flash-2026-07-15",
+  "config": {
+    "T": 300,
+    "n_dev_per_scenario": 3,
+    "n_demo_per_scenario": 6,
+    "n_formal_per_scenario": 30,
+    "dev_seed": 130000,
+    "demo_seed": 730000,
+    "formal_seed": null,
+    "algorithm_seeds": [
+      17,
+      37
+    ],
+    "p_recent_stable": 0.9,
+    "p_recent_abrupt_before": 0.9,
+    "p_recent_abrupt_after": 0.1,
+    "update_probability": 0.25,
+    "initial_conflict_fraction": 0.25,
+    "budgets": {
+      "recent_short": 128,
+      "recent_long": 512,
+      "tfidf": 256,
+      "resolved_tfidf": 256
+    },
+    "lambda": 0.5,
+    "cost_reference": 512,
+    "refit_every": 5,
+    "prior_precision": 1.0,
+    "bootstrap_seed": 2026,
+    "n_bootstrap": 2000
+  },
+  "baselines": {
+    "abrupt": "resolved_tfidf",
+    "stable": "recent_short"
+  },
+  "source_run": "m4_default_benchmark_20261123",
+  "source_manifest_sha256": "30b32b1b9eae03d746b64ce5c516b1153c0fd362444a3d9c591cd79d26938588",
+  "source_dialogues_sha256": "4e412e084ecdd0e150f7b84dbf33589e9c31526e4f04274c989222fd2157d5e0",
+  "notebook_sha256": "a8f7d7307827113a066b5701d3c443480e02acf9bb1537f838760fa996d44354",
+  "input_builder_sha256": "f9c0558a6faf544cd4d590cc402ce3edd39af37febd7ca5cdf8fbce7bff0fa3b",
+  "selection_seed": 20261204,
+  "question_count": 50,
+  "request_count": 200,
+  "requests_sha256": "5a2f246d6e797bf2cf8ff7c8052fa3c30b7878db13af03a54b927e72f5204ee8",
+  "archived_dialogue_seeds": {
+    "stable": [
+      130000,
+      130001,
+      130002
+    ],
+    "abrupt": [
+      130100,
+      130101,
+      130102
+    ]
+  },
+  "truth_audits_passed": 6,
+  "source_cost_and_coverage_verified": true,
+  "cost_units": "E1 regex input units; provider token counts measured separately",
+  "analysis": "descriptive endpoint/cost pilot; sampled probes not contiguous, no selector replay"
+}

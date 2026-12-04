@@ -1,0 +1,19 @@
+{
+  "state": "complete",
+  "mode": "pilot",
+  "model": "qwen3.7-flash-2026-07-15",
+  "requests_sha256": "5a2f246d6e797bf2cf8ff7c8052fa3c30b7878db13af03a54b927e72f5204ee8",
+  "responses_sha256": "822b8e556b36f2100d769235c353dbae51d2a521ab23ec29e636f4f6b802fdbc",
+  "request_count": 200,
+  "attempt_count": 200,
+  "resolved_count": 200,
+  "success_count": 200,
+  "attempts_with_provider_usage": 200,
+  "confirmed_usage_cny": "0.0199052",
+  "reserved_unknown_cny": "0.0000000",
+  "this_run_spend_upper_cny": "0.0199052",
+  "prior_spend_upper_cny": "0.0000000",
+  "spend_upper_cny": "0.0199052",
+  "budget_cny": "19.5000000",
+  "stop_reason": null
+}

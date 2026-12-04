@@ -1,0 +1,46 @@
+{
+  "model": "qwen3.7-flash-2026-07-15",
+  "pricing": {
+    "currency": "CNY",
+    "region": "Hong Kong",
+    "tier_max_input_tokens": 32000,
+    "per_million_input": "0.20",
+    "per_million_output": "0.80",
+    "cache_and_free_quota_discount_applied": false,
+    "source": "https://help.aliyun.com/zh/model-studio/model-pricing"
+  },
+  "pilot": {
+    "questions": 50,
+    "calls": 200,
+    "api_successes": 200,
+    "input_tokens": 84854,
+    "output_tokens": 3668,
+    "total_cny": "0.0199052",
+    "mean_per_call_cny": "0.000099526",
+    "four_arm_mean_per_question_cny": "0.000398104",
+    "four_arm_p95_per_question_cny": "0.00042475",
+    "four_arm_max_per_question_cny": "0.0004256",
+    "summary_sha256": "e43d5c6254f5ff685bec73041e64ec70b7323da2bf5c9db1f208e9ccb13b2fda"
+  },
+  "design": {
+    "stable_dialogues": 30,
+    "abrupt_dialogues": 30,
+    "questions_per_dialogue": 300,
+    "arms_per_question": 4,
+    "questions": 18000,
+    "calls_excluding_retries": 72000
+  },
+  "budget": {
+    "user_cap_cny": "20.00",
+    "cumulative_ledger_cap_cny": "19.50",
+    "full_mean_extrapolation_cny": "7.165872000",
+    "including_pilot_mean_extrapolation_cny": "7.185777200",
+    "pilot_max_cost_multiplier": "1.50",
+    "extra_unknown_attempts": 720,
+    "reservation_per_unknown_attempt_cny": "0.0064256",
+    "extra_unknown_attempt_reservation_cny": "4.6264320",
+    "conservative_planning_estimate_cny": "16.137537200",
+    "planning_estimate_is_guaranteed": false
+  },
+  "decision_rule": "Choose the E1-scale 60-dialogue grid using pilot costs and transport success only. Protect cumulative spend by reserving each request at the highest standard short-tier per-request price before submission."
+}

@@ -1,0 +1,15 @@
+scenario,metric,method,n,mean_rank,rank_one,analysis_role
+stable,utility,recent_short,30,3.1,best,exploratory
+stable,utility,recent_long,30,6.0,best,exploratory
+stable,utility,tfidf,30,7.0,best,exploratory
+stable,utility,resolved_tfidf,30,5.0,best,exploratory
+stable,utility,TS,30,3.9,best,exploratory
+stable,utility,LaplaceCTS,30,2.0,best,exploratory
+stable,utility,RuleRouter,30,1.0,best,exploratory
+abrupt,utility,recent_short,30,5.0,best,exploratory
+abrupt,utility,recent_long,30,6.933333333333334,best,exploratory
+abrupt,utility,tfidf,30,6.066666666666666,best,exploratory
+abrupt,utility,resolved_tfidf,30,3.0,best,exploratory
+abrupt,utility,TS,30,4.0,best,exploratory
+abrupt,utility,LaplaceCTS,30,1.9333333333333333,best,exploratory
+abrupt,utility,RuleRouter,30,1.0666666666666667,best,exploratory

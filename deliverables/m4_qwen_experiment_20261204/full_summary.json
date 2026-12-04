@@ -1,0 +1,82 @@
+{
+  "mode": "full",
+  "model": "qwen3.7-flash-2026-07-15",
+  "request_count": 72000,
+  "requests_sha256": "67aae0684db840512042c394c0e325cec62fbb62a3bea79626016a0f53e881c1",
+  "responses_sha256": "7112628df062a4b2d8a92033d74104b07be981d6f414b47087962afd75c60552",
+  "plan_sha256": "aa550bb5a7970f848cdc8e211d6744c5c2c4d59fa401c8bce66a81813a3ba63d",
+  "api_status": {
+    "ok": 72000
+  },
+  "answer_status": {
+    "answered": 53984,
+    "unknown": 18016
+  },
+  "execution": {
+    "state": "complete",
+    "mode": "full",
+    "model": "qwen3.7-flash-2026-07-15",
+    "requests_sha256": "67aae0684db840512042c394c0e325cec62fbb62a3bea79626016a0f53e881c1",
+    "responses_sha256": "7112628df062a4b2d8a92033d74104b07be981d6f414b47087962afd75c60552",
+    "request_count": 72000,
+    "attempt_count": 72003,
+    "resolved_count": 72000,
+    "success_count": 72000,
+    "attempts_with_provider_usage": 72000,
+    "confirmed_usage_cny": "7.2795842",
+    "reserved_unknown_cny": "0.0192768",
+    "this_run_spend_upper_cny": "7.2988610",
+    "prior_spend_upper_cny": "0.0199052",
+    "spend_upper_cny": "7.3187662",
+    "budget_cny": "19.5000000",
+    "stop_reason": null
+  },
+  "successful_terminal_attempts": {
+    "with_token_usage": 72000,
+    "prompt_tokens": 30926237,
+    "completion_tokens": 1367921,
+    "latency_ms": {
+      "p50": 857.4445000000001,
+      "p90": 969.5805,
+      "p95": 1018.78545
+    }
+  },
+  "question_count": 18000,
+  "dialogue_counts": {
+    "stable": 30,
+    "abrupt": 30
+  },
+  "verified_replay_rows": 252000,
+  "notebook_parity_dialogues": 2,
+  "usable_token_responses": 72000,
+  "primary_effects": [
+    {
+      "scenario": "stable",
+      "method": "LaplaceCTS",
+      "reference": "RuleRouter",
+      "metric": "utility",
+      "primary": true,
+      "n": 30,
+      "effect": -0.0314715712,
+      "low_95": -0.0343160956,
+      "high_95": -0.0286067478,
+      "low_97_5": -0.0346601915,
+      "high_97_5": -0.0282551161
+    },
+    {
+      "scenario": "abrupt",
+      "method": "LaplaceCTS",
+      "reference": "RuleRouter",
+      "metric": "utility",
+      "primary": true,
+      "n": 30,
+      "effect": -0.0250012478,
+      "low_95": -0.0309416178,
+      "high_95": -0.0185354953,
+      "low_97_5": -0.0317201484,
+      "high_97_5": -0.0177393385
+    }
+  ],
+  "inference_unit": "dialogue; algorithm seeds averaged within dialogue",
+  "inference": "paired percentile bootstrap, adjusted to 97.5% for the two primary scenario contrasts"
+}

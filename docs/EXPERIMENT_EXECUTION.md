@@ -51,11 +51,13 @@ python scripts/run_m4_stages.py run --plan outputs/e4_development_plan.json --ru
 
 计划目前采用严格的版本化预设：手工改种子、网格或字段后运行会拒绝。要研究其他网格，应修改预设、增加相应验证并生成新版本计划；不能通过改 JSON 绕过数据范围限制。A 类补充分析的 options 文件则支持显式选择方法、先验和重采样参数。
 
-## 3. 对已有归档只做分析
+## 3. 对已有归档做补充实验
 
-E3/A 可读取带完整 manifest 的 E1 或本阶段归档，不重放、不生成对话。也可读取未来已计算完成的 formal 归档，输出始终另存为探索性补充分析，不改变原主结果与正式状态。
+E2 可使用已经核验的正式 E1 归档。在同一份四臂结果上重放完整特征和常量特征的 LaplaceCTS，先逐题核对完整特征轨迹与 E1 归档一致，再计算两版的配对效应和分题型选臂比例。使用 E1 的执行环境复现。E3/A 从已有轨迹重算统计。三项补充结果均单独归档为探索性，沿用 E1 的对话和固定参照。
 
 ```powershell
+python scripts/run_m4_stages.py analyze --analysis E2 --source-run outputs/formal/<E1运行编号> --run-id <E2补充运行编号>
+
 python scripts/run_m4_stages.py analyze --analysis E3 --source-run outputs/demo/m4_e1_demo_20261126 --run-id e3_existing_demo_01
 
 python scripts/run_m4_stages.py analyze --analysis A --source-run outputs/demo/m4_e1_demo_20261126 --options configs/m4_statistics_exploratory.json --run-id statistics_existing_demo_01

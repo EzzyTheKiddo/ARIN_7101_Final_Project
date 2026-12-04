@@ -1,0 +1,773 @@
+{
+  "status": "passed",
+  "date": "2026-12-03",
+  "source_archive": "outputs/archives/M4_full_development_20261126.zip",
+  "source_paths_relative_to": "StatProject repository root; runtime diagnostic files are relative to this verification file",
+  "execution_commit": "afc8015d6f27ee85866b96c1fe1d28d4c3a160a4",
+  "scope": "Historical development re-verification, including the historical E1 baseline and E3/A archive hashes. No new dialogue draws. Each scenario uses 3 previously viewed dialogue seeds; counts across configurations repeat those dialogue IDs.",
+  "archive_verification": {
+    "zip_sha256": "54fe222e2662cced9e2fe00374fbf5b869284763ca5dc989a9acc6ce267452df",
+    "zip_entries": 1379,
+    "run_archives": 10,
+    "baselines": 1,
+    "source_files": 1349,
+    "summary_files": 46,
+    "configurations": 33,
+    "outcome_rows": 237600,
+    "replay_rows": 869400,
+    "dialogue_rows": 1386,
+    "effect_means": 1722,
+    "paired_deltas": 5166,
+    "stage_totals": [
+      {
+        "stage": "E0",
+        "configurations": 1,
+        "outcomes": 7200,
+        "replay": 25200,
+        "dialogue_metrics": 42
+      },
+      {
+        "stage": "E2",
+        "configurations": 2,
+        "outcomes": 14400,
+        "replay": 50400,
+        "dialogue_metrics": 84
+      },
+      {
+        "stage": "E4",
+        "configurations": 3,
+        "outcomes": 21600,
+        "replay": 75600,
+        "dialogue_metrics": 126
+      },
+      {
+        "stage": "E5",
+        "configurations": 7,
+        "outcomes": 50400,
+        "replay": 214200,
+        "dialogue_metrics": 294
+      },
+      {
+        "stage": "E5d",
+        "configurations": 3,
+        "outcomes": 21600,
+        "replay": 75600,
+        "dialogue_metrics": 126
+      },
+      {
+        "stage": "E6",
+        "configurations": 5,
+        "outcomes": 36000,
+        "replay": 126000,
+        "dialogue_metrics": 210
+      },
+      {
+        "stage": "E7",
+        "configurations": 11,
+        "outcomes": 79200,
+        "replay": 277200,
+        "dialogue_metrics": 462
+      },
+      {
+        "stage": "E1",
+        "configurations": 1,
+        "outcomes": 7200,
+        "replay": 25200,
+        "dialogue_metrics": 42
+      }
+    ],
+    "manifests": [
+      {
+        "path": "outputs/development/m4_default_benchmark_20261123",
+        "manifest_sha256": "30b32b1b9eae03d746b64ce5c516b1153c0fd362444a3d9c591cd79d26938588",
+        "file_count": 20
+      },
+      {
+        "path": "outputs/development/m4_full_a_development_20261126",
+        "manifest_sha256": "0a0f1f7cc15761f2e645ff2df63e3add87b7c3d29d64ffed37eac15a5924b2aa",
+        "file_count": 29
+      },
+      {
+        "path": "outputs/development/m4_full_e0_development_20261126",
+        "manifest_sha256": "4a71286479a145bb97df8fef421df7445fa484653135c0dde336345a4e930dcd",
+        "file_count": 35
+      },
+      {
+        "path": "outputs/development/m4_full_e2_development_20261126",
+        "manifest_sha256": "53fb7ddef426d4765adb0b97fb32d04d25e4b4c8797c84bb313db9ba2ca8edbc",
+        "file_count": 98
+      },
+      {
+        "path": "outputs/development/m4_full_e3_development_20261126",
+        "manifest_sha256": "0ef95c7e1b587363748a48f6c6d086192594966a66d223bbb3c28fa22fd8c4ca",
+        "file_count": 40
+      },
+      {
+        "path": "outputs/development/m4_full_e4_development_20261126",
+        "manifest_sha256": "3a4898429275e16e9c8f3f321f2493a873d5e03ca76c380bc83f90937bc10f78",
+        "file_count": 137
+      },
+      {
+        "path": "outputs/development/m4_full_e5_development_20261126",
+        "manifest_sha256": "7a546d0032137f6cf5b8f0d8ff6d2d1fcf51c5a50053a0ad15ac51697063cccf",
+        "file_count": 381
+      },
+      {
+        "path": "outputs/development/m4_full_e5d_development_20261126",
+        "manifest_sha256": "3a6753d2d5784e5c6253974b0aee44af504aabc9cb5369dbef8265f304677951",
+        "file_count": 177
+      },
+      {
+        "path": "outputs/development/m4_full_e6_development_20261126",
+        "manifest_sha256": "b3fbba4f51ac4b3469f13c8345d57f6c572340b75999759e5e9573e8d3a9f1b7",
+        "file_count": 212
+      },
+      {
+        "path": "outputs/development/m4_full_e7_development_20261126",
+        "manifest_sha256": "e0a42fd9b0bce1aba2ec6541e86a289362156848693a67fa63f34645c42137c2",
+        "file_count": 186
+      },
+      {
+        "path": "outputs/development/pr_stage_e1_development_20261126",
+        "manifest_sha256": "1d2864d0585382fd7e51209b6bdd8fa27cc632f7d8524453668c13c35a0953d4",
+        "file_count": 34
+      }
+    ],
+    "historical_E2_comparisons": 140,
+    "historical_E2_max_abs_difference": 2.842170943040401e-14,
+    "historical_E2_CTS_historical_resolved_selection": [
+      {
+        "scenario": "abrupt",
+        "variant": "default",
+        "share": 0.8096194391735189
+      },
+      {
+        "scenario": "stable",
+        "variant": "default",
+        "share": 0.6717218786184302
+      },
+      {
+        "scenario": "abrupt",
+        "variant": "constant_features",
+        "share": 0.2423892227141753
+      },
+      {
+        "scenario": "stable",
+        "variant": "constant_features",
+        "share": 0.009555009555009555
+      }
+    ]
+  },
+  "E2_controlled_replay": {
+    "exact_same_code_and_outcome_hashes": true,
+    "archived_runtime": {
+      "python": "3.13.5",
+      "packages": {
+        "numpy": "2.1.3",
+        "scipy": "1.15.3",
+        "pandas": "2.2.3",
+        "scikit-learn": "1.6.1"
+      },
+      "source_hashes": {
+        "default": "f71cea863881572fcd5aa28890744c6ce0262f9b0b8fcd1dedca1de4715aa0c1",
+        "constant_features": "f71cea863881572fcd5aa28890744c6ce0262f9b0b8fcd1dedca1de4715aa0c1"
+      },
+      "code_sha256": {
+        "ARIN7101_Context_Bandit_Release_Notebook.ipynb": "16cf1b9fe0fd25498253b9199c9c40f7b7f9254526a570de031babe897ccffbd",
+        "m4_variants.py": "7b94d98563deb24f43ac446f4ac77ab06e507fff8c8163525e4d635083bfe5a0",
+        "m4_analysis.py": "8641622ccd7c5ac9e6e4d2459f9c57fa314fabf4120ca407a2443714f1ecb83b",
+        "m4_protocol.py": "ae42d117fe9f7dfe652b547c06f53c33ea4eb931c86ed5089d5a0d5d4f156f15"
+      },
+      "archive_id": "m4_full_e2_development_20261126",
+      "variants": {
+        "default": {
+          "compared_CTS_actions": 3600,
+          "changed_actions": 0,
+          "changed_trajectories": [],
+          "changes": [
+            {
+              "scenario": "abrupt",
+              "delta_metrics": {
+                "y": 0,
+                "cost": 0,
+                "utility": 0,
+                "coverage": 0,
+                "outdated": 0
+              },
+              "replayed_accuracy": 0.8305555555555556,
+              "replayed_utility": 0.6825938585069444
+            },
+            {
+              "scenario": "stable",
+              "delta_metrics": {
+                "y": 0,
+                "cost": 0,
+                "utility": 0,
+                "coverage": 0,
+                "outdated": 0
+              },
+              "replayed_accuracy": 0.9566666666666667,
+              "replayed_utility": 0.8582725694444444
+            }
+          ]
+        },
+        "constant_features": {
+          "compared_CTS_actions": 3600,
+          "changed_actions": 0,
+          "changed_trajectories": [],
+          "changes": [
+            {
+              "scenario": "abrupt",
+              "delta_metrics": {
+                "y": 0,
+                "cost": 0,
+                "utility": 0,
+                "coverage": 0,
+                "outdated": 0
+              },
+              "replayed_accuracy": 0.5983333333333334,
+              "replayed_utility": 0.4904345703125
+            },
+            {
+              "scenario": "stable",
+              "delta_metrics": {
+                "y": 0,
+                "cost": 0,
+                "utility": 0,
+                "coverage": 0,
+                "outdated": 0
+              },
+              "replayed_accuracy": 0.8866666666666667,
+              "replayed_utility": 0.8027907986111111
+            }
+          ]
+        }
+      },
+      "first_divergence_diagnostic": {
+        "scenario": "stable",
+        "seed": 130000,
+        "algorithm_seed": 17,
+        "t": 13,
+        "one_based_question": 14,
+        "chosen_arm": "tfidf",
+        "arms": [
+          "recent_short",
+          "recent_long",
+          "tfidf",
+          "resolved_tfidf"
+        ],
+        "question_features": [
+          1,
+          0,
+          1
+        ],
+        "standard_normals": [
+          [
+            0.37844019164727494,
+            -1.844761037453207,
+            1.246867713732077
+          ],
+          [
+            0.08764310624463428,
+            0.1315273825358415,
+            -1.8266600328506934
+          ],
+          [
+            0.3997533228551634,
+            -0.4989654678598803,
+            0.9556199583269503
+          ],
+          [
+            0.45622821401023345,
+            0.8277192782213868,
+            -0.37305181087639033
+          ]
+        ],
+        "mean": [
+          [
+            -0.12113044229702741,
+            -0.8337269714585558,
+            0.7125965291615284
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0.14355577265142833,
+            0,
+            0.14355577265142833
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "covariance": [
+          [
+            [
+              0.591628918842947,
+              -0.22232864927739193,
+              -0.18604243187966085
+            ],
+            [
+              -0.22232864927739193,
+              0.7077583338454424,
+              0.06991301687716561
+            ],
+            [
+              -0.18604243187966085,
+              0.06991301687716561,
+              0.7440445512431734
+            ]
+          ],
+          [
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              1
+            ]
+          ],
+          [
+            [
+              0.6449620327390222,
+              0,
+              -0.3550379672609779
+            ],
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              -0.3550379672609779,
+              0,
+              0.6449620327390222
+            ]
+          ],
+          [
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              1
+            ]
+          ]
+        ],
+        "sampled_weights": [
+          [
+            0.14662250010685507,
+            0.7429729426506633,
+            0.05912719701537439
+          ],
+          [
+            0.08764310624463428,
+            0.1315273825358415,
+            -1.8266600328506934
+          ],
+          [
+            0.2247290820847347,
+            -0.4989654678598802,
+            0.7900656528702172
+          ],
+          [
+            0.45622821401023345,
+            0.8277192782213868,
+            -0.37305181087639033
+          ]
+        ],
+        "penalized_scores": [
+          0.4702020435623331,
+          -0.38376527882717615,
+          0.6030980625896316,
+          0.33523524572829055
+        ]
+      }
+    },
+    "current_formal_runtime": {
+      "python": "3.12.14",
+      "packages": {
+        "numpy": "2.5.5",
+        "scipy": "1.18.1",
+        "pandas": "2.3.3",
+        "scikit-learn": "1.9.1"
+      },
+      "source_hashes": {
+        "default": "f71cea863881572fcd5aa28890744c6ce0262f9b0b8fcd1dedca1de4715aa0c1",
+        "constant_features": "f71cea863881572fcd5aa28890744c6ce0262f9b0b8fcd1dedca1de4715aa0c1"
+      },
+      "code_sha256": {
+        "ARIN7101_Context_Bandit_Release_Notebook.ipynb": "16cf1b9fe0fd25498253b9199c9c40f7b7f9254526a570de031babe897ccffbd",
+        "m4_variants.py": "7b94d98563deb24f43ac446f4ac77ab06e507fff8c8163525e4d635083bfe5a0",
+        "m4_analysis.py": "8641622ccd7c5ac9e6e4d2459f9c57fa314fabf4120ca407a2443714f1ecb83b",
+        "m4_protocol.py": "ae42d117fe9f7dfe652b547c06f53c33ea4eb931c86ed5089d5a0d5d4f156f15"
+      },
+      "archive_id": "m4_full_e2_development_20261126",
+      "variants": {
+        "default": {
+          "compared_CTS_actions": 3600,
+          "changed_actions": 280,
+          "changed_trajectories": [
+            {
+              "scenario": "abrupt",
+              "seed": 130100,
+              "alg_seed": 17,
+              "first_t": 30,
+              "changed_actions": 37
+            },
+            {
+              "scenario": "abrupt",
+              "seed": 130100,
+              "alg_seed": 37,
+              "first_t": 39,
+              "changed_actions": 20
+            },
+            {
+              "scenario": "abrupt",
+              "seed": 130101,
+              "alg_seed": 17,
+              "first_t": 30,
+              "changed_actions": 38
+            },
+            {
+              "scenario": "abrupt",
+              "seed": 130101,
+              "alg_seed": 37,
+              "first_t": 33,
+              "changed_actions": 24
+            },
+            {
+              "scenario": "abrupt",
+              "seed": 130102,
+              "alg_seed": 17,
+              "first_t": 52,
+              "changed_actions": 40
+            },
+            {
+              "scenario": "abrupt",
+              "seed": 130102,
+              "alg_seed": 37,
+              "first_t": 39,
+              "changed_actions": 19
+            },
+            {
+              "scenario": "stable",
+              "seed": 130000,
+              "alg_seed": 17,
+              "first_t": 13,
+              "changed_actions": 36
+            },
+            {
+              "scenario": "stable",
+              "seed": 130000,
+              "alg_seed": 37,
+              "first_t": 33,
+              "changed_actions": 21
+            },
+            {
+              "scenario": "stable",
+              "seed": 130001,
+              "alg_seed": 17,
+              "first_t": 34,
+              "changed_actions": 8
+            },
+            {
+              "scenario": "stable",
+              "seed": 130001,
+              "alg_seed": 37,
+              "first_t": 28,
+              "changed_actions": 14
+            },
+            {
+              "scenario": "stable",
+              "seed": 130002,
+              "alg_seed": 17,
+              "first_t": 40,
+              "changed_actions": 10
+            },
+            {
+              "scenario": "stable",
+              "seed": 130002,
+              "alg_seed": 37,
+              "first_t": 72,
+              "changed_actions": 13
+            }
+          ],
+          "changes": [
+            {
+              "scenario": "abrupt",
+              "delta_metrics": {
+                "y": 0.012777777777777779,
+                "cost": 0.5083333333333333,
+                "utility": 0.012281358506944444,
+                "coverage": 0.0077777777777777776,
+                "outdated": -0.006111111111111111
+              },
+              "replayed_accuracy": 0.8433333333333334,
+              "replayed_utility": 0.6948752170138889
+            },
+            {
+              "scenario": "stable",
+              "delta_metrics": {
+                "y": 0.005,
+                "cost": -0.695,
+                "utility": 0.0056787109375,
+                "coverage": 0.0038888888888888888,
+                "outdated": -0.0005555555555555556
+              },
+              "replayed_accuracy": 0.9616666666666667,
+              "replayed_utility": 0.8639512803819445
+            }
+          ]
+        },
+        "constant_features": {
+          "compared_CTS_actions": 3600,
+          "changed_actions": 0,
+          "changed_trajectories": [],
+          "changes": [
+            {
+              "scenario": "abrupt",
+              "delta_metrics": {
+                "y": 0,
+                "cost": 0,
+                "utility": 0,
+                "coverage": 0,
+                "outdated": 0
+              },
+              "replayed_accuracy": 0.5983333333333334,
+              "replayed_utility": 0.4904345703125
+            },
+            {
+              "scenario": "stable",
+              "delta_metrics": {
+                "y": 0,
+                "cost": 0,
+                "utility": 0,
+                "coverage": 0,
+                "outdated": 0
+              },
+              "replayed_accuracy": 0.8866666666666667,
+              "replayed_utility": 0.8027907986111111
+            }
+          ]
+        }
+      },
+      "first_divergence_diagnostic": {
+        "scenario": "stable",
+        "seed": 130000,
+        "algorithm_seed": 17,
+        "t": 13,
+        "one_based_question": 14,
+        "chosen_arm": "recent_short",
+        "arms": [
+          "recent_short",
+          "recent_long",
+          "tfidf",
+          "resolved_tfidf"
+        ],
+        "question_features": [
+          1,
+          0,
+          1
+        ],
+        "standard_normals": [
+          [
+            0.37844019164727494,
+            -1.844761037453207,
+            1.246867713732077
+          ],
+          [
+            0.08764310624463428,
+            0.1315273825358415,
+            -1.8266600328506934
+          ],
+          [
+            0.3997533228551634,
+            -0.4989654678598803,
+            0.9556199583269503
+          ],
+          [
+            0.45622821401023345,
+            0.8277192782213868,
+            -0.37305181087639033
+          ]
+        ],
+        "mean": [
+          [
+            -0.1211304422970274,
+            -0.8337269714585558,
+            0.7125965291615284
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0.14355577265142833,
+            0,
+            0.14355577265142833
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "covariance": [
+          [
+            [
+              0.591628918842947,
+              -0.22232864927739193,
+              -0.1860424318796609
+            ],
+            [
+              -0.22232864927739193,
+              0.7077583338454424,
+              0.06991301687716561
+            ],
+            [
+              -0.1860424318796609,
+              0.06991301687716561,
+              0.7440445512431735
+            ]
+          ],
+          [
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              1
+            ]
+          ],
+          [
+            [
+              0.6449620327390222,
+              0,
+              -0.3550379672609779
+            ],
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              -0.3550379672609779,
+              0,
+              0.6449620327390222
+            ]
+          ],
+          [
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              1
+            ]
+          ]
+        ],
+        "sampled_weights": [
+          [
+            -0.825868477740365,
+            -1.9734417925283192,
+            1.8030509543471371
+          ],
+          [
+            0.08764310624463428,
+            0.1315273825358415,
+            -1.8266600328506934
+          ],
+          [
+            0.2247290820847347,
+            -0.4989654678598802,
+            0.7900656528702172
+          ],
+          [
+            0.45622821401023345,
+            0.8277192782213868,
+            -0.37305181087639033
+          ]
+        ],
+        "penalized_scores": [
+          0.6454941130238521,
+          -0.38376527882717615,
+          0.6030980625896316,
+          0.33523524572829055
+        ]
+      }
+    },
+    "matches_M5_reported_default_CTS_shift": {
+      "stable": {
+        "accuracy_percentage_points": 0.5,
+        "utility": 0.0056787109375
+      },
+      "abrupt": {
+        "accuracy_percentage_points": 1.2777777777777777,
+        "utility": 0.012281358506944444
+      }
+    },
+    "first_divergence_controls": {
+      "equal_standard_normal_draws": true,
+      "posterior_mean_max_absolute_difference": 1.3877787807814457e-17,
+      "posterior_covariance_max_absolute_difference": 1.1102230246251565e-16,
+      "swapping_serialized_posterior_parameters_preserved_runtime_specific_choice": true,
+      "recent_short_sampled_feature_logit": {
+        "historical": 0.20574969712222946,
+        "current": 0.9771824766067718
+      },
+      "historical_covariance_singular_values_rounded": [
+        1,
+        0.65961669,
+        0.38381511
+      ],
+      "last_two_left_singular_vector_signs_differed": true,
+      "conclusion": "For this traced divergence, NumPy multivariate-normal sampling gave different seeded draws across numerical stacks despite the same standard-normal stream and held-fixed posterior. SVD factor orientations differ while preserving the Gaussian law. No single package release is isolated by this comparison."
+    },
+    "diagnostic_files_sha256": {
+      "e2_runtime_reconciliation_20261203/current_runtime.json": "91041a39ddcc96662615ce80e2b9035bec55b7cae2a90bfa51e2a249aa4206f4",
+      "e2_runtime_reconciliation_20261203/current_sampler.json": "bf7a1986b368674c5f3a8f358ce7ae241a0f8159656e43d4e71ed3d578b2f784",
+      "e2_runtime_reconciliation_20261203/historical_runtime.json": "b81687afb46b0289cd3430a2b83fa10447e0bba06349a508554385d33783be04",
+      "e2_runtime_reconciliation_20261203/historical_sampler.json": "2dc11a6d696629849a945031939388b648476f01ee9b9bf33efc862e028138a6",
+      "e2_runtime_reconciliation_20261203/verify_e2.py": "6fc65aeeb4cc1c9663d5ee8e73f06705ee8974ea3424ce6fb3581f7f4544eb99"
+    }
+  }
+}

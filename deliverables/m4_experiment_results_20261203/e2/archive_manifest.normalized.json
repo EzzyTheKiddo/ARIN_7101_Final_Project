@@ -1,0 +1,89 @@
+{
+  "experiment": "E2",
+  "operation": "replay_only",
+  "source_run": "outputs/formal/m4_e1_formal_20261203_v1",
+  "source_manifest_sha256": "f8334a0b11118cf6a693a0f5227413779ae0d5f9dd594b11887178b03fc6ac1d",
+  "source_mode": "formal",
+  "fixture": false,
+  "config": {
+    "T": 300,
+    "n_dev_per_scenario": 3,
+    "n_demo_per_scenario": 6,
+    "n_formal_per_scenario": 30,
+    "dev_seed": 130000,
+    "demo_seed": 730000,
+    "formal_seed": 930000,
+    "algorithm_seeds": [
+      17,
+      37
+    ],
+    "p_recent_stable": 0.9,
+    "p_recent_abrupt_before": 0.9,
+    "p_recent_abrupt_after": 0.1,
+    "update_probability": 0.25,
+    "initial_conflict_fraction": 0.25,
+    "budgets": {
+      "recent_short": 128,
+      "recent_long": 512,
+      "tfidf": 256,
+      "resolved_tfidf": 256
+    },
+    "lambda": 0.5,
+    "cost_reference": 512,
+    "refit_every": 5,
+    "prior_precision": 1.0,
+    "bootstrap_seed": 2026,
+    "n_bootstrap": 2000
+  },
+  "baselines": {
+    "abrupt": "resolved_tfidf",
+    "stable": "recent_short"
+  },
+  "variant": "default",
+  "creates_dialogues": false,
+  "inference": "supplementary exploratory analysis",
+  "feature_config": {
+    "default": "original notebook features",
+    "constant_features": [
+      1.0,
+      1.0,
+      0.0
+    ]
+  },
+  "source_outcomes_sha256": "4eca8a40a4e6d5d6f0ec9fba9483b638150081c1a57a469d66225fa8749566be",
+  "source_replay_sha256": "8b8bbfa4ca759190fa0ec90ebeb77a4681408dde6f290b9dd82cdc42ef8724c1",
+  "status": "computed_pending_review",
+  "mode": "development",
+  "formal_generated": false,
+  "created_utc": "2026-12-03T12:02:31.287360+00:00",
+  "files": {
+    "config/analysis_plan.json": "c375f0aede85e21f38fbf2ff783dac1f2ef6b053824cf098e8343596cc66431b",
+    "config/code/ARIN7101_Context_Bandit_Release_Notebook.ipynb": "a8f7d7307827113a066b5701d3c443480e02acf9bb1537f838760fa996d44354",
+    "config/code/m4_analysis.py": "8641622ccd7c5ac9e6e4d2459f9c57fa314fabf4120ca407a2443714f1ecb83b",
+    "config/code/m4_experiment_plan.py": "01119734abe3e5d57d2ce2a369fd15754ae3d537a2a6f0693cd6fa012ed78400",
+    "config/code/m4_protocol.py": "2d8e3bb50f28a8de6a2793f12967cee111d8472a1abddd283ca964b46b856d5b",
+    "config/code/m4_statistics.py": "40f623b986884d3550a230b8c5bd58e5bbb29cd14de9857c7385b282f7607cb7",
+    "config/code/m4_subgroups.py": "442881e7b61e076241e806218a4455345dea2d8824ffbf34bf842c4821612e8a",
+    "config/code/m4_temporal.py": "c479f53fd21c724d22687abf49a3a73d0af0f3ef8166a9a87e60460b79d6ebed",
+    "config/code/m4_validation.py": "e2b72a69ddcf071459ffde96063d09b0865f3f544d12650262d460981d829872",
+    "config/code/m4_variants.py": "7b94d98563deb24f43ac446f4ac77ab06e507fff8c8163525e4d635083bfe5a0",
+    "config/code/run_m4_experiment1.py": "a104dba0dee4ea31b672cd32544fe84311790e164f94ee3fd526c1c79f76e328",
+    "config/code/run_m4_formal.py": "ccf29adad2db1309f029366b3021bfc29ea27fef669191ddabf3b880726f67c6",
+    "config/code/run_m4_stages.py": "96731427221cd6f3177434d8f9f14674197f875893738f50540380b29f1d4cf0",
+    "config/code/test_member_handoff.py": "55be95dfabbb1f9468feca772eb8500dd67143f6c9b566e57c39e354b7d80e9d",
+    "config/environment.json": "7f43ed5d074550348acdf95ca9f6881c9fcc2920ccd9ed992472b3c63a0936a0",
+    "config/source_manifest.json": "f8334a0b11118cf6a693a0f5227413779ae0d5f9dd594b11887178b03fc6ac1d",
+    "tables/constant_feature_checks.csv": "7c93939e52eba1c0d99ff5535e202681f0511a7519f97e2d7b6423b8eff22e18",
+    "tables/constant_features_arm_choice_by_phase_query_summary.csv": "87d2a2a592cfcd5f07161b8b7b87d98dcd8615e18b86754712bd7b17c305eec9",
+    "tables/constant_features_arm_choice_by_query.csv": "db0b14e9f20cb52cd3759d3389c99dde9557d2c49cb19c3dae384423316aee3a",
+    "tables/constant_features_arm_choice_by_query_summary.csv": "50eb633087983526f507946d9521cb77a72a4a4df2723661f587aa174c759b77",
+    "tables/constant_features_cts_replay.csv": "0807fb4a427d5f6834c06c9cf59ff6cb82284a82e761828835fbf68e4033cb4d",
+    "tables/default_arm_choice_by_phase_query_summary.csv": "f698b6113a01a266a24d1f017e781a2f178b93aff4bd4608cb7d7bb7a95e1770",
+    "tables/default_arm_choice_by_query.csv": "717116d332e052f05e5246b16ccd73a5e04fdf77e12fec087eb9eee40915350d",
+    "tables/default_arm_choice_by_query_summary.csv": "94869fe4bb317e388c37fe7595314d97cc026464e946134f78eab205baee9b3e",
+    "tables/default_cts_replay.csv": "baa007ac19bd03e570fe28ba5bd5e5d9e84685f840e6547ff9e59b124a9bbbb7",
+    "tables/episode_metrics.csv": "4f135c07a47556eee84bab87dc5ae95ae006a936208bd15125c501f39250db23",
+    "tables/variant_dialogue_differences.csv": "a388ad7c4f4f360189edf4c9f8fe8c8ae9fd555d60197d6a2d78aa6c61da1cc2",
+    "tables/variant_effects.csv": "33d493fd4c06eafa9853836f0b71900ba20403b0c75545946ade5a86eac84e54"
+  }
+}
