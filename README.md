@@ -60,7 +60,7 @@ M4 的开发、demo 和正式结果均有归档。完整逐题运行数据按仓
 
 成员分支只改本人cell/说明；公共接口变化写team_workspace/interface_decisions.md并通知下游，M4顺序合并。Git提交源码和人工证据；完整run另行共享，登记commit/地址/校验和。
 
-[变更说明](docs/RELEASE_NOTES.md) · [历史脚手架验证范围](docs/VALIDATION.md) · [当前进度与验证证据](project_progress_12.4.md)。成员最终验收和汇报待完成。
+[变更说明](docs/RELEASE_NOTES.md) · [历史脚手架验证范围](docs/VALIDATION.md) · [当前进度与验证证据](project_progress_12.6.md)。成员最终验收和汇报待完成。
 
 ## M1–M3 接入自检（试用）
 
